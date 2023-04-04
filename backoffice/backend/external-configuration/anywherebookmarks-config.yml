@@ -1,0 +1,13 @@
+info:
+  app:
+    name: Anywhere Bookmarks
+
+dataSource:
+  url: jdbc:mariadb://localhost:3306/anywherebookmarks
+  username: root
+  password: root
+  driverClassName: 'org.mariadb.jdbc.Driver'
+  dialect: org.hibernate.dialect.MariaDB103Dialect
+
+anywherebooksmarks:
+  token: '123'
