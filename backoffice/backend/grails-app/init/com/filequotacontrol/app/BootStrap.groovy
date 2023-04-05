@@ -1,4 +1,4 @@
-package com.anywherebookmarks.app
+package com.filequotacontrol.app
 
 class BootStrap {
 	def init = { servletContext ->

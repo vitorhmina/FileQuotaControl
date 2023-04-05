@@ -7,11 +7,12 @@ buildscript {
 		classpath 'org.grails.plugins:hibernate5:7.3.0'
 		classpath 'org.grails.plugins:views-gradle:2.3.2'
 		classpath 'org.owasp:dependency-check-gradle:7.0.4.1'
+		classpath 'org.grails.plugins:database-migration:4.2.0'
 	}
 }
 
 version "0.1.0"
-group "com.anywherebookmarks.app"
+group "com.filequotacontrol.app"
 
 apply plugin: 'groovy'
 apply plugin: 'java'
@@ -32,10 +33,10 @@ jacocoTestReport {
 	afterEvaluate {
 		classDirectories.setFrom(files(classDirectories.files.collect {
 			fileTree(dir: it, exclude: [
-				'com/anywherebookmarks/db/load/**',
-				'com/anywherebookmarks/app/domain/**',
-				'com/anywherebookmarks/app/Application*',
-				'com/anywherebookmarks/app/UrlMappings*',
+				'com/filequotacontrol/db/load/**',
+				'com/filequotacontrol/app/domain/**',
+				'com/filequotacontrol/app/Application*',
+				'com/filequotacontrol/app/UrlMappings*',
 				'**/*_closure*',
 				'**/*Enum*'
 			])
@@ -51,6 +52,14 @@ configurations {
 	developmentOnly
 	runtimeClasspath {
 		extendsFrom developmentOnly
+	}
+}
+
+sourceSets {
+	main {
+		resources {
+			srcDir 'grails-app/migrations'
+		}
 	}
 }
 
@@ -84,6 +93,7 @@ dependencies {
 	implementation 'org.grails.plugins:views-json-templates'
 	implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.0'
 	implementation 'jakarta.activation:jakarta.activation-api:2.1.0'
+	implementation 'org.grails.plugins:database-migration:4.2.0'
 
 	profile "org.grails.profiles:rest-api"
 
@@ -132,6 +142,10 @@ dependencyCheck {
 			enabled = false
 		}
 	}
+}
+
+springBoot {
+	mainClass = "com.filequotacontrol.app.Application"
 }
 
 tasks.withType(GroovyCompile) {

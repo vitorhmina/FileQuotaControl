@@ -1,4 +1,4 @@
-package com.anywherebookmarks.app
+package com.filequotacontrol.app
 
 import groovy.util.logging.Slf4j
 import org.springframework.beans.factory.annotation.Value

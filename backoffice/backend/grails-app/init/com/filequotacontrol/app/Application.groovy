@@ -1,4 +1,4 @@
-package com.anywherebookmarks.app
+package com.filequotacontrol.app
 
 import ch.qos.logback.classic.Level
 import grails.boot.GrailsApp
@@ -16,7 +16,7 @@ import java.text.SimpleDateFormat
 
 @EnableAutoConfiguration()
 class Application extends GrailsAutoConfiguration implements EnvironmentAware {
-	final static String APP_NAME = 'anywherebookmarks'
+	final static String APP_NAME = 'filequotacontrol'
 
 	static String getHomeDir() {
 		return FileLocationUtil.configurationDir(APP_NAME)
@@ -39,11 +39,11 @@ class Application extends GrailsAutoConfiguration implements EnvironmentAware {
             Environment variables:
             JAVA_OPTS: [${ System.getenv('JAVA_OPTS') }]
             GRAILS_OPTS: [${ System.getenv('GRAILS_OPTS') }]
-            SAMPLE_HOME: [${ System.getenv('ANYWHEREBOOKMARKS_HOME') }]
+            SAMPLE_HOME: [${ System.getenv('FILEQUOTACONTROL_HOME') }]
         """
 
 		try {
-			environment.propertySources.addFirst(new PropertiesPropertySource("anywherebookmarks.config.location", getProperties()))
+			environment.propertySources.addFirst(new PropertiesPropertySource("filequotacontrol.config.location", getProperties()))
 		} catch (Exception ignored) {
 			println "ERROR: Config file not found"
 			System.exit(-1)

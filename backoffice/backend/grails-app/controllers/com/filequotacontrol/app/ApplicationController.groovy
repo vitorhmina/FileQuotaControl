@@ -1,4 +1,4 @@
-package com.anywherebookmarks.app
+package com.filequotacontrol.app
 
 import grails.converters.JSON
 import grails.core.GrailsApplication
