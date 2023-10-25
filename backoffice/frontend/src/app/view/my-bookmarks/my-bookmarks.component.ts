@@ -1,15 +1,15 @@
 import {Component, OnInit} from '@angular/core';
-import {BookmarkData} from "../../model/BookmarkData";
-import {BookmarkService} from "../../services/bookmark.service";
-import {first} from "rxjs";
+import {BookmarkData} from '../../model/BookmarkData';
+import {BookmarkService} from '../../services/bookmark.service';
+import {first} from 'rxjs';
 
 @Component({
-  selector: 'awb-my-bookmarks',
+  selector: 'wfm-my-bookmarks',
   templateUrl: './my-bookmarks.component.html',
   styleUrls: ['./my-bookmarks.component.less']
 })
 export class MyBookmarksComponent implements OnInit {
-  bookmarkList: BookmarkData[]
+  bookmarkList: BookmarkData[];
 
   constructor(private readonly bookmarkService: BookmarkService) {
   }
@@ -17,6 +17,6 @@ export class MyBookmarksComponent implements OnInit {
   ngOnInit(): void {
     this.bookmarkService.retrieveBookmarksSample().pipe(first()).subscribe((result: BookmarkData[]) => {
       this.bookmarkList = result;
-    })
+    });
   }
 }

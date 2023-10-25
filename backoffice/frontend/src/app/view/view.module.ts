@@ -8,6 +8,8 @@ import {ModalModule} from 'ngx-bootstrap';
 import {HomeComponent} from './home/home.component';
 import {SaveBookmarkComponent} from './save-bookmark/save-bookmark.component';
 import {MyBookmarksComponent} from './my-bookmarks/my-bookmarks.component';
+import {LoginComponent} from './login/login.component';
+import {LogoutComponent} from './logout/logout.component';
 
 @NgModule({
   imports: [
@@ -22,7 +24,9 @@ import {MyBookmarksComponent} from './my-bookmarks/my-bookmarks.component';
   declarations: [
     HomeComponent,
     SaveBookmarkComponent,
-    MyBookmarksComponent
+    MyBookmarksComponent,
+    LoginComponent,
+    LogoutComponent
   ]
 })
 export class ViewModule {

@@ -5,8 +5,9 @@ import {AppRoutingModule} from './app.routing';
 import {ViewModule} from './view/view.module';
 import {NgxPermissionsModule} from 'ngx-permissions';
 import {FormsModule} from '@angular/forms';
-import {CommonComponent} from "./components/common/common.component";
-import {HttpClientModule} from "@angular/common/http";
+import {CommonComponent} from './components/common/common.component';
+import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
+import {Interceptor} from './services/interceptor.service';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,13 @@ import {HttpClientModule} from "@angular/common/http";
     FormsModule,
     HttpClientModule
   ],
-  providers: [],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: Interceptor,
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule {

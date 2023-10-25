@@ -6,7 +6,7 @@
     "angular-app": {
       "root": "",
       "sourceRoot": "src",
-      "prefix": "awb",
+      "prefix": "wfm",
       "projectType": "application",
       "architect": {
         "build": {

@@ -12,7 +12,7 @@ buildscript {
 }
 
 version "0.1.0"
-group "com.filequotacontrol.app"
+group "com.workforcemanagement.app"
 
 apply plugin: 'groovy'
 apply plugin: 'java'
@@ -33,10 +33,10 @@ jacocoTestReport {
 	afterEvaluate {
 		classDirectories.setFrom(files(classDirectories.files.collect {
 			fileTree(dir: it, exclude: [
-				'com/filequotacontrol/db/load/**',
-				'com/filequotacontrol/app/domain/**',
-				'com/filequotacontrol/app/Application*',
-				'com/filequotacontrol/app/UrlMappings*',
+				'com/workforcemanagement/db/load/**',
+				'com/workforcemanagement/app/domain/**',
+				'com/workforcemanagement/app/Application*',
+				'com/workforcemanagement/app/UrlMappings*',
 				'**/*_closure*',
 				'**/*Enum*'
 			])
@@ -71,9 +71,9 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-logging'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-autoconfigure'
-	implementation 'org.grails:grails-core'
 	implementation 'org.springframework.boot:spring-boot-starter-actuator'
 	implementation 'org.springframework.boot:spring-boot-starter-tomcat'
+	implementation 'org.grails:grails-core'
 	implementation 'org.grails:grails-plugin-url-mappings'
 	implementation 'org.grails:grails-plugin-rest'
 	implementation 'org.grails:grails-plugin-codecs'
@@ -91,15 +91,13 @@ dependencies {
 	implementation 'org.hibernate:hibernate-ehcache'
 	implementation 'org.grails.plugins:views-json'
 	implementation 'org.grails.plugins:views-json-templates'
-	implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.0'
-	implementation 'jakarta.activation:jakarta.activation-api:2.1.0'
+	implementation 'org.springframework.security:spring-security-core:5.8.3'
 	implementation 'org.grails.plugins:database-migration:4.2.0'
+	implementation 'org.liquibase:liquibase-core:4.19.0'
 
-	profile "org.grails.profiles:rest-api"
+	profile 'org.grails.profiles:rest-api'
 
-	runtimeOnly 'org.glassfish.web:el-impl:2.2.1-b05'
 	runtimeOnly 'org.apache.tomcat:tomcat-jdbc'
-	runtimeOnly 'javax.xml.bind:jaxb-api:2.3.1'
 	runtimeOnly 'org.codehaus.groovy:groovy:3.0.11'
 	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client:3.0.8'
 
@@ -145,7 +143,7 @@ dependencyCheck {
 }
 
 springBoot {
-	mainClass = "com.filequotacontrol.app.Application"
+    mainClass = "com.workforcemanagement.app.Application"
 }
 
 tasks.withType(GroovyCompile) {

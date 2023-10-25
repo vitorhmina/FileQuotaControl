@@ -5,7 +5,7 @@
 
 export const environment = {
   production: false,
-  backendAPIHost: 'http://localhost:1212/backend/',
+  backendAPIHost: 'http://localhost:1212/backend',
   logoSrcPath: 'assets/images/logo.png',
   defaultLanguage: 'en',
   defaultLocale: 'en-uk'

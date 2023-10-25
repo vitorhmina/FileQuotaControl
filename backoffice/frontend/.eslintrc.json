@@ -34,10 +34,17 @@
             "type": "attribute"
           }
         ],
-        "quotes": ["error", "single"],
+        "quotes": [
+          "error",
+          "single"
+        ],
         "@angular-eslint/no-empty-lifecycle-method": "off",
-        "@typescript-eslint/explicit-module-boundary-types": ["error"],
-        "@typescript-eslint/no-explicit-any": ["error"]
+        "@typescript-eslint/explicit-module-boundary-types": [
+          "error"
+        ],
+        "@typescript-eslint/no-explicit-any": [
+          "error"
+        ]
       }
     },
     {

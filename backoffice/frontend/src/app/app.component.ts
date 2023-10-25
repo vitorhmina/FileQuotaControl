@@ -3,7 +3,7 @@ import {Title} from '@angular/platform-browser';
 import {Settings} from '../configuration/settings';
 
 @Component({
-  selector: 'awb-root',
+  selector: 'wfm-root',
   templateUrl: './app.component.html'
 })
 export class AppComponent {

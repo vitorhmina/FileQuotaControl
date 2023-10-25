@@ -1,8 +1,8 @@
 import {Injectable} from '@angular/core';
-import {HttpClient} from "@angular/common/http";
-import {Observable} from "rxjs";
-import {Settings} from "../../configuration/settings";
-import {BookmarkData} from "../model/BookmarkData";
+import {HttpClient} from '@angular/common/http';
+import {Observable} from 'rxjs';
+import {Settings} from '../../configuration/settings';
+import {BookmarkData} from '../model/BookmarkData';
 
 @Injectable({
   providedIn: 'root'

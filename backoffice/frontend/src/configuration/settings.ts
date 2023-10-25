@@ -9,4 +9,5 @@ export class Settings {
   public static VERSION = '0.1.0';
   public static COMPANY = '-';
   public static DEFAULT_LANGUAGE = environment.defaultLanguage;
+  public static AUTHENTICATION = 'WFM_AUTHENTICATION';
 }

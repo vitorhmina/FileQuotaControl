@@ -1,6 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { MyBookmarksComponent } from './my-bookmarks.component';
+import {MyBookmarksComponent} from './my-bookmarks.component';
 
 describe('MyBookmarksComponent', () => {
   let component: MyBookmarksComponent;
@@ -8,9 +8,9 @@ describe('MyBookmarksComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MyBookmarksComponent ]
+      declarations: [MyBookmarksComponent]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(MyBookmarksComponent);
     component = fixture.componentInstance;

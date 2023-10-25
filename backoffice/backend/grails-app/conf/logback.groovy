@@ -1,5 +1,5 @@
 import ch.qos.logback.core.util.FileSize
-import com.filequotacontrol.app.Application
+import com.workforcemanagement.app.Application
 import grails.util.Environment
 import org.springframework.boot.logging.logback.ColorConverter
 import org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter

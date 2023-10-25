@@ -1,11 +1,11 @@
 import {Component} from '@angular/core';
-import {BookmarkService} from "../../services/bookmark.service";
-import {first, noop} from "rxjs";
-import {BookmarkData} from "../../model/BookmarkData";
-import {Router} from "@angular/router";
+import {BookmarkService} from '../../services/bookmark.service';
+import {first, noop} from 'rxjs';
+import {BookmarkData} from '../../model/BookmarkData';
+import {Router} from '@angular/router';
 
 @Component({
-  selector: 'awb-save-bookmark',
+  selector: 'wfm-save-bookmark',
   templateUrl: './save-bookmark.component.html',
   styleUrls: ['./save-bookmark.component.less']
 })
@@ -21,6 +21,6 @@ export class SaveBookmarkComponent {
       if (result) {
         this.router.navigate(['app', 'home']).then(() => noop());
       }
-    })
+    });
   }
 }
