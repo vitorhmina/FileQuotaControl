@@ -12,7 +12,7 @@ buildscript {
 }
 
 version "0.1.0"
-group "com.workforcemanagement.app"
+group "com.filequotacontrol.app"
 
 apply plugin: 'groovy'
 apply plugin: 'java'
@@ -33,10 +33,10 @@ jacocoTestReport {
 	afterEvaluate {
 		classDirectories.setFrom(files(classDirectories.files.collect {
 			fileTree(dir: it, exclude: [
-				'com/workforcemanagement/db/load/**',
-				'com/workforcemanagement/app/domain/**',
-				'com/workforcemanagement/app/Application*',
-				'com/workforcemanagement/app/UrlMappings*',
+				'com/filequotacontrol/db/load/**',
+				'com/filequotacontrol/app/domain/**',
+				'com/filequotacontrol/app/Application*',
+				'com/filequotacontrol/app/UrlMappings*',
 				'**/*_closure*',
 				'**/*Enum*'
 			])
@@ -143,7 +143,7 @@ dependencyCheck {
 }
 
 springBoot {
-    mainClass = "com.workforcemanagement.app.Application"
+    mainClass = "com.filequotacontrol.app.Application"
 }
 
 tasks.withType(GroovyCompile) {

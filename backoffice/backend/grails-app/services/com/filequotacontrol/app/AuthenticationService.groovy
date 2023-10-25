@@ -1,4 +1,4 @@
-package com.workforcemanagement.app
+package com.filequotacontrol.app
 
 import grails.gorm.transactions.Transactional
 import groovy.time.TimeCategory

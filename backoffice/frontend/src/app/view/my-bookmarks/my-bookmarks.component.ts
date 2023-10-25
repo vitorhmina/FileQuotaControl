@@ -4,7 +4,7 @@ import {BookmarkService} from '../../services/bookmark.service';
 import {first} from 'rxjs';
 
 @Component({
-  selector: 'wfm-my-bookmarks',
+  selector: 'fqc-my-bookmarks',
   templateUrl: './my-bookmarks.component.html',
   styleUrls: ['./my-bookmarks.component.less']
 })

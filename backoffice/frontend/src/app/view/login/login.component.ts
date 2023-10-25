@@ -4,7 +4,7 @@ import {noop} from 'rxjs';
 import {Router} from '@angular/router';
 
 @Component({
-  selector: 'wfm-login',
+  selector: 'fqc-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.less']
 })

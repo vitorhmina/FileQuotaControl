@@ -6,7 +6,7 @@
     "angular-app": {
       "root": "",
       "sourceRoot": "src",
-      "prefix": "wfm",
+      "prefix": "fqc",
       "projectType": "application",
       "architect": {
         "build": {
@@ -153,6 +153,7 @@
     "@schematics/angular:directive": {}
   },
   "cli": {
-    "defaultCollection": "@angular-eslint/schematics"
+    "defaultCollection": "@angular-eslint/schematics",
+    "analytics": false
   }
 }

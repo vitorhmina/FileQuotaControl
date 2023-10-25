@@ -1,4 +1,4 @@
-package com.workforcemanagement.app
+package com.filequotacontrol.app
 
 class UserData {
 	String username

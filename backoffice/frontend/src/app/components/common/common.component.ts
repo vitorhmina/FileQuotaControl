@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 
 @Component({
-  selector: 'wfm-common',
+  selector: 'fqc-common',
   templateUrl: './common.component.html',
   styleUrls: ['./common.component.css']
 })

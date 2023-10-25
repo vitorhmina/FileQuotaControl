@@ -12,8 +12,7 @@ class Bookmark {
 	}
 
 	static mapping = {
-		table "BOOKMARK"
-		id generator: "native"
+		table 'BOOKMARK'
 		version false
 	}
 }

@@ -5,7 +5,7 @@ import {BookmarkData} from '../../model/BookmarkData';
 import {Router} from '@angular/router';
 
 @Component({
-  selector: 'wfm-save-bookmark',
+  selector: 'fqc-save-bookmark',
   templateUrl: './save-bookmark.component.html',
   styleUrls: ['./save-bookmark.component.less']
 })

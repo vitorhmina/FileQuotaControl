@@ -1,16 +1,21 @@
 package com.filequotacontrol.app
 
 import groovy.util.logging.Slf4j
-import org.springframework.beans.factory.annotation.Value
 
 @Slf4j("log")
 class SecurityService {
-	@Value('${anywherebooksmarks.token}')
-	String token
+	AuthenticationService authenticationService
 
 	boolean authorized(Object request) {
-		// Check If Incoming Request Has Token In Header
-		// return request?.getHeader("Authorization") == "Bearer ${token.trim()}"
+		String token = request.getHeader('Authorization')?.replace('Bearer ', '')
+		User user = User.findByTokenAndEnabled(token, true)
+
+		// User user = User.findByTokenAndTokenLimitGreaterThanAndEnabled(token, new Date(), true)
+
+		if (!user) {
+			authenticationService.logout(token)
+			return false
+		}
 		return true
 	}
 }

@@ -6,8 +6,8 @@ class SecurityInterceptor {
 	SecurityService securityService
 
 	SecurityInterceptor() {
-		match(controller: 'bookmarks', action: 'saveBookmarksSample')
-		match(controller: 'bookmarks', action: 'retrieveBookmarksSample')
+		match(controller: 'bookmark', action: 'saveBookmarkSample')
+		match(controller: 'bookmark', action: 'retrieveBookmarksSample')
 	}
 
 	boolean before() {

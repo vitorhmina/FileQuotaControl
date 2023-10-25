@@ -1,4 +1,4 @@
-package com.workforcemanagement.app
+package com.filequotacontrol.app
 
 import grails.converters.JSON
 import groovy.util.logging.Slf4j

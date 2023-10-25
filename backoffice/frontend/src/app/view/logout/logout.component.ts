@@ -3,7 +3,7 @@ import {AuthenticationService} from '../../services/authentication.service';
 import {Router} from '@angular/router';
 
 @Component({
-  selector: 'wfm-logout',
+  selector: 'fqc-logout',
   templateUrl: './logout.component.html',
   styleUrls: ['./logout.component.less']
 })
