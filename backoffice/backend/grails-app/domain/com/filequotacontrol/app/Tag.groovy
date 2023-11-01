@@ -4,12 +4,13 @@ class Tag {
     Long id
     String label
     String color
-    Company company
+    Long companyId
 
     static constraints = {
         id generator: 'assigned'
         label blank: false, nullable: false
         color blank: false, nullable: false
+        companyId blank: false, nullable: false
     }
 
     static mapping = {
@@ -17,7 +18,6 @@ class Tag {
         label column: 'label'
         color column: 'color'
         companyId column: 'company_id'
-        company column: 'companyId', joinTable: [name: 'COMPANY', key: 'id']
         version false
     }
 }

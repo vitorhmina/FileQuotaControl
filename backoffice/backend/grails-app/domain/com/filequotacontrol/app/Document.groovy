@@ -9,10 +9,6 @@ class Document {
     Long userId
     Long companyId
     Long folderId
-    User user
-    Company company
-    Folder folder
-
     static constraints = {
         id generator: 'assigned'
         title blank: false, nullable: false
@@ -33,9 +29,6 @@ class Document {
         userId column: 'user_id'
         companyId column: 'company_id'
         folderId column: 'folder_id'
-        user column: 'userId', joinTable: [name: 'USER', key: 'id']
-        company column: 'companyId', joinTable: [name: 'COMPANY', key: 'id']
-        folder column: 'folderId', joinTable: [name: 'FOLDER', key: 'id']
         version false
     }
 }

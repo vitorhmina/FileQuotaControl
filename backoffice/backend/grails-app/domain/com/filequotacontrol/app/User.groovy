@@ -11,7 +11,6 @@ class User {
 	String token
 	Date tokenLimit
 	Long userTypeId
-	UserType userType
 
 	static constraints = {
 		id generator: 'assigned'
@@ -37,7 +36,6 @@ class User {
 		token column: 'token'
 		tokenLimit column: 'token_limit'
 		userTypeId column: 'user_type_id'
-		userType column: 'userTypeId', joinTable: [name: 'USER_TYPE', key: 'id']
 		version false
 	}
 }

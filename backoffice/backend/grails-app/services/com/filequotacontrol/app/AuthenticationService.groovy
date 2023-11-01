@@ -34,8 +34,6 @@ class AuthenticationService {
 		use(TimeCategory) {
 			user.tokenLimit = new Date() + 1.day
 		}
-		user.dateUpdated = new Date()
-		user.userUpdated = username
 		user.save(flush: true, failOnError: true)
 
 		// Refresh User Object

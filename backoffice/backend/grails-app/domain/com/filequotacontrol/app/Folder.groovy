@@ -7,8 +7,6 @@ class Folder {
     String status
     Long userId
     Long companyId
-    User user
-    Company company
 
     static constraints = {
         id generator: 'assigned'
@@ -26,8 +24,6 @@ class Folder {
         status column: 'status'
         userId column: 'user_id'
         companyId column: 'company_id'
-        user column: 'userId', joinTable: [name: 'USER', key: 'id']
-        company column: 'companyId', joinTable: [name: 'COMPANY', key: 'id']
         version false
     }
 }
