@@ -8,7 +8,6 @@ class Linkable {
     Long folderId
 
     static constraints = {
-        id generator: 'assigned'
         publicLink blank: false, nullable: false
         publicLinkExpiration blank: false, nullable: false
         documentId blank: false, nullable: false
@@ -16,7 +15,7 @@ class Linkable {
     }
 
     static mapping = {
-        id column: 'id', generator: 'identity'
+        table 'LINKABLE'
         publicLink column: 'public_link'
         publicLinkExpiration column: 'public_link_expiration'
         documentId column: 'file_id'

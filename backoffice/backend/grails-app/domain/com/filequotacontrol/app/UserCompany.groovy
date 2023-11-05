@@ -13,9 +13,9 @@ class UserCompany {
 
     static mapping = {
         table 'USER_COMPANY'
-        version false
         role column: 'role'
         userId column: 'user_id'
         companyId column: 'company_id'
+        version false
     }
 }

@@ -5,12 +5,11 @@ class UserType {
     String userType
 
     static constraints = {
-        id generator: 'assigned'
         userType blank: false, nullable: false, unique: true
     }
 
     static mapping = {
-        id column: 'id', generator: 'identity'
+        table 'USER_TYPE'
         userType column: 'user_type'
         version false
     }

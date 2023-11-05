@@ -9,7 +9,6 @@ class Folder {
     Long companyId
 
     static constraints = {
-        id generator: 'assigned'
         name blank: false, nullable: false
         creationDate blank: false, nullable: false
         status blank: false, nullable: false
@@ -18,7 +17,7 @@ class Folder {
     }
 
     static mapping = {
-        id column: 'id', generator: 'identity'
+        table 'FOLDER'
         name column: 'name'
         creationDate column: 'creation_date'
         status column: 'status'

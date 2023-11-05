@@ -9,8 +9,8 @@ class Document {
     Long userId
     Long companyId
     Long folderId
+
     static constraints = {
-        id generator: 'assigned'
         title blank: false, nullable: false
         description nullable: true
         creationDate blank: false, nullable: false
@@ -21,7 +21,7 @@ class Document {
     }
 
     static mapping = {
-        id column: 'id', generator: 'identity'
+        table 'DOCUMENT'
         title column: 'title'
         description column: 'description'
         creationDate column: 'creation_date'

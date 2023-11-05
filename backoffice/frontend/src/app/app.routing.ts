@@ -3,10 +3,13 @@ import {NgModule} from '@angular/core';
 import {HomeComponent} from './view/home/home.component';
 import {SaveBookmarkComponent} from './view/save-bookmark/save-bookmark.component';
 import {MyBookmarksComponent} from './view/my-bookmarks/my-bookmarks.component';
+import {CreateUserTypeComponent} from './view/create-user-type/create-user-type.component';
+import {ListUserTypesComponent} from './view/list-user-types/list-user-types.component';
 import {CommonComponent} from './components/common/common.component';
 import {LoginComponent} from './view/login/login.component';
 import {LogoutComponent} from './view/logout/logout.component';
 import {AuthenticationGuard} from './guards/authentication.guard';
+import {ApiIndexComponent} from "./view/api-index/api-index.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -15,16 +18,34 @@ export const viewsRoutes: Route[] = [{
   component: HomeComponent
 },
   {
+    path: 'api-index',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ApiIndexComponent
+  },
+  {
     path: 'save',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: SaveBookmarkComponent
   },
   {
+    path: 'create-user-type',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: CreateUserTypeComponent
+  },
+  {
     path: 'my-bookmarks',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: MyBookmarksComponent
+  },
+  {
+    path: 'list-user-types',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListUserTypesComponent
   }
 ];
 

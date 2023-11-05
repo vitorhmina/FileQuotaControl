@@ -10,6 +10,8 @@ import {SaveBookmarkComponent} from './save-bookmark/save-bookmark.component';
 import {MyBookmarksComponent} from './my-bookmarks/my-bookmarks.component';
 import {LoginComponent} from './login/login.component';
 import {LogoutComponent} from './logout/logout.component';
+import {CreateUserTypeComponent} from "./create-user-type/create-user-type.component";
+import {ListUserTypesComponent} from "./list-user-types/list-user-types.component";
 
 @NgModule({
   imports: [
@@ -25,6 +27,8 @@ import {LogoutComponent} from './logout/logout.component';
     HomeComponent,
     SaveBookmarkComponent,
     MyBookmarksComponent,
+    CreateUserTypeComponent,
+    ListUserTypesComponent,
     LoginComponent,
     LogoutComponent
   ]

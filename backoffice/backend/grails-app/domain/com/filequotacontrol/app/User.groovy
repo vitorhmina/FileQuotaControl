@@ -13,7 +13,6 @@ class User {
 	Long userTypeId
 
 	static constraints = {
-		id generator: 'assigned'
 		username blank: false, nullable: false, unique: true
 		firstName blank: false, nullable: false
 		lastName blank: false, nullable: false
@@ -26,7 +25,7 @@ class User {
 	}
 
 	static mapping = {
-		id column: 'id', generator: 'identity'
+		table 'USER'
 		username column: 'username'
 		firstName column: 'first_name'
 		lastName column: 'last_name'

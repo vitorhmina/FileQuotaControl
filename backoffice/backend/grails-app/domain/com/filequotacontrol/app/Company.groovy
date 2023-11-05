@@ -6,13 +6,12 @@ class Company {
     Integer quota
 
     static constraints = {
-        id generator: 'assigned'
         title blank: false, nullable: false, unique: true
         quota blank: false, nullable: false
     }
 
     static mapping = {
-        id column: 'id', generator: 'identity'
+        table 'COMPANY'
         title column: 'title'
         quota column: 'quota'
         version false
