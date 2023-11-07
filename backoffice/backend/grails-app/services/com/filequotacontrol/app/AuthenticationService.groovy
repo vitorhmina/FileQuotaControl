@@ -12,6 +12,8 @@ import java.security.SecureRandom
 class AuthenticationService {
 	BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10, new SecureRandom())
 
+	static User loggedInUser
+
 	// Login
 	UserData login(String username, String password) {
 		log.info("[login] Attempting Login For User [$username]")
@@ -26,6 +28,9 @@ class AuthenticationService {
 		if (!passwordEncoder.matches(password, user.password)) {
 			throw new Exception("[login] Password For User [$username] Does Not Match")
 		}
+
+		// Save throughout the application the logged in User object
+		loggedInUser = user
 
 		// Generate New Token
 		user.token = UUID.randomUUID().toString()
@@ -55,9 +60,16 @@ class AuthenticationService {
 			user.token = null
 			user.tokenLimit = null
 			user.save(flush: true, failOnError: true)
+
+			// Set loggedInUser to null
+			loggedInUser = null
 		} else {
 			log.warn("[login] User With Token [$token] Was Not Found")
 		}
+	}
+
+	public static User getLoggedInUser() {
+		return loggedInUser;
 	}
 
 	// Build User Data From User Domain Class
