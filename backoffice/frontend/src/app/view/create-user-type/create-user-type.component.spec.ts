@@ -2,7 +2,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CreateUserTypeComponent} from './create-user-type.component';
 
-describe('SaveBookmarkComponent', () => {
+describe('CreateUserTypeComponent', () => {
   let component: CreateUserTypeComponent;
   let fixture: ComponentFixture<CreateUserTypeComponent>;
 

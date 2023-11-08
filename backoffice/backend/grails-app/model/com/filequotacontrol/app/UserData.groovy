@@ -5,13 +5,12 @@ class UserData {
 	String firstName
 	String lastName
 	String email
-	String token
+	String userType
 
 	UserData(User user) {
 		this.username = user.username
 		this.firstName = user.firstName
 		this.lastName = user.lastName
 		this.email = user.email
-		this.token = user.token
 	}
 }

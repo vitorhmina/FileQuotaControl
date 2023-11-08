@@ -12,6 +12,8 @@ import {LoginComponent} from './login/login.component';
 import {LogoutComponent} from './logout/logout.component';
 import {CreateUserTypeComponent} from "./create-user-type/create-user-type.component";
 import {ListUserTypesComponent} from "./list-user-types/list-user-types.component";
+import {CreateUserComponent} from "./create-user/create-user.component";
+import {ListUsersComponent} from "./list-users/list-users.component";
 
 @NgModule({
   imports: [
@@ -29,6 +31,8 @@ import {ListUserTypesComponent} from "./list-user-types/list-user-types.componen
     MyBookmarksComponent,
     CreateUserTypeComponent,
     ListUserTypesComponent,
+    CreateUserComponent,
+    ListUsersComponent,
     LoginComponent,
     LogoutComponent
   ]

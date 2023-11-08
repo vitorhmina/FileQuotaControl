@@ -2,7 +2,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {ListUserTypesComponent} from './list-user-types.component';
 
-describe('MyBookmarksComponent', () => {
+describe('ListUserTypesComponent', () => {
   let component: ListUserTypesComponent;
   let fixture: ComponentFixture<ListUserTypesComponent>;
 

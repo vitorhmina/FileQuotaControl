@@ -2,7 +2,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {ApiIndexComponent} from './api-index.component';
 
-describe('HomeComponent', () => {
+describe('ApiIndexComponent', () => {
   let component: ApiIndexComponent;
   let fixture: ComponentFixture<ApiIndexComponent>;
 

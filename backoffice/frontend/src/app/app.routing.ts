@@ -5,6 +5,8 @@ import {SaveBookmarkComponent} from './view/save-bookmark/save-bookmark.componen
 import {MyBookmarksComponent} from './view/my-bookmarks/my-bookmarks.component';
 import {CreateUserTypeComponent} from './view/create-user-type/create-user-type.component';
 import {ListUserTypesComponent} from './view/list-user-types/list-user-types.component';
+import {CreateUserComponent} from './view/create-user/create-user.component';
+import {ListUsersComponent} from './view/list-users/list-users.component';
 import {CommonComponent} from './components/common/common.component';
 import {LoginComponent} from './view/login/login.component';
 import {LogoutComponent} from './view/logout/logout.component';
@@ -36,16 +38,28 @@ export const viewsRoutes: Route[] = [{
     component: CreateUserTypeComponent
   },
   {
-    path: 'my-bookmarks',
-    canActivate: [AuthenticationGuard],
-    data: {permissions: {only: []}},
-    component: MyBookmarksComponent
-  },
-  {
     path: 'list-user-types',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListUserTypesComponent
+  },
+  {
+    path: 'create-user',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: CreateUserComponent
+  },
+  {
+    path: 'list-users',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListUsersComponent
+  },
+  {
+    path: 'my-bookmarks',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: MyBookmarksComponent
   }
 ];
 

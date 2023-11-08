@@ -32,7 +32,7 @@ class UserTypeService {
     // Service method to list User Types
     List<UserTypeData> listUserTypes() {
         // Log a message indicating the service operation
-        log.info("[listAllUserTypes] Service To List All User Types")
+        log.info("[lisUserTypes] Service To List User Types")
 
         // Retrieve a list of all user types from the database
         List<UserType> userTypes = UserType.list()

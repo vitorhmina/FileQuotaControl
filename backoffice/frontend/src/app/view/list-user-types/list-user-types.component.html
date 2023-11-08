@@ -6,5 +6,5 @@
       <div>User Type: {{userType.userType}}</div>
     </div>
   </ng-container>
-  <ng-container *ngIf="!userTypeList">Empty</ng-container>
+  <ng-container *ngIf="!userTypeList || userTypeList.length === 0">Empty</ng-container>
 </div>
