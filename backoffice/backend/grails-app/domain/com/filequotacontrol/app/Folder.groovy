@@ -5,15 +5,15 @@ class Folder {
     String name
     Date creationDate
     String status
-    Long userId
-    Long companyId
+    User user
+    Company company
 
     static constraints = {
         name blank: false, nullable: false
         creationDate blank: false, nullable: false
         status blank: false, nullable: false
-        userId blank: false, nullable: false
-        companyId blank: false, nullable: false
+        user blank: false, nullable: false
+        company blank: false, nullable: false
     }
 
     static mapping = {
@@ -21,8 +21,8 @@ class Folder {
         name column: 'name'
         creationDate column: 'creation_date'
         status column: 'status'
-        userId column: 'user_id'
-        companyId column: 'company_id'
+        user column: 'user_id'
+        company column: 'company_id'
         version false
     }
 }

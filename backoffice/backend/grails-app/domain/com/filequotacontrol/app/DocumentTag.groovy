@@ -2,18 +2,18 @@ package com.filequotacontrol.app
 
 class DocumentTag {
     Long id
-    Long documentId
-    Long tagId
+    Document document
+    Tag tag
 
     static constraints = {
-        documentId blank: false, nullable: false
-        tagId blank: false, nullable: false
+        document blank: false, nullable: false
+        tag blank: false, nullable: false
     }
 
     static mapping = {
         table 'DOCUMENT_TAG'
-        documentId column: 'document_id'
-        tagId column: 'tag_id'
+        document column: 'document_id'
+        tag column: 'tag_id'
         version false
     }
 }

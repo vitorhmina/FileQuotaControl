@@ -2,8 +2,8 @@ package com.filequotacontrol.app
 
 class UserCompany {
     String role
-    Long userId
-    Long companyId
+    User user
+    Company company
 
     static constraints = {
         role blank: false, nullable: false
@@ -14,8 +14,8 @@ class UserCompany {
     static mapping = {
         table 'USER_COMPANY'
         role column: 'role'
-        userId column: 'user_id'
-        companyId column: 'company_id'
+        user column: 'user_id'
+        company column: 'company_id'
         version false
     }
 }

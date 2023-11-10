@@ -13,11 +13,11 @@ export class UserTypeService {
 
   // ...
   createUserType(userType: string): Observable<UserTypeData> {
-    return this.http.post<UserTypeData>(`${Settings.API_URL}/userType/create-user-type`, {userType: userType});
+    return this.http.post<UserTypeData>(`${Settings.API_URL}/userType/create`, {userType: userType});
   }
 
   listUserTypes(): Observable<UserTypeData[]> {
-    return this.http.get<UserTypeData[]>(`${Settings.API_URL}/userType/list-user-types`);
+    return this.http.get<UserTypeData[]>(`${Settings.API_URL}/userType/list`);
   }
 
 }

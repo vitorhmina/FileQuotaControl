@@ -10,7 +10,7 @@ class User {
 	Boolean enabled
 	String token
 	Date tokenLimit
-	Long userTypeId
+	UserType userType
 
 	static constraints = {
 		username blank: false, nullable: false, unique: true
@@ -21,7 +21,7 @@ class User {
 		enabled nullable: true
 		token nullable: true
 		tokenLimit nullable: true
-		userTypeId blank: false, nullable: false
+		userType blank: false, nullable: false
 	}
 
 	static mapping = {
@@ -34,7 +34,7 @@ class User {
 		enabled column: 'enabled'
 		token column: 'token'
 		tokenLimit column: 'token_limit'
-		userTypeId column: 'user_type_id'
+		userType column: 'user_type_id'
 		version false
 	}
 }

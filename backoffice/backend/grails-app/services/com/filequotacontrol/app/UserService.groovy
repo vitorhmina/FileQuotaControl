@@ -5,53 +5,82 @@ import groovy.util.logging.Slf4j
 @Slf4j("log")
 class UserService {
 
-    // Service method to create a User
-    UserData createUser(String username, String firstName, String lastName, String email, String password) {
+    UserTypeService userTypeService;
+    UserService userService;
+    User loggedInUser = AuthenticationService.getLoggedInUser();
+
+    // Service method to register a User
+    UserData registerUser(UserData userData, String password) {
+        // Log a message indicating the service operation
+        log.info("[createUser] Service To Register User")
+
+        User newUser = userService.createUser(userData, password)
+
+        try {
+            newUser.userType = userTypeService.getUserTypeById(2);
+            newUser.save();
+
+            // Verify if the save operation was successful or not
+            if (!newUser || !newUser.id) {
+                log.error("Failed to save the user: $newUser")
+                throw new RuntimeException("Failed to save the user");
+            }
+
+            // Build UserData and return it
+            return buildUserData(newUser)
+        } catch (Exception e) {
+            log.error("Exception during user registration", e)
+            throw new RuntimeException("Failed to save the user", e)
+        }
+    }
+
+//    /create by admin
+//    {
+//        User /createUser = /createUser
+//        /createUser.userTypeId= variable
+//        /createUser.save()
+//
+//        buildUserData(/createUser)
+//    }
+
+    // Service method to create a User object
+    User createUser(UserData userData, String password) {
         // Log a message indicating the service operation
         log.info("[createUser] Service To Create User")
 
         // Validate input data
-        if (!username || !firstName || !lastName || !email || !password) {
+        if (!userData.username || !userData.firstName || !userData.lastName || !userData.email || !password) {
             throw new IllegalArgumentException("User data cannot be null or empty");
         }
 
-        // Create a new User instance and save it
+        // Create a new User instance
         User newUser = new User(
-                username: username,
-                firstName: firstName,
-                lastName: lastName,
-                email: email,
+                username: userData.username,
+                firstName: userData.firstName,
+                lastName: userData.lastName,
+                email: userData.email,
                 password: password,
                 enabled: true,
                 token: null,
                 tokenLimit: null,
-                userTypeId: 2,
-        ).save()
+                userType: null,
+        )
 
-        // Verify if the save operation was successful or not
-        if (!newUser || !newUser.id) {
-            throw new RuntimeException("Failed to save the user");
-        }
-
-        // Build UserData and return it
-        return buildUserData(newUser)
+        // Return User Instance
+        return newUser
     }
 
-    // Service method to list Users with User Type
+    // Service method to list Users
     List<UserData> listUsers() {
         // Log a message indicating the service operation
-        log.info("[listUsersWithUserType] Service To List Users with User Type")
+        log.info("[listUsers] Service To List Users")
 
         // Retrieve a list of all users from the database
         List<User> users = User.list()
 
-        // Build UserData for each User and store them in a list, including user type
+        // Build UserData for each User and store them in a list
         List<UserData> userDataList = users.collect { user ->
-            def userData = buildUserData(user)
-            // Fetch the user type using userTypeId
-            UserType userType = UserType.get(user.userTypeId)
-            userData.userType = userType ? userType.userType : null
-            userData
+            buildUserData(user)
         }
 
         return userDataList

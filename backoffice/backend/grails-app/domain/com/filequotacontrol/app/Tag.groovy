@@ -4,19 +4,19 @@ class Tag {
     Long id
     String label
     String color
-    Long companyId
+    Company company
 
     static constraints = {
         label blank: false, nullable: false
         color blank: false, nullable: false
-        companyId blank: false, nullable: false
+        company blank: false, nullable: false
     }
 
     static mapping = {
         table 'TAG'
         label column: 'label'
         color column: 'color'
-        companyId column: 'company_id'
+        company column: 'company_id'
         version false
     }
 }

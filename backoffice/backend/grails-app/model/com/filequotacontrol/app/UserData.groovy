@@ -5,7 +5,10 @@ class UserData {
 	String firstName
 	String lastName
 	String email
-	String userType
+
+	UserData() {
+
+	}
 
 	UserData(User user) {
 		this.username = user.username

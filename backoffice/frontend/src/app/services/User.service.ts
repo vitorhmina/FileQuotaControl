@@ -21,11 +21,11 @@ export class UserService {
       password: password
     };
 
-    return this.http.post<UserData>(`${Settings.API_URL}/user/create-user`, newUser);
+    return this.http.post<UserData>(`${Settings.API_URL}/user/register`, newUser);
   }
 
   // List Users
   listUsers(): Observable<UserData[]> {
-    return this.http.get<UserData[]>(`${Settings.API_URL}/user/list-users`);
+    return this.http.get<UserData[]>(`${Settings.API_URL}/user/list`);
   }
 }

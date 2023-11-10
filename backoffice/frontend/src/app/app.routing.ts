@@ -32,25 +32,25 @@ export const viewsRoutes: Route[] = [{
     component: SaveBookmarkComponent
   },
   {
-    path: 'create-user-type',
+    path: 'UserType/create',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: CreateUserTypeComponent
   },
   {
-    path: 'list-user-types',
+    path: 'UserType/list',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListUserTypesComponent
   },
   {
-    path: 'create-user',
+    path: 'User/create',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: CreateUserComponent
   },
   {
-    path: 'list-users',
+    path: 'User/list',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListUsersComponent

@@ -29,6 +29,28 @@ class UserTypeService {
         return buildUserTypeData(newUserType);
     }
 
+    // Service method to get User Type by ID
+    UserType getUserTypeById(Long id) {
+        // Log a message indicating the service operation
+        log.info("[getUserTypeById] Service To Get User Type By ID");
+
+        // Check if the input 'id' is null or less than 1 and throw an exception if it is
+        if (id == null || id < 1) {
+            throw new IllegalArgumentException("Invalid ID");
+        }
+
+        // Retrieve the UserType instance with the given ID from the database
+        UserType userType = UserType.get(id);
+
+        // Check if the retrieved UserType instance is null and throw an exception if it is
+        if (userType == null) {
+            throw new RuntimeException("User type not found");
+        }
+
+        // Build UserTypeData and return it
+        return userType;
+    }
+
     // Service method to list User Types
     List<UserTypeData> listUserTypes() {
         // Log a message indicating the service operation

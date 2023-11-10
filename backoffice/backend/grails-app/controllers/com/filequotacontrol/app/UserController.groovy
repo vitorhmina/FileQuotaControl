@@ -8,16 +8,21 @@ class UserController {
 
     UserService userService
 
-    def createUser() {
+    def registerUser() {
         Map requestData = request.getJSON() as Map
 
-        String username = requestData.username
-        String firstName = requestData.firstName
-        String lastName = requestData.lastName
-        String email = requestData.email
+        // Extract user data from the request
+        UserData userData = new UserData(
+                username: requestData.username,
+                firstName: requestData.firstName,
+                lastName: requestData.lastName,
+                email: requestData.email
+        )
+
         String password = requestData.password
 
-        UserData result = userService.createUser(username, firstName, lastName, email, password)
+        // Call the UserService to register a new user with default user type (id = 2)
+        UserData result = userService.registerUser(userData, password)
         render(result as JSON)
     }
 
