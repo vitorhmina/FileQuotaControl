@@ -10,10 +10,15 @@ import {SaveBookmarkComponent} from './save-bookmark/save-bookmark.component';
 import {MyBookmarksComponent} from './my-bookmarks/my-bookmarks.component';
 import {LoginComponent} from './login/login.component';
 import {LogoutComponent} from './logout/logout.component';
+
 import {CreateUserTypeComponent} from "./create-user-type/create-user-type.component";
 import {ListUserTypesComponent} from "./list-user-types/list-user-types.component";
+
 import {CreateUserComponent} from "./create-user/create-user.component";
 import {ListUsersComponent} from "./list-users/list-users.component";
+
+import {RegisterCompanyComponent} from "./register-company/register-company.component";
+import {ListCompaniesComponent} from "./list-companies/list-companies.component";
 
 @NgModule({
   imports: [
@@ -33,6 +38,8 @@ import {ListUsersComponent} from "./list-users/list-users.component";
     ListUserTypesComponent,
     CreateUserComponent,
     ListUsersComponent,
+    RegisterCompanyComponent,
+    ListCompaniesComponent,
     LoginComponent,
     LogoutComponent
   ]

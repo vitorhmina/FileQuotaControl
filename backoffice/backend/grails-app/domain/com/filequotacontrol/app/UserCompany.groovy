@@ -1,6 +1,7 @@
 package com.filequotacontrol.app
 
 class UserCompany {
+    Long id
     String role
     User user
     Company company

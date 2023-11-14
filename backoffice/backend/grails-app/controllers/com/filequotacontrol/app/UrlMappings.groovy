@@ -17,5 +17,8 @@ class UrlMappings {
 
 		post "/user/register"(controller: 'user', action: 'registerUser')
 		get "/user/list"(controller: 'user', action: 'listUsers')
+
+		post "/company/register"(controller: 'company', action: 'registerCompany')
+		get "/company/list"(controller: 'company', action: 'listCompanies')
 	}
 }

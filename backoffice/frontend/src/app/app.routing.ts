@@ -3,10 +3,16 @@ import {NgModule} from '@angular/core';
 import {HomeComponent} from './view/home/home.component';
 import {SaveBookmarkComponent} from './view/save-bookmark/save-bookmark.component';
 import {MyBookmarksComponent} from './view/my-bookmarks/my-bookmarks.component';
+
 import {CreateUserTypeComponent} from './view/create-user-type/create-user-type.component';
 import {ListUserTypesComponent} from './view/list-user-types/list-user-types.component';
+
 import {CreateUserComponent} from './view/create-user/create-user.component';
 import {ListUsersComponent} from './view/list-users/list-users.component';
+
+import {RegisterCompanyComponent} from './view/register-company/register-company.component';
+import {ListCompaniesComponent} from './view/list-companies/list-companies.component';
+
 import {CommonComponent} from './components/common/common.component';
 import {LoginComponent} from './view/login/login.component';
 import {LogoutComponent} from './view/logout/logout.component';
@@ -54,6 +60,18 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListUsersComponent
+  },
+  {
+    path: 'Company/register',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: RegisterCompanyComponent
+  },
+  {
+    path: 'Company/list',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListCompaniesComponent
   },
   {
     path: 'my-bookmarks',
