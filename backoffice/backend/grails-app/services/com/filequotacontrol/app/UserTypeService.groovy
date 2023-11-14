@@ -47,7 +47,7 @@ class UserTypeService {
             throw new RuntimeException("User type not found");
         }
 
-        // Build UserTypeData and return it
+        // Return the userType object
         return userType;
     }
 

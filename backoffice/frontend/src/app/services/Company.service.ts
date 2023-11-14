@@ -17,6 +17,10 @@ export class CompanyService {
   }
 
   listCompanies(): Observable<CompanyData[]> {
+    return this.http.get<CompanyData[]>(`${Settings.API_URL}/company/listAll`);
+  }
+
+  listOwnedCompanies(): Observable<CompanyData[]> {
     return this.http.get<CompanyData[]>(`${Settings.API_URL}/company/list`);
   }
 

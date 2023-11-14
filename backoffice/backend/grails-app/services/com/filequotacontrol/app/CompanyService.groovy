@@ -34,6 +34,8 @@ class CompanyService {
         return buildCompanyData(newCompany)
     }
 
+
+
     // Service method to create a Company object
     Company createCompany(CompanyData companyData) {
         // Log a message indicating the service operation
@@ -54,6 +56,27 @@ class CompanyService {
         return newCompany
     }
 
+    // Service method to get Company by ID
+    Company getCompanyById(Long id) {
+        // Log a message indicating the service operation
+        log.info("[getCompanyById] Service To Get Company By ID");
+
+        // Check if the input 'id' is null or less than 1 and throw an exception if it is
+        if (id == null || id < 1) {
+            throw new IllegalArgumentException("Invalid ID");
+        }
+
+        // Retrieve the Company instance with the given ID from the database
+        Company company = Company.get(id);
+
+        // Check if the retrieved Company instance is null and throw an exception if it is
+        if (company == null) {
+            throw new RuntimeException("Company not found");
+        }
+
+        // Return the company object
+        return company;
+    }
 
     // Service method to list Companies
     List<CompanyData> listCompanies() {
@@ -70,6 +93,91 @@ class CompanyService {
         List<CompanyData> companyDataList = companies.collect { buildCompanyData(it) }
 
         return companyDataList
+    }
+
+    // Service method to list Companies owned by the logged in user
+    List<CompanyData> listOwnedCompanies() {
+        // Log a message indicating the service operation
+        log.info("[listOwnedCompanies] Service To List Companies Owned by the Logged-in User")
+
+        // Retrieve a list of UserCompany instances for the logged-in user
+        List<UserCompany> userCompanies = UserCompany.findAllByUserAndRole(loggedInUser, 'Owner')
+
+        // Extract the companies from the UserCompany instances
+        List<Company> companies = userCompanies.collect { it.company }
+
+        // Sort the companies list by id
+        companies.sort { it.id }
+
+        // Build CompanyData for each Company and store them in a list
+        List<CompanyData> companyDataList = companies.collect { buildCompanyData(it) }
+
+        return companyDataList
+    }
+
+    // Method to update both title and quota
+    CompanyData updateCompany(Long companyId, String title, Integer quota) {
+        // Create a map with updates
+        def updates = ["title": title, "quota": quota]
+
+        // Use the generic updateCompany method
+        return updateCompany(companyId, updates)
+    }
+
+    // Method to update only the title
+    CompanyData renameCompany(Long companyId, String title) {
+        // Create a map with updates
+        def updates = ["title": title]
+
+        // Use the generic updateCompany method
+        return updateCompany(companyId, updates)
+    }
+
+    CompanyData updateCompany(Long companyId, Map<String, Object> updates) {
+        // Log a message indicating the service operation
+        log.info("[updateCompany] Service To Update Company")
+
+        // Check if the company exists
+        Company company = Company.get(companyId)
+        if (company == null) {
+            throw new IllegalArgumentException("Company with id $companyId does not exist")
+        }
+
+        // Update the company properties
+        updates.each { key, value ->
+            switch (key) {
+                case "title":
+                    company.title = value
+                    break
+                case "quota":
+                    company.quota = value
+                    break
+            }
+        }
+
+        // Save the updated company to the database
+        company.save()
+
+        // Build and return CompanyData
+        return buildCompanyData(company)
+    }
+
+    // Service method to delete a Company
+    void deleteCompany(Long companyId) {
+        // Check if the company exists
+        Company company = Company.get(companyId)
+        if (company == null) {
+            throw new IllegalArgumentException("Company with id $companyId does not exist")
+        }
+
+        // Retrieve a list of UserCompany instances for the company
+        List<UserCompany> userCompanies = UserCompany.findAllByCompany(company)
+
+        // Delete the UserCompany instances
+        userCompanies.each { it.delete() }
+
+        // Delete the company
+        company.delete()
     }
 
     // A private method to build CompanyData from Company

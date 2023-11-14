@@ -19,6 +19,9 @@ class UrlMappings {
 		get "/user/list"(controller: 'user', action: 'listUsers')
 
 		post "/company/register"(controller: 'company', action: 'registerCompany')
-		get "/company/list"(controller: 'company', action: 'listCompanies')
+		get "/company/listAll"(controller: 'company', action: 'listCompanies')
+		get "/company/list"(controller: 'company', action: 'listOwnedCompanies')
+		put "/company/update"(controller: 'company', action: 'updateCompany')
+		put "/company/rename"(controller: 'company', action: 'RenameCompany')
 	}
 }

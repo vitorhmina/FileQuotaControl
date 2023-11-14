@@ -12,6 +12,7 @@ import {ListUsersComponent} from './view/list-users/list-users.component';
 
 import {RegisterCompanyComponent} from './view/register-company/register-company.component';
 import {ListCompaniesComponent} from './view/list-companies/list-companies.component';
+import {ListOwnedCompaniesComponent} from './view/list-owned-companies/list-owned-companies.component';
 
 import {CommonComponent} from './components/common/common.component';
 import {LoginComponent} from './view/login/login.component';
@@ -68,10 +69,16 @@ export const viewsRoutes: Route[] = [{
     component: RegisterCompanyComponent
   },
   {
-    path: 'Company/list',
+    path: 'Company/listAll',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListCompaniesComponent
+  },
+  {
+    path: 'Company/list',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListOwnedCompaniesComponent
   },
   {
     path: 'my-bookmarks',

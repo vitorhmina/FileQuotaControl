@@ -19,6 +19,7 @@ import {ListUsersComponent} from "./list-users/list-users.component";
 
 import {RegisterCompanyComponent} from "./register-company/register-company.component";
 import {ListCompaniesComponent} from "./list-companies/list-companies.component";
+import {ListOwnedCompaniesComponent} from "./list-owned-companies/list-owned-companies.component";
 
 @NgModule({
   imports: [
@@ -40,6 +41,7 @@ import {ListCompaniesComponent} from "./list-companies/list-companies.component"
     ListUsersComponent,
     RegisterCompanyComponent,
     ListCompaniesComponent,
+    ListOwnedCompaniesComponent,
     LoginComponent,
     LogoutComponent
   ]
