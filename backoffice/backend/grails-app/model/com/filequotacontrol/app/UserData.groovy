@@ -6,6 +6,7 @@ class UserData {
 	String lastName
 	String email
 	String token
+	Long userTypeId
 
 	UserData() {
 
@@ -17,5 +18,6 @@ class UserData {
 		this.lastName = user.lastName
 		this.email = user.email
 		this.token = user.token
+		this.userTypeId = user.userTypeId
 	}
 }

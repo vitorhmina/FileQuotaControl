@@ -34,6 +34,7 @@ class UserTypeService {
         // Log a message indicating the service operation
         log.info("[getUserTypeById] Service To Get User Type By ID");
 
+
         // Check if the input 'id' is null or less than 1 and throw an exception if it is
         if (id == null || id < 1) {
             throw new IllegalArgumentException("Invalid ID");

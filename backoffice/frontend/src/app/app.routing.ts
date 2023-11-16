@@ -10,6 +10,8 @@ import {ListUserTypesComponent} from './view/list-user-types/list-user-types.com
 import {CreateUserComponent} from './view/create-user/create-user.component';
 import {ListUsersComponent} from './view/list-users/list-users.component';
 
+import {RegisterUserComponent} from "./view/register-user/register-user.component";
+
 import {RegisterCompanyComponent} from './view/register-company/register-company.component';
 import {ListCompaniesComponent} from './view/list-companies/list-companies.component';
 import {ListOwnedCompaniesComponent} from './view/list-owned-companies/list-owned-companies.component';
@@ -55,6 +57,12 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: CreateUserComponent
+  },
+  {
+    path: 'User/register',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: RegisterUserComponent
   },
   {
     path: 'User/list',

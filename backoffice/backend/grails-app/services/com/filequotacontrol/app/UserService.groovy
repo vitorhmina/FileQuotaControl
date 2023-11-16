@@ -34,14 +34,23 @@ class UserService {
         }
     }
 
-//    /create by admin
-//    {
-//        User /createUser = /createUser
-//        /createUser.userTypeId= variable
-//        /createUser.save()
-//
-//        buildUserData(/createUser)
-//    }
+    // Service method to register a User by Admin
+    UserData registerUserByAdmin(UserData userData, String password, Long userTypeId) {
+        log.info("[createUser] Service To Register User with user type ID: ${userTypeId}")
+
+        User newUser = userService.createUser(userData, password)
+
+        UserType userType = userTypeService.getUserTypeById(userTypeId)
+        if (userType == null) {
+            log.error("User type with ID $userTypeId not found")
+            throw new RuntimeException("User type not found: $userTypeId")
+        }
+
+        newUser.userType = userType
+        newUser.save()
+
+        return buildUserData(newUser)
+    }
 
     // Service method to create a User object
     User createUser(UserData userData, String password) {
@@ -68,6 +77,29 @@ class UserService {
 
         // Return User Instance
         return newUser
+    }
+
+    // Service method to get User by ID
+    User getUserById(Long id) {
+        // Log a message indicating the service operation
+        log.info("[getUserById] Service To Get User By ID");
+
+
+        // Check if the input 'id' is null or less than 1 and throw an exception if it is
+        if (id == null || id < 1) {
+            throw new IllegalArgumentException("Invalid ID");
+        }
+
+        // Retrieve the UserType instance with the given ID from the database
+        User user = User.get(id);
+
+        // Check if the retrieved User instance is null and throw an exception if it is
+        if (user == null) {
+            throw new RuntimeException("User not found");
+        }
+
+        // Return the user object
+        return user;
     }
 
     // Service method to list Users

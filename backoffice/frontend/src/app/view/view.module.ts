@@ -14,6 +14,8 @@ import {LogoutComponent} from './logout/logout.component';
 import {CreateUserTypeComponent} from "./create-user-type/create-user-type.component";
 import {ListUserTypesComponent} from "./list-user-types/list-user-types.component";
 
+import {RegisterUserComponent} from "./register-user/register-user.component";
+
 import {CreateUserComponent} from "./create-user/create-user.component";
 import {ListUsersComponent} from "./list-users/list-users.component";
 
@@ -40,6 +42,7 @@ import {ListOwnedCompaniesComponent} from "./list-owned-companies/list-owned-com
     CreateUserComponent,
     ListUsersComponent,
     RegisterCompanyComponent,
+    RegisterUserComponent,
     ListCompaniesComponent,
     ListOwnedCompaniesComponent,
     LoginComponent,

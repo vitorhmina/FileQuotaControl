@@ -24,7 +24,7 @@ export class CreateUserTypeComponent {
       // If userType is not blank, make the service call
       this.userTypeService.createUserType(this.userType).pipe(first()).subscribe((result: UserTypeData) => {
         if (result) {
-          this.router.navigate(['app', 'home']).then(() => noop());
+          this.router.navigate(['app', 'api-index']).then(() => noop());
         }
       });
     }

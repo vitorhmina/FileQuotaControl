@@ -24,7 +24,7 @@ export class RegisterCompanyComponent {
       // If title is not blank, make the service call
       this.companyService.registerCompany(this.title).pipe(first()).subscribe((result: CompanyData) => {
         if (result) {
-          this.router.navigate(['app', 'home']).then(() => noop());
+          this.router.navigate(['app', 'api-index']).then(() => noop());
         }
       });
     }

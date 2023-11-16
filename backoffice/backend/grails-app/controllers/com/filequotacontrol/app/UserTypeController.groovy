@@ -17,6 +17,16 @@ class UserTypeController {
         render(result as JSON)
     }
 
+    def getUserTypeById() {
+        def id = params.id as Long
+
+        // Call the UserTypeService to get UserTypeData by ID
+        UserTypeData userTypeData = userTypeService.getUserTypeById(id)
+
+        // Render the UserTypeData as JSON
+        render(userTypeData as JSON)
+    }
+
     def listUserTypes() {
         // Call the UserTypeService to retrieve a list of all user types
         List<UserTypeData> userTypes = userTypeService.listUserTypes()
@@ -38,5 +48,6 @@ class UserTypeController {
         def id = params.id as Long
         userTypeService.deleteUserType(id)
     }
+
 
 }

@@ -11,11 +11,14 @@ class UrlMappings {
 
 		post "/userType/create"(controller: 'userType', action: 'createUserType')
 		get "/userType/list"(controller: 'userType', action: 'listUserTypes')
-		get "/userType/get/$id"(controller: 'userType', action: 'getUserTypebyId')
+		get "/userType/get/$id"(controller: 'userType', action: 'getUserTypeById')
 		put "/userType/update"(controller: 'userType', action: 'updateUserType')
 		delete "/userType/delete"(controller: 'userType', action: 'deleteUserType')
 
+
+		post "/user/create"(controller: 'user', action: 'registerUserByAdmin')
 		post "/user/register"(controller: 'user', action: 'registerUser')
+		get "/user/get/$id"(controller: 'user', action: 'getUserById')
 		get "/user/list"(controller: 'user', action: 'listUsers')
 
 		post "/company/register"(controller: 'company', action: 'registerCompany')

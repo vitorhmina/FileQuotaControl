@@ -10,5 +10,11 @@
   <input id="email" type="text" [(ngModel)]="email"/>
   <span>Password </span>
   <input id="password" type="text" [(ngModel)]="password"/>
+  <span>UserType </span>
+  <select [(ngModel)]="userTypeId" name="userType">
+    <option *ngFor="let userType of userTypeList" [value]="userType.userTypeId">{{ userType.userType }}</option>
+  </select>
+
+
   <button (click)="onButtonClick()">Submit</button>
 </div>

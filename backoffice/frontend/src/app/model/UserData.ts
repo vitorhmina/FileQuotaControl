@@ -6,4 +6,5 @@ export interface UserData {
   password: string;
   token: string;
   userType: string;
+  userTypeId: number;
 }
