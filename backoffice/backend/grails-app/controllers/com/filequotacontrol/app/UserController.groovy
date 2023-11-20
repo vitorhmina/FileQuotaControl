@@ -62,7 +62,4 @@ class UserController {
         // Render the list of users as JSON
         render(users as JSON)
     }
-
-
-
 }

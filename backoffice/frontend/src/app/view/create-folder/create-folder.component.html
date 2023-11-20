@@ -1,0 +1,9 @@
+<div class="create-wrapper">
+  <p><a href="/#app/home">Home</a></p>
+  <select [(ngModel)]="companyId" name="company">
+    <option *ngFor="let company of companyList" [value]="company.companyId">{{ company.title }}</option>
+  </select>
+  <span>Name </span>
+  <input id="name" type="text" [(ngModel)]="name"/>
+  <button (click)="onButtonClick()">Submit</button>
+</div>

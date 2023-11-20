@@ -27,6 +27,9 @@ import {CreateTagComponent} from "./create-tag/create-tag.component";
 import {ListTagsComponent} from "./list-tags/list-tags.component";
 import {ListCompanyTagsComponent} from "./list-company-tags/list-company-tags.component";
 
+import {CreateFolderComponent} from "./create-folder/create-folder.component";
+import {ListCompanyFoldersComponent} from "./list-company-folders/list-company-folders.component";
+
 @NgModule({
   imports: [
     CommonModule,
@@ -52,6 +55,8 @@ import {ListCompanyTagsComponent} from "./list-company-tags/list-company-tags.co
     CreateTagComponent,
     ListTagsComponent,
     ListCompanyTagsComponent,
+    CreateFolderComponent,
+    ListCompanyFoldersComponent,
     LoginComponent,
     LogoutComponent
   ]

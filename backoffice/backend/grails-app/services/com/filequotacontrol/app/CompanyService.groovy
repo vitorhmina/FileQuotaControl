@@ -34,8 +34,6 @@ class CompanyService {
         return buildCompanyData(newCompany)
     }
 
-
-
     // Service method to create a Company object
     Company createCompany(CompanyData companyData) {
         // Log a message indicating the service operation

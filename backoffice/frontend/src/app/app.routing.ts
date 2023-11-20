@@ -20,6 +20,9 @@ import {CreateTagComponent} from './view/create-tag/create-tag.component';
 import {ListTagsComponent} from './view/list-tags/list-tags.component';
 import {ListCompanyTagsComponent} from './view/list-company-tags/list-company-tags.component';
 
+import {CreateFolderComponent} from './view/create-folder/create-folder.component';
+import {ListCompanyFoldersComponent} from "./view/list-company-folders/list-company-folders.component";
+
 import {CommonComponent} from './components/common/common.component';
 import {LoginComponent} from './view/login/login.component';
 import {LogoutComponent} from './view/logout/logout.component';
@@ -109,6 +112,18 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListCompanyTagsComponent
+  },
+  {
+    path: 'Folder/create',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: CreateFolderComponent
+  },
+  {
+    path: 'Folder/listCompanyFolders',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListCompanyFoldersComponent
   },
   {
     path: 'my-bookmarks',

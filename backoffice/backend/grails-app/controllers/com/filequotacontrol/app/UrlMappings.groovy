@@ -30,5 +30,8 @@ class UrlMappings {
 		post "/tag/create"(controller: 'tag', action: 'createTag')
 		get "/tag/listAll"(controller: 'tag', action: 'listTags')
 		get "/tag/list/$companyId"(controller: 'tag', action: 'listCompanyTags')
+
+		post "/folder/create"(controller: 'folder', action: 'createFolder')
+		get "/folder/list/$companyId"(controller: 'folder', action: 'listCompanyFolders')
 	}
 }
