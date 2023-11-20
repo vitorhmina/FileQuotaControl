@@ -16,6 +16,10 @@ import {RegisterCompanyComponent} from './view/register-company/register-company
 import {ListCompaniesComponent} from './view/list-companies/list-companies.component';
 import {ListOwnedCompaniesComponent} from './view/list-owned-companies/list-owned-companies.component';
 
+import {CreateTagComponent} from './view/create-tag/create-tag.component';
+import {ListTagsComponent} from './view/list-tags/list-tags.component';
+import {ListCompanyTagsComponent} from './view/list-company-tags/list-company-tags.component';
+
 import {CommonComponent} from './components/common/common.component';
 import {LoginComponent} from './view/login/login.component';
 import {LogoutComponent} from './view/logout/logout.component';
@@ -87,6 +91,24 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListOwnedCompaniesComponent
+  },
+  {
+    path: 'Tag/create',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: CreateTagComponent
+  },
+  {
+    path: 'Tag/listAll',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListTagsComponent
+  },
+  {
+    path: 'Tag/listCompanyTags',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListCompanyTagsComponent
   },
   {
     path: 'my-bookmarks',

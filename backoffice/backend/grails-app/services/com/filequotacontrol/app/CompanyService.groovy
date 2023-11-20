@@ -176,6 +176,12 @@ class CompanyService {
         // Delete the UserCompany instances
         userCompanies.each { it.delete() }
 
+        // Retrieve a list of Tag instances for the company
+        List<Tag> tags = Tag.findAllByCompany(company)
+
+        // Delete the Tag instances
+        tags.each { it.delete() }
+
         // Delete the company
         company.delete()
     }

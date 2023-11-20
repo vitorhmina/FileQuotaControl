@@ -1,6 +1,6 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import {CreateUserTypeComponent} from './create.component';
+import {CreateUserTypeComponent} from './create-user-type.component';
 
 describe('RegisterCompanyComponent', () => {
   let component: CreateUserTypeComponent;

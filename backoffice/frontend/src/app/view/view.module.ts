@@ -23,6 +23,10 @@ import {RegisterCompanyComponent} from "./register-company/register-company.comp
 import {ListCompaniesComponent} from "./list-companies/list-companies.component";
 import {ListOwnedCompaniesComponent} from "./list-owned-companies/list-owned-companies.component";
 
+import {CreateTagComponent} from "./create-tag/create-tag.component";
+import {ListTagsComponent} from "./list-tags/list-tags.component";
+import {ListCompanyTagsComponent} from "./list-company-tags/list-company-tags.component";
+
 @NgModule({
   imports: [
     CommonModule,
@@ -45,6 +49,9 @@ import {ListOwnedCompaniesComponent} from "./list-owned-companies/list-owned-com
     RegisterUserComponent,
     ListCompaniesComponent,
     ListOwnedCompaniesComponent,
+    CreateTagComponent,
+    ListTagsComponent,
+    ListCompanyTagsComponent,
     LoginComponent,
     LogoutComponent
   ]

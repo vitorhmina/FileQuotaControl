@@ -12,7 +12,7 @@ describe('RegisterUserComponent', () => {
     })
       .compileComponents();
 
-    fixture = TestBed.registerComponent(RegisterUserComponent);
+    fixture = TestBed.createComponent(RegisterUserComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
