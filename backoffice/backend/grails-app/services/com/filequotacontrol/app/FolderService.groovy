@@ -32,14 +32,37 @@ class FolderService {
         return buildFolderData(newFolder)
     }
 
+    // Service method to get Folder by ID
+    Folder getFolderById(Long id) {
+        // Log a message indicating the service operation
+        log.info("[getFolderById] Service To Get Folder By ID");
+
+
+        // Check if the input 'id' is null or less than 1 and throw an exception if it is
+        if (id == null || id < 1) {
+            throw new IllegalArgumentException("Invalid ID");
+        }
+
+        // Retrieve the Folder instance with the given ID from the database
+        Folder folder = Folder.get(id);
+
+        // Check if the retrieved Folder instance is null and throw an exception if it is
+        if (folder == null) {
+            throw new RuntimeException("Folder not found");
+        }
+
+        // Return the folder object
+        return folder;
+    }
+
     List<FolderData> listFoldersByCompany(Long companyId) {
         // Log a message indicating the service operation
-        log.info("[listCompanyTags] Service To List Tags for Company ID: ${companyId}")
+        log.info("[listFoldersByCompany] Service To List Folders for Company ID: ${companyId}")
 
         // Retrieve the company by ID
         Company company = companyService.getCompanyById(companyId)
 
-        // Retrieve a list of tags for the specified company from the database
+        // Retrieve a list of folders for the specified company from the database
         List<Folder> folders = Folder.findAllByCompany(company)
 
         // Sort the folders list by id

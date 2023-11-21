@@ -23,11 +23,15 @@ import {ListCompanyTagsComponent} from './view/list-company-tags/list-company-ta
 import {CreateFolderComponent} from './view/create-folder/create-folder.component';
 import {ListCompanyFoldersComponent} from "./view/list-company-folders/list-company-folders.component";
 
+import {CreateDocumentComponent} from './view/create-document/create-document.component';
+import {ListFolderDocumentsComponent} from "./view/list-folder-documents/list-folder-documents.component";
+
 import {CommonComponent} from './components/common/common.component';
 import {LoginComponent} from './view/login/login.component';
 import {LogoutComponent} from './view/logout/logout.component';
 import {AuthenticationGuard} from './guards/authentication.guard';
 import {ApiIndexComponent} from "./view/api-index/api-index.component";
+
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -124,6 +128,18 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListCompanyFoldersComponent
+  },
+  {
+    path: 'Document/create',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: CreateDocumentComponent
+  },
+  {
+    path: 'Document/listFolderDocuments',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListFolderDocumentsComponent
   },
   {
     path: 'my-bookmarks',

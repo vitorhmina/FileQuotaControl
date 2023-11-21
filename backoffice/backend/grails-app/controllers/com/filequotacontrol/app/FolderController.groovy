@@ -21,6 +21,16 @@ class FolderController {
         render(result as JSON)
     }
 
+    def getFolderById() {
+        def id = params.id as Long
+
+        // Call the FolderService to get FolderData by ID
+        FolderData folderData = folderService.getFolderById(id)
+
+        // Render the FolderData as JSON
+        render(folderData as JSON)
+    }
+
     def listCompanyFolders() {
         def companyId = params.getLong('companyId')
 

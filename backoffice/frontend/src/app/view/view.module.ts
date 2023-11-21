@@ -30,6 +30,9 @@ import {ListCompanyTagsComponent} from "./list-company-tags/list-company-tags.co
 import {CreateFolderComponent} from "./create-folder/create-folder.component";
 import {ListCompanyFoldersComponent} from "./list-company-folders/list-company-folders.component";
 
+import {CreateDocumentComponent} from "./create-document/create-document.component";
+import {ListFolderDocumentsComponent} from "./list-folder-documents/list-folder-documents.component";
+
 @NgModule({
   imports: [
     CommonModule,
@@ -57,6 +60,8 @@ import {ListCompanyFoldersComponent} from "./list-company-folders/list-company-f
     ListCompanyTagsComponent,
     CreateFolderComponent,
     ListCompanyFoldersComponent,
+    CreateDocumentComponent,
+    ListFolderDocumentsComponent,
     LoginComponent,
     LogoutComponent
   ]

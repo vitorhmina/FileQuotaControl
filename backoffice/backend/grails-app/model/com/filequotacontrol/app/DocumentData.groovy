@@ -6,6 +6,10 @@ class DocumentData {
     Date creationDate
     String status
 
+    DocumentData() {
+
+    }
+
     DocumentData(Document document) {
         this.title = document.title
         this.description = document.description

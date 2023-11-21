@@ -13,8 +13,6 @@ CREATE TABLE DOCUMENT (
 );
 
 INSERT INTO DOCUMENT (title, description, creation_date, status, user_id, company_id, folder_id)
-VALUES ('First File', 'description', NOW(), 'ACTIVE', 1, 1, NULL);
+VALUES ('First Document', 'description', NOW(), 'ACTIVE', 1, 1, 1);
 
-INSERT INTO DOCUMENT (title, description, creation_date, status, user_id, company_id, folder_id)
-VALUES ('First Folder File', 'description', NOW(), 'ACTIVE', 1, 1, 1);
 

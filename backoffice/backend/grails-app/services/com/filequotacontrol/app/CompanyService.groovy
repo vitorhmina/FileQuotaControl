@@ -7,6 +7,7 @@ class CompanyService {
 
     UserCompanyService userCompanyService;
     CompanyService companyService;
+    FolderService folderService;
 
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
@@ -29,6 +30,14 @@ class CompanyService {
 
         // Create a UserCompany object to connect User and Company
         userCompanyService.createUserCompany('Owner', loggedInUser, newCompany)
+
+        // Create a Root Folder for the Company
+        FolderData folderData = new FolderData(
+                name: "${newCompany.title} Root"
+        )
+
+        // Create a Root Folder for the Company
+        folderService.createFolder(folderData, newCompany.id)
 
         // Build Company and return it
         return buildCompanyData(newCompany)

@@ -1,4 +1,5 @@
 export interface FolderData {
+    folderId: number;
     name: string;
     creationDate: string;
     status: string;
