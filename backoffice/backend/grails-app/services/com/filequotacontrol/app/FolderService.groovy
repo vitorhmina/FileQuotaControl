@@ -6,11 +6,12 @@ import groovy.util.logging.Slf4j
 class FolderService {
 
     CompanyService companyService;
+    FolderService folderService;
 
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
     // Service method to create a Folder
-    FolderData createFolder(FolderData folderData, Long companyId) {
+    FolderData createFolder(FolderData folderData, Long companyId, Long folderId) {
         log.info("[createFolder] Service To Create a Folder for Company ID: ${companyId}")
 
         Company company = companyService.getCompanyById(companyId)
@@ -20,13 +21,24 @@ class FolderService {
             throw new RuntimeException("Company not found: $companyId")
         }
 
+        Folder folder = null
+        if (folderId) {
+            folder = folderService.getFolderById(folderId)
+
+            if (folder == null || folder.company.id != companyId) {
+                log.error("Parent folder with ID $folderId not found in the specified company")
+                throw new RuntimeException("Invalid parent folder: $folderId")
+            }
+        }
+
         // Create a new Folder instance and save it
         Folder newFolder = new Folder([
                 name: folderData.name,
                 creationDate: new Date(),
                 status: 'ACTIVE',
                 user: loggedInUser,
-                company: company
+                company: company,
+                folder: folder,
         ]).save();
 
         return buildFolderData(newFolder)

@@ -7,6 +7,7 @@ class Folder {
     String status
     User user
     Company company
+    Folder folder
 
     static constraints = {
         name blank: false, nullable: false
@@ -14,6 +15,7 @@ class Folder {
         status blank: false, nullable: false
         user blank: false, nullable: false
         company blank: false, nullable: false
+        folder blank: true, nullable: true
     }
 
     static mapping = {
@@ -23,6 +25,7 @@ class Folder {
         status column: 'status'
         user column: 'user_id'
         company column: 'company_id'
+        folder column: 'folder_id'
         version false
     }
 }

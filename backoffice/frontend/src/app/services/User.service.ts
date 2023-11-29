@@ -43,4 +43,5 @@ export class UserService {
 
     return this.http.post<UserData>(`${Settings.API_URL}/user/create`, newUser);
   }
+
 }

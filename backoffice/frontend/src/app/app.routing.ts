@@ -9,7 +9,6 @@ import {ListUserTypesComponent} from './view/list-user-types/list-user-types.com
 
 import {CreateUserComponent} from './view/create-user/create-user.component';
 import {ListUsersComponent} from './view/list-users/list-users.component';
-
 import {RegisterUserComponent} from "./view/register-user/register-user.component";
 
 import {RegisterCompanyComponent} from './view/register-company/register-company.component';
@@ -26,11 +25,15 @@ import {ListCompanyFoldersComponent} from "./view/list-company-folders/list-comp
 import {CreateDocumentComponent} from './view/create-document/create-document.component';
 import {ListFolderDocumentsComponent} from "./view/list-folder-documents/list-folder-documents.component";
 
+import {GenerateFolderLinkComponent} from "./view/generate-folder-link/generate-folder-link.component";
+
 import {CommonComponent} from './components/common/common.component';
 import {LoginComponent} from './view/login/login.component';
 import {LogoutComponent} from './view/logout/logout.component';
 import {AuthenticationGuard} from './guards/authentication.guard';
 import {ApiIndexComponent} from "./view/api-index/api-index.component";
+
+
 
 
 export const viewsRoutes: Route[] = [{
@@ -140,6 +143,12 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListFolderDocumentsComponent
+  },
+  {
+    path: 'Linkable/folderLink',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: GenerateFolderLinkComponent
   },
   {
     path: 'my-bookmarks',

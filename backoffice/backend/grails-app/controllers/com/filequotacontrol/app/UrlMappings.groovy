@@ -20,6 +20,7 @@ class UrlMappings {
 		post "/user/register"(controller: 'user', action: 'registerUser')
 		get "/user/get/$id"(controller: 'user', action: 'getUserById')
 		get "/user/list"(controller: 'user', action: 'listUsers')
+		delete "/user/delete/$id"(controller: 'user', action: 'deleteUser')
 
 		post "/company/register"(controller: 'company', action: 'registerCompany')
 		get "/company/listAll"(controller: 'company', action: 'listCompanies')
@@ -38,5 +39,8 @@ class UrlMappings {
 		post "/document/create"(controller: 'document', action: 'createDocument')
 		get "/document/get/$id"(controller: 'document', action: 'getDocumentById')
 		get "/document/list/$folderId"(controller: 'document', action: 'listFolderDocuments')
+
+		post "/linkable/documentLink"(controller: 'linkable', action: 'generateDocumentLink')
+		post "/linkable/folderLink"(controller: 'linkable', action: 'generateFolderLink')
 	}
 }

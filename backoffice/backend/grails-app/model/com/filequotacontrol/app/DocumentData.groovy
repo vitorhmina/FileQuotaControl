@@ -1,6 +1,7 @@
 package com.filequotacontrol.app
 
 class DocumentData {
+    Long documentId
     String title
     String description
     Date creationDate
@@ -15,5 +16,6 @@ class DocumentData {
         this.description = document.description
         this.creationDate = document.creationDate
         this.status = document.status
+        this.documentId = document.id
     }
 }

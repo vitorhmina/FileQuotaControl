@@ -12,9 +12,11 @@ import { CompanyService } from '../../services/Company.service';
   styleUrls: ['./create-folder.component.less']
 })
 export class CreateFolderComponent {
-  name: string;
-  companyId: number;
-  companyList: CompanyData[] = [];
+    name: string;
+    selectedCompanyId: number;
+    companyList: CompanyData[] = [];
+    folderId: number;
+    folderList: FolderData[] = [];
 
   constructor(
       private readonly folderService: FolderService,
@@ -31,10 +33,26 @@ export class CreateFolderComponent {
         });
   }
 
+    onCompanyChange() {
+        // Check if a company is selected
+        if (this.selectedCompanyId) {
+            this.folderService
+                .listCompanyFolders(this.selectedCompanyId)
+                .pipe(first())
+                .subscribe((result: FolderData[]) => {
+                    this.folderList = result;
+                });
+        } else {
+            // Clear the tag list if no company is selected
+            this.folderList = [];
+        }
+    }
+
   onButtonClick(): void {
     // Check if any of the fields are blank or null
 
-    const companyIdNumber: number = +this.companyId;
+      const companyIdNumber: number = +this.selectedCompanyId;
+      const folderIdNumber: number = +this.folderId;
 
     if (!this.name ) {
       // Show an error message to the user, indicating that all fields must be filled
@@ -42,9 +60,10 @@ export class CreateFolderComponent {
     } else {
         name: this.name;
         companyId: companyIdNumber;
+        folderId: folderIdNumber;
 
       this.folderService
-          .createFolder(this.name, companyIdNumber)
+          .createFolder(this.name, companyIdNumber, folderIdNumber)
           .pipe(first())
           .subscribe((result: FolderData) => {
             if (result) {

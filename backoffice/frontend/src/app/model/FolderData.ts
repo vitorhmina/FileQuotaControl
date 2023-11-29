@@ -7,4 +7,6 @@ export interface FolderData {
     userId: number;
     company: string;
     companyId: number;
+    parentfolder: string;
+    parentfolderId: number;
 }

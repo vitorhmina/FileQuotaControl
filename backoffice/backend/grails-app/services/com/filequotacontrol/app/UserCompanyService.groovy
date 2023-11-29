@@ -27,9 +27,8 @@ class UserCompanyService {
         // Save the UserCompany to the database
         userCompany.save()
 
-        /*
         // Return the created UserCompany instance
-        return buildUserCompanyData(userCompany);*/
+        return userCompany;
     }
 
     // A private method to build UserCompanyData from UserCompany

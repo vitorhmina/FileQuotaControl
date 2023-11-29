@@ -16,8 +16,9 @@ class FolderController {
         )
 
         Long companyId = requestData.companyId
+        Long folderId = requestData.folderId
 
-        FolderData result = folderService.createFolder(folderData, companyId)
+        FolderData result = folderService.createFolder(folderData, companyId, folderId)
         render(result as JSON)
     }
 

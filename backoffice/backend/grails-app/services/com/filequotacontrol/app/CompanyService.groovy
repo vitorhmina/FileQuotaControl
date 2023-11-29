@@ -37,7 +37,7 @@ class CompanyService {
         )
 
         // Create a Root Folder for the Company
-        folderService.createFolder(folderData, newCompany.id)
+        folderService.createFolder(folderData, newCompany.id, null)
 
         // Build Company and return it
         return buildCompanyData(newCompany)

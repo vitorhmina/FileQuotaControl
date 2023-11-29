@@ -10,10 +10,11 @@ import { FolderData } from '../model/FolderData';
 export class FolderService {
     constructor(private readonly http: HttpClient) {}
 
-    createFolder(name: string, companyId: number): Observable<FolderData> {
+    createFolder(name: string, companyId: number, folderId: number): Observable<FolderData> {
         return this.http.post<FolderData>(`${Settings.API_URL}/folder/create`, {
             name: name,
-            companyId: companyId
+            companyId: companyId,
+            folderId: folderId
         });
     }
 
