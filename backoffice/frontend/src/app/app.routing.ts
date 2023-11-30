@@ -26,12 +26,15 @@ import {CreateDocumentComponent} from './view/create-document/create-document.co
 import {ListFolderDocumentsComponent} from "./view/list-folder-documents/list-folder-documents.component";
 
 import {GenerateFolderLinkComponent} from "./view/generate-folder-link/generate-folder-link.component";
+import {GenerateDocumentLinkComponent} from "./view/generate-document-link/generate-document-link.component";
 
 import {CommonComponent} from './components/common/common.component';
 import {LoginComponent} from './view/login/login.component';
 import {LogoutComponent} from './view/logout/logout.component';
 import {AuthenticationGuard} from './guards/authentication.guard';
 import {ApiIndexComponent} from "./view/api-index/api-index.component";
+import {ListFolderLinksComponent} from "./view/list-folder-links/list-folder-links.component";
+import {ListDocumentLinksComponent} from "./view/list-document-links/list-document-links.component";
 
 
 
@@ -149,6 +152,24 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: GenerateFolderLinkComponent
+  },
+  {
+    path: 'Linkable/documentLink',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: GenerateDocumentLinkComponent
+  },
+  {
+    path: 'Linkable/listFolderLinks',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListFolderLinksComponent
+  },
+  {
+    path: 'Linkable/listDocumentLinks',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListDocumentLinksComponent
   },
   {
     path: 'my-bookmarks',

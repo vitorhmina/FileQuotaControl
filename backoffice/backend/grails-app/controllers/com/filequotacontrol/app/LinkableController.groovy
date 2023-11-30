@@ -12,7 +12,7 @@ class LinkableController {
     def generateDocumentLink() {
         def requestData = request.getJSON() as Map
 
-        Long interval = requestData.interval
+        Integer interval = requestData.interval
         Long documentId = requestData.documentId
 
         LinkableData result = linkableService.generateDocumentLink(interval, documentId)
@@ -28,5 +28,25 @@ class LinkableController {
 
         LinkableData result = linkableService.generateFolderLink(interval, folderId)
         render(result as JSON)
+    }
+
+    def listFolderLinks() {
+        def folderId = params.getLong('folderId')
+
+        // Call the LinkableService to retrieve a list of linkables for the specified folder
+        List<LinkableData> links = linkableService.listFolderLinks(folderId)
+
+        // Render the list of links as JSON
+        render(links as JSON)
+    }
+
+    def listDocumentLinks() {
+        def documentId = params.getLong('documentId')
+
+        // Call the LinkableService to retrieve a list of linkables for the specified document
+        List<LinkableData> links = linkableService.listDocumentLinks(documentId)
+
+        // Render the list of links as JSON
+        render(links as JSON)
     }
 }

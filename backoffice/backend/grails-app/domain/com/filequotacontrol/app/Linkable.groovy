@@ -10,15 +10,15 @@ class Linkable {
     static constraints = {
         publicLink blank: false, nullable: false
         publicLinkExpiration blank: false, nullable: false
-        document blank: false, nullable: false
-        folder blank: false, nullable: false
+        document nullable: true
+        folder nullable: true
     }
 
     static mapping = {
         table 'LINKABLE'
         publicLink column: 'public_link'
         publicLinkExpiration column: 'public_link_expiration'
-        document column: 'file_id'
+        document column: 'document_id'
         folder column: 'folder_id'
         version false
     }

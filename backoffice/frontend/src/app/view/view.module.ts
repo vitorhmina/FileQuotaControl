@@ -34,6 +34,10 @@ import {CreateDocumentComponent} from "./create-document/create-document.compone
 import {ListFolderDocumentsComponent} from "./list-folder-documents/list-folder-documents.component";
 
 import {GenerateFolderLinkComponent} from "./generate-folder-link/generate-folder-link.component";
+import {GenerateDocumentLinkComponent} from "./generate-document-link/generate-document-link.component";
+import {ListFolderLinksComponent} from "./list-folder-links/list-folder-links.component";
+import {ListDocumentLinksComponent} from "./list-document-links/list-document-links.component";
+
 
 @NgModule({
   imports: [
@@ -65,6 +69,9 @@ import {GenerateFolderLinkComponent} from "./generate-folder-link/generate-folde
     CreateDocumentComponent,
     ListFolderDocumentsComponent,
     GenerateFolderLinkComponent,
+    GenerateDocumentLinkComponent,
+    ListFolderLinksComponent,
+    ListDocumentLinksComponent,
     LoginComponent,
     LogoutComponent
   ]
