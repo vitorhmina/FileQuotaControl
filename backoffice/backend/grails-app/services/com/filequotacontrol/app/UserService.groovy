@@ -1,6 +1,8 @@
 package com.filequotacontrol.app
 
 import groovy.util.logging.Slf4j
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
+import java.security.SecureRandom
 
 @Slf4j("log")
 class UserService {
@@ -8,6 +10,8 @@ class UserService {
     UserTypeService userTypeService;
     UserService userService;
     User loggedInUser = AuthenticationService.getLoggedInUser();
+
+    BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10, new SecureRandom())
 
     // Service method to register a User
     UserData registerUser(UserData userData, String password) {
@@ -62,13 +66,16 @@ class UserService {
             throw new IllegalArgumentException("User data cannot be null or empty");
         }
 
+        // Encode the password
+        String encodedPassword = passwordEncoder.encode(password)
+
         // Create a new User instance
         User newUser = new User(
                 username: userData.username,
                 firstName: userData.firstName,
                 lastName: userData.lastName,
                 email: userData.email,
-                password: password,
+                password: encodedPassword,
                 enabled: true,
                 token: null,
                 tokenLimit: null,
