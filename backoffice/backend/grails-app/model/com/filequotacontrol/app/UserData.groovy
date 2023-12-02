@@ -1,6 +1,7 @@
 package com.filequotacontrol.app
 
 class UserData {
+	Long userId
 	String username
 	String firstName
 	String lastName
@@ -19,5 +20,7 @@ class UserData {
 		this.email = user.email
 		this.token = user.token
 		this.userTypeId = user.userTypeId
+		this.userId = user.id
+
 	}
 }

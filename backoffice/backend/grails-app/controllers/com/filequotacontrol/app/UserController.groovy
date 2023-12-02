@@ -62,4 +62,14 @@ class UserController {
         // Render the list of users as JSON
         render(users as JSON)
     }
+
+    def listCompanyUsers() {
+        def companyId = params.getLong('companyId')
+
+        // Call the UserService to retrieve a list of users for the specified company
+        List<UserData> users = userService.listCompanyUsers(companyId)
+
+        // Render the list of users as JSON
+        render(users as JSON)
+    }
 }

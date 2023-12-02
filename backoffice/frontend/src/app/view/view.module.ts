@@ -23,6 +23,10 @@ import {RegisterCompanyComponent} from "./register-company/register-company.comp
 import {ListCompaniesComponent} from "./list-companies/list-companies.component";
 import {ListOwnedCompaniesComponent} from "./list-owned-companies/list-owned-companies.component";
 
+import {CreateUserCompanyComponent} from "./create-user-company/create-user-company.component";
+import {ListCompanyEmployeesComponent} from "./list-company-employees/list-company-employees.component";
+import {ListUserRolesComponent} from "./list-user-roles/list-user-roles.component";
+
 import {CreateTagComponent} from "./create-tag/create-tag.component";
 import {ListTagsComponent} from "./list-tags/list-tags.component";
 import {ListCompanyTagsComponent} from "./list-company-tags/list-company-tags.component";
@@ -61,6 +65,9 @@ import {ListDocumentLinksComponent} from "./list-document-links/list-document-li
     RegisterUserComponent,
     ListCompaniesComponent,
     ListOwnedCompaniesComponent,
+    CreateUserCompanyComponent,
+    ListCompanyEmployeesComponent,
+    ListUserRolesComponent,
     CreateTagComponent,
     ListTagsComponent,
     ListCompanyTagsComponent,

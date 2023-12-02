@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Settings } from '../../configuration/settings';
 import { UserData } from '../model/UserData';
+import {TagData} from "../model/TagData";
 
 @Injectable({
   providedIn: 'root'
@@ -42,6 +43,10 @@ export class UserService {
     };
 
     return this.http.post<UserData>(`${Settings.API_URL}/user/create`, newUser);
+  }
+
+  listCompanyUsers(companyId: number): Observable<UserData[]> {
+    return this.http.get<UserData[]>(`${Settings.API_URL}/user/list/${companyId}`);
   }
 
 }

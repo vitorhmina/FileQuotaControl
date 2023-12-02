@@ -20,6 +20,7 @@ class UrlMappings {
 		post "/user/register"(controller: 'user', action: 'registerUser')
 		get "/user/get/$id"(controller: 'user', action: 'getUserById')
 		get "/user/list"(controller: 'user', action: 'listUsers')
+		get "/user/list/$companyId"(controller: 'user', action: 'listCompanyUsers')
 		delete "/user/delete/$id"(controller: 'user', action: 'deleteUser')
 
 		post "/company/register"(controller: 'company', action: 'registerCompany')
@@ -27,6 +28,10 @@ class UrlMappings {
 		get "/company/list"(controller: 'company', action: 'listOwnedCompanies')
 		put "/company/update"(controller: 'company', action: 'updateCompany')
 		put "/company/rename"(controller: 'company', action: 'renameCompany')
+
+		post "/userCompany/create"(controller: 'userCompany', action: 'assignUserRole')
+		get "/userCompany/list/$companyId"(controller: 'userCompany', action: 'listCompanyEmployees')
+		get "/userCompany/listUserRoles"(controller: 'userCompany', action: 'listUserRoles')
 
 		post "/tag/create"(controller: 'tag', action: 'createTag')
 		get "/tag/listAll"(controller: 'tag', action: 'listTags')

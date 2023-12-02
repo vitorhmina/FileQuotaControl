@@ -29,7 +29,7 @@ class CompanyService {
         }
 
         // Create a UserCompany object to connect User and Company
-        userCompanyService.createUserCompany('Owner', loggedInUser, newCompany)
+        userCompanyService.createUserCompany('Owner', loggedInUser.id, newCompany.id)
 
         // Create a Root Folder for the Company
         FolderData folderData = new FolderData(
@@ -67,6 +67,7 @@ class CompanyService {
     Company getCompanyById(Long id) {
         // Log a message indicating the service operation
         log.info("[getCompanyById] Service To Get Company By ID");
+
 
         // Check if the input 'id' is null or less than 1 and throw an exception if it is
         if (id == null || id < 1) {

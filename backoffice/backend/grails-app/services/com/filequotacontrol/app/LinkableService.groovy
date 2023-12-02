@@ -2,10 +2,8 @@ package com.filequotacontrol.app
 
 import groovy.util.logging.Slf4j
 import groovy.time.TimeCategory
-import grails.gorm.transactions.Transactional
 
 @Slf4j("log")
-@Transactional
 class LinkableService {
 
     FolderService folderService;

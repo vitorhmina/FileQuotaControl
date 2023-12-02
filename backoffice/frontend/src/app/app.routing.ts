@@ -35,9 +35,9 @@ import {AuthenticationGuard} from './guards/authentication.guard';
 import {ApiIndexComponent} from "./view/api-index/api-index.component";
 import {ListFolderLinksComponent} from "./view/list-folder-links/list-folder-links.component";
 import {ListDocumentLinksComponent} from "./view/list-document-links/list-document-links.component";
-
-
-
+import {CreateUserCompanyComponent} from "./view/create-user-company/create-user-company.component";
+import {ListCompanyEmployeesComponent} from './view/list-company-employees/list-company-employees.component';
+import {ListUserRolesComponent} from "./view/list-user-roles/list-user-roles.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -104,6 +104,24 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListOwnedCompaniesComponent
+  },
+  {
+    path: 'UserCompany/create',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: CreateUserCompanyComponent
+  },
+  {
+    path: 'UserCompany/list',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListCompanyEmployeesComponent
+  },
+  {
+    path: 'UserCompany/listUserRoles',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListUserRolesComponent
   },
   {
     path: 'Tag/create',

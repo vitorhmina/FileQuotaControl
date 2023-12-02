@@ -9,6 +9,7 @@ class UserService {
 
     UserTypeService userTypeService;
     UserService userService;
+    CompanyService companyService;
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
     BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10, new SecureRandom())
@@ -91,7 +92,6 @@ class UserService {
         // Log a message indicating the service operation
         log.info("[getUserById] Service To Get User By ID");
 
-
         // Check if the input 'id' is null or less than 1 and throw an exception if it is
         if (id == null || id < 1) {
             throw new IllegalArgumentException("Invalid ID");
@@ -123,6 +123,29 @@ class UserService {
         }
 
         return userDataList
+    }
+
+    // Service method to list Users for a specific company
+    List<UserData> listCompanyUsers(Long companyId) {
+        // Log a message indicating the service operation
+        log.info("[listCompanyUsers] Service To List Users for Company ID: ${companyId}")
+
+        // Retrieve the company by ID
+        Company company = companyService.getCompanyById(companyId)
+
+        // Retrieve a list of userCompany for the specified company from the database
+        List<UserCompany> userCompanyList = UserCompany.findAllByCompany(company)
+
+        // Extract the User objects from UserCompany
+        List<User> userList = userCompanyList.collect { it.user }
+
+        // Sort the userList by id
+        userList.sort { it.id }
+
+        // Build TagData for each Tag and store them in a list
+        List<UserData> users = userList.collect { buildUserData(it) }
+
+        return users
     }
 
     // Service method to update a User
