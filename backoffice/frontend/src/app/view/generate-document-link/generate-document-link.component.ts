@@ -36,7 +36,7 @@ export class GenerateDocumentLinkComponent {
 
   ngOnInit() {
     this.companyService
-        .listOwnedCompanies()
+        .listUserEnrolledCompanies()
         .pipe(first())
         .subscribe((result: CompanyData[]) => {
           this.companyList = result;

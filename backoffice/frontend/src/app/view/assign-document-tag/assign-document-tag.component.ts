@@ -39,7 +39,7 @@ export class AssignDocumentTagComponent {
 
   ngOnInit() {
     this.companyService
-        .listOwnedCompanies()
+        .listUserEnrolledCompanies()
         .pipe(first())
         .subscribe((result: CompanyData[]) => {
           this.companyList = result;

@@ -26,7 +26,7 @@ export class ListCompanyTagsComponent implements OnInit {
 
   ngOnInit() {
     this.companyService
-        .listOwnedCompanies()
+        .listUserEnrolledCompanies()
         .pipe(first())
         .subscribe((result: CompanyData[]) => {
           this.companyList = result;

@@ -25,7 +25,7 @@ export class CreateTagComponent {
 
   ngOnInit() {
     this.companyService
-        .listOwnedCompanies()
+        .listUserEnrolledCompanies()
         .pipe(first())
         .subscribe((result: CompanyData[]) => {
           this.companyList = result;

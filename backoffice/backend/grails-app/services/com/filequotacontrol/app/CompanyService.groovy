@@ -123,6 +123,26 @@ class CompanyService {
         return companyDataList
     }
 
+    // Service method to list Companies enrolled by the logged in user
+    List<CompanyData> listUserEnrolledCompanies() {
+        // Log a message indicating the service operation
+        log.info("[listUserEnrolledCompanies] Service To List Companies Enrolled by the Logged-in User")
+
+        // Retrieve a list of UserCompany instances for the logged-in user
+        List<UserCompany> userCompanies = UserCompany.findAllByUser(loggedInUser)
+
+        // Extract the companies from the UserCompany instances
+        List<Company> companies = userCompanies.collect { it.company }
+
+        // Sort the companies list by id
+        companies.sort { it.id }
+
+        // Build CompanyData for each Company and store them in a list
+        List<CompanyData> companyDataList = companies.collect { buildCompanyData(it) }
+
+        return companyDataList
+    }
+
     // Method to update both title and quota
     CompanyData updateCompany(Long companyId, String title, Integer quota) {
         // Create a map with updates

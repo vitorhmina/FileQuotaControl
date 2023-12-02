@@ -1,8 +1,6 @@
 import {Route, RouterModule, Routes} from '@angular/router';
 import {NgModule} from '@angular/core';
 import {HomeComponent} from './view/home/home.component';
-import {SaveBookmarkComponent} from './view/save-bookmark/save-bookmark.component';
-import {MyBookmarksComponent} from './view/my-bookmarks/my-bookmarks.component';
 
 import {CreateUserTypeComponent} from './view/create-user-type/create-user-type.component';
 import {ListUserTypesComponent} from './view/list-user-types/list-user-types.component';
@@ -14,6 +12,7 @@ import {RegisterUserComponent} from "./view/register-user/register-user.componen
 import {RegisterCompanyComponent} from './view/register-company/register-company.component';
 import {ListCompaniesComponent} from './view/list-companies/list-companies.component';
 import {ListOwnedCompaniesComponent} from './view/list-owned-companies/list-owned-companies.component';
+import {ListUserEnrolledCompaniesComponent} from './view/list-user-enrolled-companies/list-user-enrolled-companies.component';
 
 import {CreateTagComponent} from './view/create-tag/create-tag.component';
 import {ListTagsComponent} from './view/list-tags/list-tags.component';
@@ -52,12 +51,6 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ApiIndexComponent
-  },
-  {
-    path: 'save',
-    canActivate: [AuthenticationGuard],
-    data: {permissions: {only: []}},
-    component: SaveBookmarkComponent
   },
   {
     path: 'UserType/create',
@@ -102,10 +95,16 @@ export const viewsRoutes: Route[] = [{
     component: ListCompaniesComponent
   },
   {
-    path: 'Company/list',
+    path: 'Company/listOwned',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListOwnedCompaniesComponent
+  },
+  {
+    path: 'Company/list',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListUserEnrolledCompaniesComponent
   },
   {
     path: 'UserCompany/create',
@@ -202,12 +201,6 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListDocumentLinksComponent
-  },
-  {
-    path: 'my-bookmarks',
-    canActivate: [AuthenticationGuard],
-    data: {permissions: {only: []}},
-    component: MyBookmarksComponent
   }
 ];
 

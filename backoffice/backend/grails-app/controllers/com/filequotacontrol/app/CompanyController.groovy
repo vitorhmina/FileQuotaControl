@@ -50,6 +50,14 @@ class CompanyController {
         render(ownedCompanies as JSON)
     }
 
+    def listUserEnrolledCompanies() {
+        // Call the CompanyService to retrieve a list of all companies
+        List<CompanyData> companies = companyService.listUserEnrolledCompanies();
+
+        // Render the list of companies as JSON
+        render(companies as JSON)
+    }
+
     def updateCompany() {
         // Extract data from the request
         Map requestData = request.getJSON() as Map

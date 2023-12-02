@@ -6,8 +6,6 @@ import {NgxPermissionsModule} from 'ngx-permissions';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {ModalModule} from 'ngx-bootstrap';
 import {HomeComponent} from './home/home.component';
-import {SaveBookmarkComponent} from './save-bookmark/save-bookmark.component';
-import {MyBookmarksComponent} from './my-bookmarks/my-bookmarks.component';
 import {LoginComponent} from './login/login.component';
 import {LogoutComponent} from './logout/logout.component';
 
@@ -22,6 +20,7 @@ import {ListUsersComponent} from "./list-users/list-users.component";
 import {RegisterCompanyComponent} from "./register-company/register-company.component";
 import {ListCompaniesComponent} from "./list-companies/list-companies.component";
 import {ListOwnedCompaniesComponent} from "./list-owned-companies/list-owned-companies.component";
+import {ListUserEnrolledCompaniesComponent} from "./list-user-enrolled-companies/list-user-enrolled-companies.component";
 
 import {CreateUserCompanyComponent} from "./create-user-company/create-user-company.component";
 import {ListCompanyEmployeesComponent} from "./list-company-employees/list-company-employees.component";
@@ -57,8 +56,6 @@ import {ListDocumentLinksComponent} from "./list-document-links/list-document-li
   ],
   declarations: [
     HomeComponent,
-    SaveBookmarkComponent,
-    MyBookmarksComponent,
     CreateUserTypeComponent,
     ListUserTypesComponent,
     CreateUserComponent,
@@ -67,6 +64,7 @@ import {ListDocumentLinksComponent} from "./list-document-links/list-document-li
     RegisterUserComponent,
     ListCompaniesComponent,
     ListOwnedCompaniesComponent,
+    ListUserEnrolledCompaniesComponent,
     CreateUserCompanyComponent,
     ListCompanyEmployeesComponent,
     ListUserRolesComponent,

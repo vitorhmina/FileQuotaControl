@@ -31,7 +31,7 @@ export class CreateDocumentComponent {
 
   ngOnInit() {
     this.companyService
-        .listOwnedCompanies()
+        .listUserEnrolledCompanies()
         .pipe(first())
         .subscribe((result: CompanyData[]) => {
           this.companyList = result;

@@ -6,6 +6,7 @@ import groovy.util.logging.Slf4j
 class TagService {
 
     CompanyService companyService;
+    TagService tagService;
 
     // Service method to create a Tag
     TagData createTag(TagData tagData, Long companyId) {
@@ -107,7 +108,7 @@ class TagService {
     // Service method to delete a Tag
     void deleteTag(Long tagId) {
         // Check if the tag exists
-        Tag tag = Tag.get(tagId)
+        Tag tag = tagService.getTagById(tagId)
         if (tag == null) {
             throw new IllegalArgumentException("Tag with id $tagId does not exist")
         }
