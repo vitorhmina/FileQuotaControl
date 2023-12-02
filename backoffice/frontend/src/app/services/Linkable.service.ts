@@ -3,8 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Settings } from '../../configuration/settings';
 import { LinkableData } from '../model/LinkableData';
-import {TagData} from "../model/TagData";
-
 @Injectable({
     providedIn: 'root'
 })

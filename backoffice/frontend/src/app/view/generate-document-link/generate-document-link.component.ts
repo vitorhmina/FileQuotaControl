@@ -84,7 +84,6 @@ export class GenerateDocumentLinkComponent {
     } else {
       interval: this.interval;
       documentId: documentIdNumber;
-      console.log(interval)
 
       this.linkableService
           .generateDocumentLink(interval, documentIdNumber)

@@ -27,6 +27,29 @@ class TagService {
         return buildTagData(newTag)
     }
 
+    // Service method to get Tag by ID
+    Tag getTagById(Long id) {
+        // Log a message indicating the service operation
+        log.info("[getTagById] Service To Get Tag By ID");
+
+
+        // Check if the input 'id' is null or less than 1 and throw an exception if it is
+        if (id == null || id < 1) {
+            throw new IllegalArgumentException("Invalid ID");
+        }
+
+        // Retrieve the Tag instance with the given ID from the database
+        Tag tag = Tag.get(id);
+
+        // Check if the retrieved Tag instance is null and throw an exception if it is
+        if (tag == null) {
+            throw new RuntimeException("Tag not found");
+        }
+
+        // Return the tag object
+        return tag;
+    }
+
     // Service method to list Tags
     List<TagData> listTags() {
         // Log a message indicating the service operation

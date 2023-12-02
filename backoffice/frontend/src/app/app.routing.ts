@@ -38,6 +38,8 @@ import {ListDocumentLinksComponent} from "./view/list-document-links/list-docume
 import {CreateUserCompanyComponent} from "./view/create-user-company/create-user-company.component";
 import {ListCompanyEmployeesComponent} from './view/list-company-employees/list-company-employees.component';
 import {ListUserRolesComponent} from "./view/list-user-roles/list-user-roles.component";
+import {AssignFolderTagComponent} from "./view/assign-folder-tag/assign-folder-tag.component";
+import {AssignDocumentTagComponent} from "./view/assign-document-tag/assign-document-tag.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -140,6 +142,18 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListCompanyTagsComponent
+  },
+  {
+    path: 'TagAssociation/folderTag',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: AssignFolderTagComponent
+  },
+  {
+    path: 'TagAssociation/documentTag',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: AssignDocumentTagComponent
   },
   {
     path: 'Folder/create',

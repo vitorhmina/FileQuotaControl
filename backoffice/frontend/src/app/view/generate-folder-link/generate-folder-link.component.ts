@@ -64,7 +64,6 @@ export class GenerateFolderLinkComponent {
     } else {
       interval: this.interval;
       folderId: folderIdNumber;
-      console.log(interval)
 
       this.linkableService
           .generateFolderLink(interval, folderIdNumber)

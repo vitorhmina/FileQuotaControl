@@ -31,6 +31,9 @@ import {CreateTagComponent} from "./create-tag/create-tag.component";
 import {ListTagsComponent} from "./list-tags/list-tags.component";
 import {ListCompanyTagsComponent} from "./list-company-tags/list-company-tags.component";
 
+import {AssignFolderTagComponent} from "./assign-folder-tag/assign-folder-tag.component";
+import {AssignDocumentTagComponent} from "./assign-document-tag/assign-document-tag.component";
+
 import {CreateFolderComponent} from "./create-folder/create-folder.component";
 import {ListCompanyFoldersComponent} from "./list-company-folders/list-company-folders.component";
 
@@ -41,7 +44,6 @@ import {GenerateFolderLinkComponent} from "./generate-folder-link/generate-folde
 import {GenerateDocumentLinkComponent} from "./generate-document-link/generate-document-link.component";
 import {ListFolderLinksComponent} from "./list-folder-links/list-folder-links.component";
 import {ListDocumentLinksComponent} from "./list-document-links/list-document-links.component";
-
 
 @NgModule({
   imports: [
@@ -71,6 +73,8 @@ import {ListDocumentLinksComponent} from "./list-document-links/list-document-li
     CreateTagComponent,
     ListTagsComponent,
     ListCompanyTagsComponent,
+    AssignFolderTagComponent,
+    AssignDocumentTagComponent,
     CreateFolderComponent,
     ListCompanyFoldersComponent,
     CreateDocumentComponent,
