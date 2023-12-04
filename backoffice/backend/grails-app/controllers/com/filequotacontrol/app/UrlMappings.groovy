@@ -35,6 +35,8 @@ class UrlMappings {
 		get "/tag/get/$tagId"(controller: 'tag', action: 'getTagById')
 		get "/tag/listAll"(controller: 'tag', action: 'listTags')
 		get "/tag/list/$companyId"(controller: 'tag', action: 'listCompanyTags')
+		put "/tag/update/$tagId"(controller: 'tag', action: 'updateTag')
+		delete "/tag/delete/$tagId"(controller: 'tag', action: 'deleteTag')
 
 		post "/tagAssociation/folderTag"(controller: 'tagAssociation', action: 'assignTagFolder')
 		post "/tagAssociation/documentTag"(controller: 'tagAssociation', action: 'assignTagDocument')

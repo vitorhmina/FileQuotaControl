@@ -47,6 +47,8 @@ import {UpdateFolderComponent} from "./view/update-folder/update-folder.componen
 import {MoveFolderComponent} from "./view/move-folder/move-folder.component";
 import {MoveDocumentComponent} from "./view/move-document/move-document.component";
 import {UpdateDocumentComponent} from "./view/update-document/update-document.component";
+import {DeleteTagComponent} from "./view/delete-tag/delete-tag.component";
+import {UpdateTagComponent} from "./view/update-tag/update-tag.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -149,6 +151,18 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListCompanyTagsComponent
+  },
+  {
+    path: 'Tag/update',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UpdateTagComponent
+  },
+  {
+    path: 'Tag/delete',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: DeleteTagComponent
   },
   {
     path: 'TagAssociation/folderTag',

@@ -13,7 +13,7 @@ class TagAssociationService {
     TagAssociationData assignTagDocument(Long tagId, Long documentId) {
         log.info("[assignTagDocument] Service To Assign a Tag to Document ID: ${documentId}")
 
-        Tag tag = tagService.getTagById(tagId)
+        Tag tag = Tag.get(tagId)
         if (tag == null) {
             log.error("Tag with ID $tagId not found")
             throw new RuntimeException("Tag not found: $tagId")
@@ -39,7 +39,7 @@ class TagAssociationService {
     TagAssociationData assignTagFolder(Long tagId, Long folderId) {
         log.info("[assignTagFolder] Service To Assign a Tag to Folder ID: ${folderId}")
 
-        Tag tag = tagService.getTagById(tagId)
+        Tag tag = Tag.get(tagId)
         if (tag == null) {
             log.error("Tag with ID $tagId not found")
             throw new RuntimeException("Tag not found: $tagId")

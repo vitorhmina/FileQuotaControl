@@ -33,16 +33,16 @@ export class DocumentService {
   }
 
   updateDocument(documentId: number, newName: string, newDescription: string): Observable<DocumentData> {
-  return this.http.put<DocumentData>(`${Settings.API_URL}/document/update/${documentId}`, {
-    newName: newName,
-    newDescription: newDescription
-  });
+    return this.http.put<DocumentData>(`${Settings.API_URL}/document/update/${documentId}`, {
+      newName: newName,
+      newDescription: newDescription
+    });
   }
 
   moveDocument(documentId: number, newFolderId: number): Observable<DocumentData> {
-  return this.http.put<DocumentData>(`${Settings.API_URL}/document/move/${documentId}`, {
-    newFolderId: newFolderId
-  });
+    return this.http.put<DocumentData>(`${Settings.API_URL}/document/move/${documentId}`, {
+      newFolderId: newFolderId
+    });
   }
   deleteDocument(documentId: number): Observable<DocumentData[]> {
       return this.http.delete<DocumentData[]>(`${Settings.API_URL}/document/delete/${documentId}`);

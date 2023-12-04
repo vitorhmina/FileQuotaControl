@@ -2,12 +2,10 @@ import { Component } from '@angular/core';
 import {first, noop} from 'rxjs';
 import { CompanyData } from '../../model/CompanyData';
 import { FolderData } from '../../model/FolderData';
-import {DocumentData} from "../../model/DocumentData";
 import { Router } from '@angular/router';
 import { CompanyService } from '../../services/Company.service';
 import { FolderService } from '../../services/Folder.service';
 import { DocumentService } from '../../services/Document.service';
-import {document} from "ngx-bootstrap";
 
 @Component({
     selector: 'fqc-delete-document',

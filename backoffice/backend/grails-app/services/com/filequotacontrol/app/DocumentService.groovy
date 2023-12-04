@@ -38,18 +38,18 @@ class DocumentService {
     }
 
     // Service method to get Document by ID
-    DocumentData getDocumentById(Long id) {
+    DocumentData getDocumentById(Long documentId) {
         // Log a message indicating the service operation
-        log.info("[getDocumentById] Service To Get Document with ID: ${id}");
+        log.info("[getDocumentById] Service To Get Document with ID: ${documentId}");
 
 
         // Check if the input 'id' is null or less than 1 and throw an exception if it is
-        if (id == null || id < 1) {
+        if (documentId == null || documentId < 1) {
             throw new IllegalArgumentException("Invalid ID");
         }
 
         // Retrieve the Document instance with the given ID from the database
-        Document document = Document.get(id);
+        Document document = Document.get(documentId);
 
         // Check if the retrieved Document instance is null and throw an exception if it is
         if (document == null) {

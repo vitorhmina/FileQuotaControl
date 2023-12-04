@@ -1,12 +1,13 @@
 package com.filequotacontrol.app
 
 import groovy.util.logging.Slf4j
+import grails.gorm.transactions.Transactional
 
 @Slf4j("log")
+@Transactional
 class TagService {
 
     CompanyService companyService;
-    TagService tagService;
 
     // Service method to create a Tag
     TagData createTag(TagData tagData, Long companyId) {
@@ -29,26 +30,25 @@ class TagService {
     }
 
     // Service method to get Tag by ID
-    Tag getTagById(Long id) {
+    TagData getTagById(Long tagId) {
         // Log a message indicating the service operation
-        log.info("[getTagById] Service To Get Tag By ID");
+        log.info("[getTagById] Service To Get Tag with ID: ${tagId}");
 
-
-        // Check if the input 'id' is null or less than 1 and throw an exception if it is
-        if (id == null || id < 1) {
+        // Check if the input 'tagId' is null or less than 1 and throw an exception if it is
+        if (tagId == null || tagId < 1) {
             throw new IllegalArgumentException("Invalid ID");
         }
 
-        // Retrieve the Tag instance with the given ID from the database
-        Tag tag = Tag.get(id);
+        // Retrieve the Tag instance with the given tagId from the database
+        Tag tag = Tag.get(tagId);
 
         // Check if the retrieved Tag instance is null and throw an exception if it is
         if (tag == null) {
             throw new RuntimeException("Tag not found");
         }
 
-        // Return the tag object
-        return tag;
+        // Return the tagData
+        return buildTagData(tag);
     }
 
     // Service method to list Tags
@@ -88,8 +88,10 @@ class TagService {
         return tagDataList
     }
 
-    // Service method to update a Tag
-    TagData updateTag(Long tagId, String label, String color) {
+    // Service method to update a Tag's attributes
+    TagData updateTag(Long tagId, TagData tagData) {
+        log.info("[updateTag] Service To Update Tag with ID: ${tagId}")
+
         // Check if the tag exists
         Tag tag = Tag.get(tagId)
         if (tag == null) {
@@ -97,8 +99,8 @@ class TagService {
         }
 
         // Update the tag
-        tag.label = label
-        tag.color = color
+        tag.label = tagData.label
+        tag.color = tagData.color
         tag.save(flush: true)
 
         // Return the updated TagData
@@ -106,15 +108,33 @@ class TagService {
     }
 
     // Service method to delete a Tag
-    void deleteTag(Long tagId) {
-        // Check if the tag exists
-        Tag tag = tagService.getTagById(tagId)
+    TagData deleteTag(Long tagId) {
+        // Log a message indicating the service operation
+        log.info("[deleteTag] Service To Delete Tag with ID: ${tagId}")
+
+        // Retrieve the Tag instance with the given ID from the database
+        Tag tag = Tag.get(tagId)
+
+        // Check if the retrieved Tag instance is null and throw an exception if it is
         if (tag == null) {
-            throw new IllegalArgumentException("Tag with id $tagId does not exist")
+            throw new RuntimeException("Tag not found");
         }
 
-        // Delete the tag
+        // Retrieve the list of tag associations
+        List<TagAssociation> tagAssociations = TagAssociation.findAllByTag(tag)
+
+        // Loop through tag associations
+        tagAssociations.each { tagAssociation ->
+
+            // Delete the tags associated to the deleted tag
+            tagAssociation.delete()
+        }
+
+        // Delete the selected tag
         tag.delete()
+
+        // Return the updated tag data
+        return buildTagData(tag)
     }
 
     // A private method to build TagData from Tag
