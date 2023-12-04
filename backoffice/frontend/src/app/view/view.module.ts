@@ -35,9 +35,17 @@ import {AssignDocumentTagComponent} from "./assign-document-tag/assign-document-
 
 import {CreateFolderComponent} from "./create-folder/create-folder.component";
 import {ListCompanyFoldersComponent} from "./list-company-folders/list-company-folders.component";
+import {ListCompanyDeletedFoldersComponent} from "./list-company-deleted-folders/list-company-deleted-folders.component";
+import {UpdateFolderComponent} from "./update-folder/update-folder.component";
+import {MoveFolderComponent} from "./move-folder/move-folder.component";
+import {DeleteFolderComponent} from "./delete-folder/delete-folder.component";
 
 import {CreateDocumentComponent} from "./create-document/create-document.component";
 import {ListFolderDocumentsComponent} from "./list-folder-documents/list-folder-documents.component";
+import {ListFolderDeletedDocumentsComponent} from "./list-folder-deleted-documents/list-folder-deleted-documents.component";
+import {UpdateDocumentComponent} from "./update-document/update-document.component";
+import {MoveDocumentComponent} from "./move-document/move-document.component";
+import {DeleteDocumentComponent} from "./delete-document/delete-document.component";
 
 import {GenerateFolderLinkComponent} from "./generate-folder-link/generate-folder-link.component";
 import {GenerateDocumentLinkComponent} from "./generate-document-link/generate-document-link.component";
@@ -75,8 +83,16 @@ import {ListDocumentLinksComponent} from "./list-document-links/list-document-li
     AssignDocumentTagComponent,
     CreateFolderComponent,
     ListCompanyFoldersComponent,
+    ListCompanyDeletedFoldersComponent,
+    UpdateFolderComponent,
+    MoveFolderComponent,
+    DeleteFolderComponent,
     CreateDocumentComponent,
     ListFolderDocumentsComponent,
+    ListFolderDeletedDocumentsComponent,
+    UpdateDocumentComponent,
+    MoveDocumentComponent,
+    DeleteDocumentComponent,
     GenerateFolderLinkComponent,
     GenerateDocumentLinkComponent,
     ListFolderLinksComponent,

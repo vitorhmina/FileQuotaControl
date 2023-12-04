@@ -14,7 +14,7 @@ import { FolderService } from '../../services/Folder.service';
   styleUrls: ['./create-document.component.less']
 })
 export class CreateDocumentComponent {
-  title: string;
+  name: string;
   description: string;
   selectedCompanyId: number;
   companyList: CompanyData[] = [];
@@ -58,16 +58,16 @@ export class CreateDocumentComponent {
 
     const folderIdNumber: number = +this.folderId;
 
-    if (!this.title || !this.description ) {
+    if (!this.name || !this.description ) {
       // Show an error message to the user, indicating that all fields must be filled
       alert('All fields must be filled');
     } else {
-        title: this.title;
+      name: this.name;
         description: this.description;
         folderId: folderIdNumber;
 
       this.documentService
-          .createDocument(this.title, this.description, folderIdNumber)
+          .createDocument(this.name, this.description, folderIdNumber)
           .pipe(first())
           .subscribe((result: DocumentData) => {
             if (result) {

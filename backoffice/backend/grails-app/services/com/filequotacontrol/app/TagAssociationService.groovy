@@ -19,7 +19,7 @@ class TagAssociationService {
             throw new RuntimeException("Tag not found: $tagId")
         }
 
-        Document document = documentService.getDocumentById(documentId)
+        Document document = Document.get(documentId)
         if (document == null) {
             log.error("Document with ID $documentId not found")
             throw new RuntimeException("Document not found: $documentId")
@@ -45,7 +45,7 @@ class TagAssociationService {
             throw new RuntimeException("Tag not found: $tagId")
         }
 
-        Folder folder = folderService.getFolderById(folderId)
+        Folder folder = Folder.get(folderId)
         if (folder == null) {
             log.error("Folder with ID $folderId not found")
             throw new RuntimeException("Folder not found: $folderId")

@@ -10,7 +10,7 @@
   </select>
   <span>Document</span>
   <select [(ngModel)]="selectedDocumentId" name="document" (change)="onDocumentChange()">
-    <option *ngFor="let document of documentList" [value]="document.documentId">{{ document.title }}</option>
+    <option *ngFor="let document of documentList" [value]="document.documentId">{{ document.name }}</option>
   </select>
 
   <ng-container *ngFor="let linkable of linkableList">

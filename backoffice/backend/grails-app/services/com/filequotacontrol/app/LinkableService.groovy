@@ -13,7 +13,7 @@ class LinkableService {
     LinkableData generateDocumentLink(Integer interval, Long documentId) {
         log.info("[generateDocumentLink] Service To Generate a Link for Document ID: ${documentId}")
 
-        Document document = documentService.getDocumentById(documentId)
+        Document document = Document.get(documentId)
         if (document == null) {
             log.error("Document with ID $documentId not found")
             throw new RuntimeException("Document not found: $documentId")
@@ -32,7 +32,7 @@ class LinkableService {
     LinkableData generateFolderLink(Integer interval, Long folderId) {
         log.info("[generateFolderLink] Service To Generate a Link for Folder ID: ${folderId}")
 
-        Folder folder = folderService.getFolderById(folderId)
+        Folder folder = Folder.get(folderId)
         if (folder == null) {
             log.error("Folder with ID $folderId not found")
             throw new RuntimeException("Folder not found: $folderId")
@@ -79,7 +79,7 @@ class LinkableService {
         log.info("[listFolderLinks] Service To List Links for Folder ID: ${folderId}")
 
         // Retrieve the folder by ID
-        Folder folder = folderService.getFolderById(folderId)
+        Folder folder = Folder.get(folderId)
 
         // Retrieve a list of links for the specified folder from the database
         List<Linkable> links = Linkable.findAllByFolder(folder)
@@ -99,7 +99,7 @@ class LinkableService {
         log.info("[listDocumentLinks] Service To List Links for Document ID: ${documentId}")
 
         // Retrieve the document by ID
-        Document document = documentService.getDocumentById(documentId)
+        Document document = Document.get(documentId)
 
         // Retrieve a list of links for the specified document from the database
         List<Linkable> links = Linkable.findAllByDocument(document)

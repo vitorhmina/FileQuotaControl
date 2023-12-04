@@ -14,7 +14,7 @@
   </select>
   <span>Document </span>
   <select [(ngModel)]="documentId" name="folder">
-    <option *ngFor="let document of documentList" [value]="document.documentId">{{ document.title }}</option>
+    <option *ngFor="let document of documentList" [value]="document.documentId">{{ document.name }}</option>
   </select>
   <button (click)="onButtonClick()">Submit</button>
 </div>

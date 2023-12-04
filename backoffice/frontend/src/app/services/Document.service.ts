@@ -1,24 +1,50 @@
 import {Injectable} from "@angular/core";
 import {HttpClient} from "@angular/common/http";
 import {Observable} from "rxjs";
-import {DocumentData} from "../model/DocumentData";
 import {Settings} from "../../configuration/settings";
+import {DocumentData} from "../model/DocumentData";
+import {FolderData} from "../model/FolderData";
 
 @Injectable({
     providedIn: 'root'
 })
 export class DocumentService {
-    constructor(private readonly http: HttpClient) {}
 
-    createDocument(title: string, description: string, folderId: number): Observable<DocumentData> {
-        return this.http.post<DocumentData>(`${Settings.API_URL}/document/create`, {
-            title: title,
-            description: description,
-            folderId: folderId
-        });
-    }
+  constructor(private readonly http: HttpClient) {}
 
-    listFolderDocuments(folderId: number): Observable<DocumentData[]> {
-        return this.http.get<DocumentData[]>(`${Settings.API_URL}/document/list/${folderId}`);
-    }
+  createDocument(name: string, description: string, folderId: number): Observable<DocumentData> {
+      return this.http.post<DocumentData>(`${Settings.API_URL}/document/create`, {
+          name: name,
+          description: description,
+          folderId: folderId
+      });
+  }
+
+  getDocumentById(documentId: number): Observable<DocumentData> {
+    return this.http.get<DocumentData>(`${Settings.API_URL}/document/get/${documentId}`);
+  }
+
+  listFolderDocuments(folderId: number): Observable<DocumentData[]> {
+      return this.http.get<DocumentData[]>(`${Settings.API_URL}/document/list/${folderId}`);
+  }
+
+  listFolderDeletedDocuments(folderId: number): Observable<DocumentData[]> {
+      return this.http.get<DocumentData[]>(`${Settings.API_URL}/document/listDeleted/${folderId}`);
+  }
+
+  updateDocument(documentId: number, newName: string, newDescription: string): Observable<DocumentData> {
+  return this.http.put<DocumentData>(`${Settings.API_URL}/document/update/${documentId}`, {
+    newName: newName,
+    newDescription: newDescription
+  });
+  }
+
+  moveDocument(documentId: number, newFolderId: number): Observable<DocumentData> {
+  return this.http.put<DocumentData>(`${Settings.API_URL}/document/move/${documentId}`, {
+    newFolderId: newFolderId
+  });
+  }
+  deleteDocument(documentId: number): Observable<DocumentData[]> {
+      return this.http.delete<DocumentData[]>(`${Settings.API_URL}/document/delete/${documentId}`);
+  }
 }

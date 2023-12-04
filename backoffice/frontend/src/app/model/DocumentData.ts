@@ -1,6 +1,6 @@
 export interface DocumentData {
     documentId: number;
-    title: string;
+    name: string;
     description: string;
     creationDate: string;
     status: string;

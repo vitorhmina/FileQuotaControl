@@ -58,7 +58,7 @@ export class ListFolderDocumentsComponent implements OnInit {
     // Check if a company is selected
     if (this.selectedFolderId) {
       this.documentService
-          .listFolderDocuments(this.selectedCompanyId)
+          .listFolderDocuments(this.selectedFolderId)
           .pipe(first())
           .subscribe((result: DocumentData[]) => {
             this.documentList = result;

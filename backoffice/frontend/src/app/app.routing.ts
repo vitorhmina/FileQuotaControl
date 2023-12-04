@@ -23,6 +23,7 @@ import {ListCompanyFoldersComponent} from "./view/list-company-folders/list-comp
 
 import {CreateDocumentComponent} from './view/create-document/create-document.component';
 import {ListFolderDocumentsComponent} from "./view/list-folder-documents/list-folder-documents.component";
+import {ListFolderDeletedDocumentsComponent} from "./view/list-folder-deleted-documents/list-folder-deleted-documents.component";
 
 import {GenerateFolderLinkComponent} from "./view/generate-folder-link/generate-folder-link.component";
 import {GenerateDocumentLinkComponent} from "./view/generate-document-link/generate-document-link.component";
@@ -39,6 +40,13 @@ import {ListCompanyEmployeesComponent} from './view/list-company-employees/list-
 import {ListUserRolesComponent} from "./view/list-user-roles/list-user-roles.component";
 import {AssignFolderTagComponent} from "./view/assign-folder-tag/assign-folder-tag.component";
 import {AssignDocumentTagComponent} from "./view/assign-document-tag/assign-document-tag.component";
+import {DeleteDocumentComponent} from "./view/delete-document/delete-document.component";
+import {DeleteFolderComponent} from "./view/delete-folder/delete-folder.component";
+import {ListCompanyDeletedFoldersComponent} from "./view/list-company-deleted-folders/list-company-deleted-folders.component";
+import {UpdateFolderComponent} from "./view/update-folder/update-folder.component";
+import {MoveFolderComponent} from "./view/move-folder/move-folder.component";
+import {MoveDocumentComponent} from "./view/move-document/move-document.component";
+import {UpdateDocumentComponent} from "./view/update-document/update-document.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -167,6 +175,30 @@ export const viewsRoutes: Route[] = [{
     component: ListCompanyFoldersComponent
   },
   {
+    path: 'Folder/listCompanyDeletedFolders',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListCompanyDeletedFoldersComponent
+  },
+  {
+    path: 'Folder/update',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UpdateFolderComponent
+  },
+  {
+    path: 'Folder/move',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: MoveFolderComponent
+  },
+  {
+    path: 'Folder/delete',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: DeleteFolderComponent
+  },
+  {
     path: 'Document/create',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
@@ -177,6 +209,30 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListFolderDocumentsComponent
+  },
+  {
+    path: 'Document/listFolderDeletedDocuments',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListFolderDeletedDocumentsComponent
+  },
+  {
+    path: 'Document/update',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UpdateDocumentComponent
+  },
+  {
+    path: 'Document/move',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: MoveDocumentComponent
+  },
+  {
+    path: 'Document/delete',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: DeleteDocumentComponent
   },
   {
     path: 'Linkable/folderLink',

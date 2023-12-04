@@ -10,7 +10,7 @@
   </select>
   <span>Document </span>
   <select [(ngModel)]="documentId" name="document">
-    <option *ngFor="let document of documentList" [value]="document.documentId">{{ document.title }}</option>
+    <option *ngFor="let document of documentList" [value]="document.documentId">{{ document.name }}</option>
   </select>
   <span>Interval In Days </span>
   <input id="interval" type="text" [(ngModel)]="interval"/>

@@ -11,10 +11,9 @@
 
   <ng-container *ngFor="let document of documentList">
     <div class="folder-wrapper">
-      <div>Title: {{ document.title }}</div>
+      <div>Title: {{ document.name }}</div>
       <div>Description: {{ document.description }}</div>
       <div>Creation Date: {{ document.creationDate }}</div>
-      <div>Status: {{ document.status }}</div>
     </div>
   </ng-container>
   <ng-container *ngIf="!documentList || documentList.length === 0">No documents available.</ng-container>

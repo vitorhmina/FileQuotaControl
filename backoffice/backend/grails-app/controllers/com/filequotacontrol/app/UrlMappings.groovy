@@ -40,12 +40,20 @@ class UrlMappings {
 		post "/tagAssociation/documentTag"(controller: 'tagAssociation', action: 'assignTagDocument')
 
 		post "/folder/create"(controller: 'folder', action: 'createFolder')
-		get "/folder/get/$id"(controller: 'folder', action: 'getFolderById')
+		get "/folder/get/$folderId"(controller: 'folder', action: 'getFolderById')
 		get "/folder/list/$companyId"(controller: 'folder', action: 'listCompanyFolders')
+		get "/folder/listDeleted/$folderId"(controller: 'folder', action: 'listCompanyDeletedFolders')
+		put "/folder/update/$folderId"(controller: 'folder', action: 'updateFolderName')
+		put "/folder/move/$folderId"(controller: 'folder', action: 'moveFolder')
+		delete "/folder/delete/$folderId"(controller: 'folder', action: 'deleteFolder')
 
 		post "/document/create"(controller: 'document', action: 'createDocument')
-		get "/document/get/$id"(controller: 'document', action: 'getDocumentById')
+		get "/document/get/$documentId"(controller: 'document', action: 'getDocumentById')
 		get "/document/list/$folderId"(controller: 'document', action: 'listFolderDocuments')
+		get "/document/listDeleted/$folderId"(controller: 'document', action: 'listFolderDeletedDocuments')
+		put "/document/update/$documentId"(controller: 'document', action: 'updateDocument')
+		put "/document/move/$documentId"(controller: 'document', action: 'moveDocument')
+		delete "/document/delete/$documentId"(controller: 'document', action: 'deleteDocument')
 
 		post "/linkable/documentLink"(controller: 'linkable', action: 'generateDocumentLink')
 		post "/linkable/folderLink"(controller: 'linkable', action: 'generateFolderLink')
