@@ -31,13 +31,19 @@ export class TagService {
     return this.http.get<TagData[]>(`${Settings.API_URL}/tag/list/${companyId}`);
   }
 
+  listFolderTags(folderId: number): Observable<TagData[]> {
+    return this.http.get<TagData[]>(`${Settings.API_URL}/tag/listFolderTags/${folderId}`);
+  }
+
+  listDocumentTags(documentId: number): Observable<TagData[]> {
+    return this.http.get<TagData[]>(`${Settings.API_URL}/tag/listDocumentTags/${documentId}`);
+  }
   updateTag(tagId: number, label: string, color: string): Observable<TagData> {
     return this.http.put<TagData>(`${Settings.API_URL}/tag/update/${tagId}`, {
       label: label,
       color: color
     });
   }
-
   deleteTag(tagId: number): Observable<TagData[]> {
     return this.http.delete<TagData[]>(`${Settings.API_URL}/tag/delete/${tagId}`);
   }

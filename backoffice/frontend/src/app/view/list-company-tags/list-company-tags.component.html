@@ -1,6 +1,7 @@
 <div class="list-wrapper">
   <p><a href="/#app/home">Home</a></p>
 
+  <span>Company</span>
   <select [(ngModel)]="selectedCompanyId" name="company" (change)="onCompanyChange()">
     <option *ngFor="let company of companyList" [value]="company.companyId">{{ company.title }}</option>
   </select>

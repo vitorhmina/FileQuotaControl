@@ -4,10 +4,6 @@
   <select [(ngModel)]="selectedCompanyId" name="company" (change)="onCompanyChange()">
     <option *ngFor="let company of companyList" [value]="company.companyId">{{ company.title }}</option>
   </select>
-  <span>Tag </span>
-  <select [(ngModel)]="tagId" name="tag">
-    <option *ngFor="let tag of tagList" [value]="tag.tagId">{{ tag.label }}</option>
-  </select>
   <span>Folder </span>
   <select [(ngModel)]="selectedFolderId" name="folder" (change)="onFolderChange()">
     <option *ngFor="let folder of folderList" [value]="folder.folderId">{{ folder.name }}</option>
@@ -15,6 +11,10 @@
   <span>Document </span>
   <select [(ngModel)]="documentId" name="folder">
     <option *ngFor="let document of documentList" [value]="document.documentId">{{ document.name }}</option>
+  </select>
+  <span>Tag </span>
+  <select [(ngModel)]="tagId" name="tag">
+    <option *ngFor="let tag of tagList" [value]="tag.tagId">{{ tag.label }}</option>
   </select>
   <button (click)="onButtonClick()">Submit</button>
 </div>

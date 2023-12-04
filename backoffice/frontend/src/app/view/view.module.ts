@@ -31,11 +31,15 @@ import {ListUserRolesComponent} from "./list-user-roles/list-user-roles.componen
 import {CreateTagComponent} from "./create-tag/create-tag.component";
 import {ListTagsComponent} from "./list-tags/list-tags.component";
 import {ListCompanyTagsComponent} from "./list-company-tags/list-company-tags.component";
+import {ListFolderTagsComponent} from "./list-folder-tags/list-folder-tags.component";
+import {ListDocumentTagsComponent} from "./list-document-tags/list-document-tags.component";
 import {UpdateTagComponent} from "./update-tag/update-tag.component";
 import {DeleteTagComponent} from "./delete-tag/delete-tag.component";
 
 import {AssignFolderTagComponent} from "./assign-folder-tag/assign-folder-tag.component";
 import {AssignDocumentTagComponent} from "./assign-document-tag/assign-document-tag.component";
+import {UnassignFolderTagComponent} from "./unassign-folder-tag/unassign-folder-tag.component";
+import {UnassignDocumentTagComponent} from "./unassign-document-tag/unassign-document-tag.component";
 
 import {CreateFolderComponent} from "./create-folder/create-folder.component";
 import {ListCompanyFoldersComponent} from "./list-company-folders/list-company-folders.component";
@@ -85,10 +89,14 @@ import {ListDocumentLinksComponent} from "./list-document-links/list-document-li
     CreateTagComponent,
     ListTagsComponent,
     ListCompanyTagsComponent,
+    ListFolderTagsComponent,
+    ListDocumentTagsComponent,
     UpdateTagComponent,
     DeleteTagComponent,
     AssignFolderTagComponent,
     AssignDocumentTagComponent,
+    UnassignFolderTagComponent,
+    UnassignDocumentTagComponent,
     CreateFolderComponent,
     ListCompanyFoldersComponent,
     ListCompanyDeletedFoldersComponent,

@@ -73,6 +73,40 @@ class TagController {
     }
 
     /**
+     * Controller method to list tags associated with a folder.
+     * Path parameter: 'folderId'.
+     * Returns a list of TagData as JSON.
+     */
+    def listFolderTags() {
+        def folderId = params.getLong('folderId')
+
+        log.info("[listFolderTags] Controller method called with folderId: $folderId")
+
+        // Call the TagService to retrieve a list of tags associated with the folder
+        List<TagData> tags = tagService.listFolderTags(folderId)
+
+        // Render the list of tags as JSON
+        render(tags as JSON)
+    }
+
+    /**
+     * Controller method to list tags associated with a document.
+     * Path parameter: 'documentId'.
+     * Returns a list of TagData as JSON.
+     */
+    def listDocumentTags() {
+        def documentId = params.getLong('documentId')
+
+        log.info("[listDocumentTags] Controller method called with documentId: $documentId")
+
+        // Call the TagService to retrieve a list of tags associated with the document
+        List<TagData> tags = tagService.listDocumentTags(documentId)
+
+        // Render the list of tags as JSON
+        render(tags as JSON)
+    }
+
+    /**
      * Controller method to update a Tag.
      * Expects JSON: { 'label', 'color' }.
      * Path parameter: 'tagId'.

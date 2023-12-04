@@ -177,6 +177,14 @@ class FolderService {
             document.save()
         }
 
+        // Retrieve the list of tag associations related to the folder
+        List<TagAssociation> tagAssociations = TagAssociation.findAllByFolder(folder)
+
+        // Delete each tag association
+        tagAssociations.each { tagAssociation ->
+            tagAssociation.delete()
+        }
+
         // Return the updated folder data
         return buildFolderData(folder)
     }

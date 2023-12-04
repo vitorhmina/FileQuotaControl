@@ -25,7 +25,7 @@ class DocumentService {
 
         // Create a new Document instance and save it
         Document newDocument = new Document([
-                title: documentData.title,
+                name: documentData.name,
                 description: documentData.description,
                 creationDate: new Date(),
                 status: 'ACTIVE',
@@ -152,6 +152,14 @@ class DocumentService {
         // Check if the retrieved Document instance is null and throw an exception if it is
         if (document == null) {
             throw new RuntimeException("Document not found");
+        }
+
+        // Retrieve the list of tag associations related to the document
+        List<TagAssociation> tagAssociations = TagAssociation.findAllByDocument(document)
+
+        // Delete each tag association
+        tagAssociations.each { tagAssociation ->
+            tagAssociation.delete()
         }
 
         // Update the status of the document to "DELETED"

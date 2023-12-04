@@ -8,6 +8,11 @@ class UserTypeController {
 
     UserTypeService userTypeService
 
+    /**
+     * Controller method to create a new User Type.
+     * Expects JSON: { 'userType' }.
+     * Returns the created UserTypeData as JSON.
+     */
     def createUserType() {
         Map requestData = request.getJSON() as Map
 
@@ -17,8 +22,15 @@ class UserTypeController {
         render(result as JSON)
     }
 
+    /**
+     * Controller method to retrieve UserTypeData by ID.
+     * Path parameter: 'userTypeId'.
+     * Returns UserTypeData as JSON.
+     */
     def getUserTypeById() {
         def userTypeId = params.userTypeId as Long
+
+        log.info("[getUserTypeById] Controller method called with userTypeId: $userTypeId")
 
         // Call the UserTypeService to get UserTypeData by ID
         UserTypeData userTypeData = userTypeService.getUserTypeById(userTypeId)
@@ -27,6 +39,10 @@ class UserTypeController {
         render(userTypeData as JSON)
     }
 
+    /**
+     * Controller method to retrieve a list of all User Types.
+     * Returns a list of UserTypeData as JSON.
+     */
     def listUserTypes() {
         // Call the UserTypeService to retrieve a list of all user types
         List<UserTypeData> userTypes = userTypeService.listUserTypes()
@@ -36,8 +52,8 @@ class UserTypeController {
     }
 
     /**
-     * Controller method to update a UserType.
-     * Expects JSON: { 'userType' }.
+     * Controller method to update a User Type.
+     * Expects JSON: { 'newUserType' }.
      * Path parameter: 'userTypeId'.
      * Returns the updated UserTypeData as JSON.
      */
@@ -49,7 +65,7 @@ class UserTypeController {
 
         log.info("[updateUserType] Controller method called with userTypeId: $userTypeId")
 
-        // Call the UserTypeService to update a tag
+        // Call the UserTypeService to update a user type
         UserTypeData result = userTypeService.updateUserType(userTypeId, newUserType)
 
         // Render the updated result as JSON
@@ -57,7 +73,7 @@ class UserTypeController {
     }
 
     /**
-     * Controller method to delete a UserType by ID.
+     * Controller method to delete a User Type by ID.
      * Path parameter: 'userTypeId'.
      * Returns the updated UserTypeData as JSON.
      */
@@ -66,7 +82,7 @@ class UserTypeController {
 
         log.info("[deleteUserType] Controller method called with userTypeId: $userTypeId")
 
-        // Call the UserTypeService to delete the tag
+        // Call the UserTypeService to delete the user type
         UserTypeData userTypeData = userTypeService.deleteUserType(userTypeId)
 
         // Render the updated UserTypeData as JSON

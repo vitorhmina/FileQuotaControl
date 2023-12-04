@@ -34,11 +34,15 @@ class UrlMappings {
 		get "/tag/get/$tagId"(controller: 'tag', action: 'getTagById')
 		get "/tag/listAll"(controller: 'tag', action: 'listTags')
 		get "/tag/list/$companyId"(controller: 'tag', action: 'listCompanyTags')
+		get "/tag/listFolderTags/$folderId"(controller: 'tag', action: 'listFolderTags')
+		get "/tag/listDocumentTags/$documentId"(controller: 'tag', action: 'listDocumentTags')
 		put "/tag/update/$tagId"(controller: 'tag', action: 'updateTag')
 		delete "/tag/delete/$tagId"(controller: 'tag', action: 'deleteTag')
 
-		post "/tagAssociation/folderTag"(controller: 'tagAssociation', action: 'assignTagFolder')
-		post "/tagAssociation/documentTag"(controller: 'tagAssociation', action: 'assignTagDocument')
+		post "/tagAssociation/assignFolderTag"(controller: 'tagAssociation', action: 'assignTagFolder')
+		post "/tagAssociation/assignDocumentTag"(controller: 'tagAssociation', action: 'assignTagDocument')
+		delete "/tagAssociation/unassignFolderTag"(controller: 'tagAssociation', action: 'unassignTagFromFolder')
+		delete "/tagAssociation/unassignDocumentTag"(controller: 'tagAssociation', action: 'unassignTagFromDocument')
 
 		post "/folder/create"(controller: 'folder', action: 'createFolder')
 		get "/folder/get/$folderId"(controller: 'folder', action: 'getFolderById')

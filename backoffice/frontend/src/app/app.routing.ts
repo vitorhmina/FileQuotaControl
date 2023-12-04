@@ -17,6 +17,8 @@ import {ListUserEnrolledCompaniesComponent} from './view/list-user-enrolled-comp
 import {CreateTagComponent} from './view/create-tag/create-tag.component';
 import {ListTagsComponent} from './view/list-tags/list-tags.component';
 import {ListCompanyTagsComponent} from './view/list-company-tags/list-company-tags.component';
+import {ListFolderTagsComponent} from './view/list-folder-tags/list-folder-tags.component';
+import {ListDocumentTagsComponent} from './view/list-document-tags/list-document-tags.component';
 
 import {CreateFolderComponent} from './view/create-folder/create-folder.component';
 import {ListCompanyFoldersComponent} from "./view/list-company-folders/list-company-folders.component";
@@ -51,6 +53,8 @@ import {DeleteTagComponent} from "./view/delete-tag/delete-tag.component";
 import {UpdateTagComponent} from "./view/update-tag/update-tag.component";
 import {UpdateUserTypeComponent} from "./view/update-user-type/update-user-type.component";
 import {DeleteUserTypeComponent} from "./view/delete-user-type/delete-user-type.component";
+import {UnassignDocumentTagComponent} from "./view/unassign-document-tag/unassign-document-tag.component";
+import {UnassignFolderTagComponent} from "./view/unassign-folder-tag/unassign-folder-tag.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -167,6 +171,18 @@ export const viewsRoutes: Route[] = [{
     component: ListCompanyTagsComponent
   },
   {
+    path: 'Tag/listFolderTags',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListFolderTagsComponent
+  },
+  {
+    path: 'Tag/listDocumentTags',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ListDocumentTagsComponent
+  },
+  {
     path: 'Tag/update',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
@@ -179,16 +195,28 @@ export const viewsRoutes: Route[] = [{
     component: DeleteTagComponent
   },
   {
-    path: 'TagAssociation/folderTag',
+    path: 'TagAssociation/assignFolderTag',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: AssignFolderTagComponent
   },
   {
-    path: 'TagAssociation/documentTag',
+    path: 'TagAssociation/assignDocumentTag',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: AssignDocumentTagComponent
+  },
+  {
+    path: 'TagAssociation/unassignFolderTag',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UnassignFolderTagComponent
+  },
+  {
+    path: 'TagAssociation/unassignDocumentTag',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UnassignDocumentTagComponent
   },
   {
     path: 'Folder/create',

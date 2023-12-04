@@ -88,6 +88,44 @@ class TagService {
         return tagDataList
     }
 
+    // Service method to list tags associated with a folder
+    List<TagData> listFolderTags(Long folderId) {
+        log.info("[listFolderTags] Service To List Tags for Folder ID: ${folderId}")
+
+        Folder folder = Folder.get(folderId)
+        if (folder == null) {
+            log.error("Folder with ID $folderId not found")
+            throw new RuntimeException("Folder not found: $folderId")
+        }
+
+        // Retrieve the list of tag associations related to the folder
+        List<TagAssociation> tagAssociations = TagAssociation.findAllByFolder(folder)
+
+        // Build TagData for each tag associated with the folder and store them in a list
+        List<TagData> tagDataList = tagAssociations.collect { buildTagData(it.tag) }
+
+        return tagDataList
+    }
+
+    // Service method to list tags associated with a document
+    List<TagData> listDocumentTags(Long documentId) {
+        log.info("[listDocumentTags] Service To List Tags for Document ID: ${documentId}")
+
+        Document document = Document.get(documentId)
+        if (document == null) {
+            log.error("Document with ID $documentId not found")
+            throw new RuntimeException("Document not found: $documentId")
+        }
+
+        // Retrieve the list of tag associations related to the document
+        List<TagAssociation> tagAssociations = TagAssociation.findAllByDocument(document)
+
+        // Build TagData for each tag associated with the document and store them in a list
+        List<TagData> tagDataList = tagAssociations.collect { buildTagData(it.tag) }
+
+        return tagDataList
+    }
+
     // Service method to update a Tag's attributes
     TagData updateTag(Long tagId, TagData tagData) {
         log.info("[updateTag] Service To Update Tag with ID: ${tagId}")
