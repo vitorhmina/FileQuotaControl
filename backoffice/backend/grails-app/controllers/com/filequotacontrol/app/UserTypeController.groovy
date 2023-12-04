@@ -18,10 +18,10 @@ class UserTypeController {
     }
 
     def getUserTypeById() {
-        def id = params.id as Long
+        def userTypeId = params.userTypeId as Long
 
         // Call the UserTypeService to get UserTypeData by ID
-        UserTypeData userTypeData = userTypeService.getUserTypeById(id)
+        UserTypeData userTypeData = userTypeService.getUserTypeById(userTypeId)
 
         // Render the UserTypeData as JSON
         render(userTypeData as JSON)
@@ -35,19 +35,41 @@ class UserTypeController {
         render(userTypes as JSON)
     }
 
+    /**
+     * Controller method to update a UserType.
+     * Expects JSON: { 'userType' }.
+     * Path parameter: 'userTypeId'.
+     * Returns the updated UserTypeData as JSON.
+     */
     def updateUserType() {
-        def id = params.id as Long
-        Map requestData = request.getJSON() as Map
-        String userType = requestData.userType
+        def requestData = request.getJSON() as Map
+        def userTypeId = params.userTypeId as Long
 
-        UserTypeData result = userTypeService.updateUserType(id, userType)
+        String newUserType = requestData.newUserType
+
+        log.info("[updateUserType] Controller method called with userTypeId: $userTypeId")
+
+        // Call the UserTypeService to update a tag
+        UserTypeData result = userTypeService.updateUserType(userTypeId, newUserType)
+
+        // Render the updated result as JSON
         render(result as JSON)
     }
 
+    /**
+     * Controller method to delete a UserType by ID.
+     * Path parameter: 'userTypeId'.
+     * Returns the updated UserTypeData as JSON.
+     */
     def deleteUserType() {
-        def id = params.id as Long
-        userTypeService.deleteUserType(id)
+        def userTypeId = params.userTypeId as Long
+
+        log.info("[deleteUserType] Controller method called with userTypeId: $userTypeId")
+
+        // Call the UserTypeService to delete the tag
+        UserTypeData userTypeData = userTypeService.deleteUserType(userTypeId)
+
+        // Render the updated UserTypeData as JSON
+        render(userTypeData as JSON)
     }
-
-
 }

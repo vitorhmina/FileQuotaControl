@@ -11,6 +11,8 @@ import {LogoutComponent} from './logout/logout.component';
 
 import {CreateUserTypeComponent} from "./create-user-type/create-user-type.component";
 import {ListUserTypesComponent} from "./list-user-types/list-user-types.component";
+import {UpdateUserTypeComponent} from "./update-user-type/update-user-type.component";
+import {DeleteUserTypeComponent} from "./delete-user-type/delete-user-type.component";
 
 import {RegisterUserComponent} from "./register-user/register-user.component";
 
@@ -68,6 +70,8 @@ import {ListDocumentLinksComponent} from "./list-document-links/list-document-li
     HomeComponent,
     CreateUserTypeComponent,
     ListUserTypesComponent,
+    UpdateUserTypeComponent,
+    DeleteUserTypeComponent,
     CreateUserComponent,
     ListUsersComponent,
     RegisterCompanyComponent,

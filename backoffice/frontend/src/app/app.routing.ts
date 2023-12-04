@@ -49,6 +49,8 @@ import {MoveDocumentComponent} from "./view/move-document/move-document.componen
 import {UpdateDocumentComponent} from "./view/update-document/update-document.component";
 import {DeleteTagComponent} from "./view/delete-tag/delete-tag.component";
 import {UpdateTagComponent} from "./view/update-tag/update-tag.component";
+import {UpdateUserTypeComponent} from "./view/update-user-type/update-user-type.component";
+import {DeleteUserTypeComponent} from "./view/delete-user-type/delete-user-type.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -73,6 +75,18 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListUserTypesComponent
+  },
+  {
+    path: 'UserType/update',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UpdateUserTypeComponent
+  },
+  {
+    path: 'UserType/delete',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: DeleteUserTypeComponent
   },
   {
     path: 'User/create',

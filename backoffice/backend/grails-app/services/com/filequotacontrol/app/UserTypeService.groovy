@@ -1,8 +1,10 @@
 package com.filequotacontrol.app
 
 import groovy.util.logging.Slf4j
+import grails.gorm.transactions.Transactional
 
 @Slf4j("log")
+@Transactional
 class UserTypeService {
 
     // Service method to create a User Type
@@ -30,26 +32,26 @@ class UserTypeService {
     }
 
     // Service method to get User Type by ID
-    UserType getUserTypeById(Long id) {
+    UserTypeData getUserTypeById(Long userTypeId) {
         // Log a message indicating the service operation
         log.info("[getUserTypeById] Service To Get User Type By ID");
 
 
-        // Check if the input 'id' is null or less than 1 and throw an exception if it is
-        if (id == null || id < 1) {
+        // Check if the input 'userTypeId' is null or less than 1 and throw an exception if it is
+        if (userTypeId == null || userTypeId < 1) {
             throw new IllegalArgumentException("Invalid ID");
         }
 
         // Retrieve the UserType instance with the given ID from the database
-        UserType userType = UserType.get(id);
+        UserType userType = UserType.get(userTypeId);
 
         // Check if the retrieved UserType instance is null and throw an exception if it is
         if (userType == null) {
             throw new RuntimeException("User type not found");
         }
 
-        // Return the userType object
-        return userType;
+        // Return the UserTypeData
+        return buildUserTypeData(userType);
     }
 
     // Service method to list User Types
@@ -69,33 +71,42 @@ class UserTypeService {
         return userTypeDataList
     }
 
+    // Service method to update a UserType's attributes
+    UserTypeData updateUserType(Long userTypeId, String newUserType) {
+        log.info("[updateUserType] Service To Update UserType with ID: ${userTypeId}")
 
-    // Service method to update a User Type
-    UserTypeData updateUserType(Long userTypeId, String newType) {
-        // Check if the user type exists
+        // Check if the userType exists
         UserType userType = UserType.get(userTypeId)
         if (userType == null) {
-            throw new IllegalArgumentException("User type with id $userTypeId does not exist")
+            throw new IllegalArgumentException("UserType with id $userTypeId does not exist")
         }
 
-        // Update the user type
-        userType.userType = newType
+        // Update the userType
+        userType.userType = newUserType
         userType.save(flush: true)
 
         // Return the updated UserTypeData
         return buildUserTypeData(userType)
     }
 
-    // Service method to delete a User Type
-    void deleteUserType(Long userTypeId) {
-        // Check if the user type exists
+    // Service method to delete a UserType
+    UserTypeData deleteUserType(Long userTypeId) {
+        // Log a message indicating the service operation
+        log.info("[deleteUserType] Service To Delete UserType with ID: ${userTypeId}")
+
+        // Retrieve the UserType instance with the given ID from the database
         UserType userType = UserType.get(userTypeId)
+
+        // Check if the retrieved UserType instance is null and throw an exception if it is
         if (userType == null) {
-            throw new IllegalArgumentException("User type with id $userTypeId does not exist")
+            throw new RuntimeException("UserType not found");
         }
 
-        // Delete the user type
+        // Delete the selected userType
         userType.delete()
+
+        // Return the updated userType data
+        return buildUserTypeData(userType)
     }
 
     // A private method to build UserTypeData from UserType
