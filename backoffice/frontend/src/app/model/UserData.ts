@@ -1,5 +1,5 @@
 export interface UserData {
-  id: number;
+  userId: number;
   username: string;
   firstName: string;
   lastName: string;

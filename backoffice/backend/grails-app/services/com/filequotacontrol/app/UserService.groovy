@@ -1,13 +1,18 @@
 package com.filequotacontrol.app
 
 import groovy.util.logging.Slf4j
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
+import java.security.SecureRandom
 
 @Slf4j("log")
 class UserService {
 
     UserTypeService userTypeService;
     UserService userService;
+    CompanyService companyService;
     User loggedInUser = AuthenticationService.getLoggedInUser();
+
+    BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10, new SecureRandom())
 
     // Service method to register a User
     UserData registerUser(UserData userData, String password) {
@@ -62,13 +67,16 @@ class UserService {
             throw new IllegalArgumentException("User data cannot be null or empty");
         }
 
+        // Encode the password
+        String encodedPassword = passwordEncoder.encode(password)
+
         // Create a new User instance
         User newUser = new User(
                 username: userData.username,
                 firstName: userData.firstName,
                 lastName: userData.lastName,
                 email: userData.email,
-                password: password,
+                password: encodedPassword,
                 enabled: true,
                 token: null,
                 tokenLimit: null,
@@ -83,7 +91,6 @@ class UserService {
     User getUserById(Long id) {
         // Log a message indicating the service operation
         log.info("[getUserById] Service To Get User By ID");
-
 
         // Check if the input 'id' is null or less than 1 and throw an exception if it is
         if (id == null || id < 1) {
@@ -118,27 +125,59 @@ class UserService {
         return userDataList
     }
 
-    // Service method to delete a User
-    void deleteUser(Long id) {
+    // Service method to list Users for a specific company
+    List<UserData> listCompanyUsers(Long companyId) {
+        // Log a message indicating the service operation
+        log.info("[listCompanyUsers] Service To List Users for Company ID: ${companyId}")
+
+        // Retrieve the company by ID
+        Company company = companyService.getCompanyById(companyId)
+
+        // Retrieve a list of userCompany for the specified company from the database
+        List<UserCompany> userCompanyList = UserCompany.findAllByCompany(company)
+
+        // Extract the User objects from UserCompany
+        List<User> userList = userCompanyList.collect { it.user }
+
+        // Sort the userList by id
+        userList.sort { it.id }
+
+        // Build TagData for each Tag and store them in a list
+        List<UserData> users = userList.collect { buildUserData(it) }
+
+        return users
+    }
+
+    // Service method to update a User
+    UserData updateUser(Long userId, String username, String firstName, String lastName, String email, String password) {
         // Check if the user exists
-        User user = userService.getUserById(id)
+        User user = User.get(userId)
         if (user == null) {
-            throw new IllegalArgumentException("User with id $id does not exist")
+            throw new IllegalArgumentException("User with id $userId does not exist")
+        }
+
+        // Update the user
+        user.username = username
+        user.firstName = firstName
+        user.lastName = lastName
+        user.email = email
+        user.password = password
+        user.save(flush: true)
+
+        // Return the updated UserData
+        return buildUserData(user)
+    }
+
+    // Service method to delete a User
+    void deleteUser(Long userId) {
+        // Check if the user exists
+        User user = User.get(userId)
+        if (user == null) {
+            throw new IllegalArgumentException("User with id $userId does not exist")
         }
 
         // Delete the user
-        log.info("Deleting user with ID: $id")
-        log.info("Type of ID: ${id.getClass().name}")
-        log.info("user: $user")
-        User.withTransaction { status ->
-            try {
-                user.delete(flush: true)
-            } catch (Exception e) {
-                log.error("Exception during user deletion", e)
-                status.setRollbackOnly()  // Rollback the transaction if an exception occurs
-                throw new RuntimeException("Failed to delete the user", e)
-            }
-        }
+        user.delete()
     }
 
     // A private method to build UserData from User
@@ -150,42 +189,5 @@ class UserService {
 
         // Build UserData and return it
         return new UserData(user);
-    }
-
-    // Update
-
-    // Inside your UserService class
-
-    UserData updateUser(Long userId, String username, String firstName, String lastName, String email, Long userTypeId) {
-        // Retrieve the user from the database using the provided userId
-        User user = getUserById(userId)
-
-        // Update user properties
-        user.username = username
-        user.firstName = firstName
-        user.lastName = lastName
-        user.email = email
-
-        // Retrieve user type from the userTypeId
-        UserType userType = userTypeService.getUserTypeById(userTypeId)
-        if (userType == null) {
-            throw new RuntimeException("User type not found: $userTypeId")
-        }
-
-        user.userType = userType
-
-        // Save the updated user within a transaction
-        User.withTransaction { status ->
-            try {
-                user.save(flush: true)
-
-                // Return the updated UserData
-                return buildUserData(user)
-            } catch (Exception e) {
-                log.error("Exception during user update", e)
-                status.setRollbackOnly()  // Rollback the transaction if an exception occurs
-                throw new RuntimeException("Failed to update the user", e)
-            }
-        }
     }
 }
