@@ -15,9 +15,10 @@ import {UpdateUserTypeComponent} from "./update-user-type/update-user-type.compo
 import {DeleteUserTypeComponent} from "./delete-user-type/delete-user-type.component";
 
 import {RegisterUserComponent} from "./register-user/register-user.component";
-
 import {CreateUserComponent} from "./create-user/create-user.component";
 import {ListUsersComponent} from "./list-users/list-users.component";
+import {DeleteUserComponent} from "./delete-user/delete-user.component";
+import {UpdateUserComponent} from "./update-user/update-user.component";
 
 import {RegisterCompanyComponent} from "./register-company/register-company.component";
 import {ListCompaniesComponent} from "./list-companies/list-companies.component";
@@ -78,6 +79,8 @@ import {ListDocumentLinksComponent} from "./list-document-links/list-document-li
     DeleteUserTypeComponent,
     CreateUserComponent,
     ListUsersComponent,
+    DeleteUserComponent,
+    UpdateUserComponent,
     RegisterCompanyComponent,
     RegisterUserComponent,
     ListCompaniesComponent,

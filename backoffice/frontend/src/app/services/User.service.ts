@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Settings } from '../../configuration/settings';
 import { UserData } from '../model/UserData';
-import {TagData} from "../model/TagData";
 
 @Injectable({
   providedIn: 'root'
@@ -30,8 +29,12 @@ export class UserService {
     return this.http.get<UserData[]>(`${Settings.API_URL}/user/list`);
   }
 
-  // Create a User by Admin
+  // Delete User
+  deleteUser(id: number): Observable<void> {
+    return this.http.delete<void>(`${Settings.API_URL}/user/delete/${id}`);
+  }
 
+  // Create a User by Admin
   createUser(username: string, firstName: string, lastName: string, email: string, password: string, userTypeId: number): Observable<UserData> {
     const newUser = {
       username: username,
@@ -45,8 +48,22 @@ export class UserService {
     return this.http.post<UserData>(`${Settings.API_URL}/user/create`, newUser);
   }
 
-  listCompanyUsers(companyId: number): Observable<UserData[]> {
-    return this.http.get<UserData[]>(`${Settings.API_URL}/user/list/${companyId}`);
+  // Update User
+  updateUser(userId: number, username: string, firstName: string, lastName: string, email: string, userTypeId: number): Observable<UserData> {
+    const updatedUser = {
+      userId: userId,
+      username: username,
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      userTypeId: userTypeId
+    };
+
+    return this.http.put<UserData>(`${Settings.API_URL}/user/update`, updatedUser);
   }
 
+  // Get User by ID
+  getUserById(userId: number): Observable<UserData> {
+    return this.http.get<UserData>(`${Settings.API_URL}/user/get/${userId}`);
+  }
 }

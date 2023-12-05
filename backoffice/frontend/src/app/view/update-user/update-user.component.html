@@ -1,0 +1,17 @@
+<div class="update-wrapper" *ngIf="userData">
+  <p><a href="/#app/home">Home</a></p>
+  <span>Username </span>
+  <input id="username" type="text" [(ngModel)]="userData.username"/>
+  <span>First Name </span>
+  <input id="firstName" type="text" [(ngModel)]="userData.firstName"/>
+  <span>Last Name </span>
+  <input id="lastName" type="text" [(ngModel)]="userData.lastName"/>
+  <span>Email </span>
+  <input id="email" type="text" [(ngModel)]="userData.email"/>
+  <span>UserType </span>
+  <select [(ngModel)]="userTypeId" name="userType">
+    <option *ngFor="let userType of userTypeList" [value]="userType.userTypeId">{{ userType.userType }}</option>
+  </select>
+
+  <button (click)="onUpdateClick()">Update</button>
+</div>

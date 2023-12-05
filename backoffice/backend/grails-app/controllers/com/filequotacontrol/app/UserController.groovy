@@ -46,6 +46,7 @@ class UserController {
     }
 
     def getUserById() {
+
         def id = params.id as Long
 
         // Call the UserService to get UserData by ID
@@ -63,13 +64,40 @@ class UserController {
         render(users as JSON)
     }
 
-    def listCompanyUsers() {
-        def companyId = params.getLong('companyId')
+    def deleteUser() {
+        def id = params.id as Long
 
-        // Call the UserService to retrieve a list of users for the specified company
-        List<UserData> users = userService.listCompanyUsers(companyId)
+        // Call the UserService to delete the user by ID
+        userService.deleteUser(id)
 
-        // Render the list of users as JSON
-        render(users as JSON)
+        // Return a JSON response indicating success or handle it as needed
+        render([message: "User deleted successfully"] as JSON)
+    }
+
+    // Controller action to update a user
+    def updateUser() {
+        // Parse JSON request data
+        Map requestData = request.getJSON() as Map
+
+        // Extract user update data from the request
+        Long userId = requestData.userId
+        String username = requestData.username
+        String firstName = requestData.firstName
+        String lastName = requestData.lastName
+        String email = requestData.email
+        Long userTypeId = requestData.userTypeId
+
+        try {
+            // Call the UserService to update the user
+
+            UserData result = userService.updateUser(userId, username, firstName, lastName, email, userTypeId)
+
+            // Render the updated UserData as JSON
+            render(result as JSON)
+        } catch (Exception e) {
+            // Handle any exceptions that may occur during the update
+            log.error("Exception during user update", e)
+            render([error: "Failed to update user: ${e.message}"] as JSON)
+        }
     }
 }

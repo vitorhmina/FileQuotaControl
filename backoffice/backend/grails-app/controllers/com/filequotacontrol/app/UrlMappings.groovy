@@ -6,64 +6,39 @@ class UrlMappings {
 		post "/login"(controller: 'authentication', action: 'login')
 		delete "/logout"(controller: 'authentication', action: 'logout')
 
+		post "/bookmark/create-bookmark"(controller: 'bookmark', action: 'saveBookmarkSample')
+		get "/bookmark/all-bookmarks"(controller: 'bookmark', action: 'retrieveBookmarksSample')
+
 		post "/userType/create"(controller: 'userType', action: 'createUserType')
 		get "/userType/list"(controller: 'userType', action: 'listUserTypes')
-		get "/userType/get/$userTypeId"(controller: 'userType', action: 'getUserTypeById')
-		put "/userType/update/$userTypeId"(controller: 'userType', action: 'updateUserType')
-		delete "/userType/delete/$userTypeId"(controller: 'userType', action: 'deleteUserType')
+		get "/userType/get/$id"(controller: 'userType', action: 'getUserTypeById')
+		put "/userType/update"(controller: 'userType', action: 'updateUserType')
+		delete "/userType/delete"(controller: 'userType', action: 'deleteUserType')
+
 
 		post "/user/create"(controller: 'user', action: 'registerUserByAdmin')
 		post "/user/register"(controller: 'user', action: 'registerUser')
 		get "/user/get/$id"(controller: 'user', action: 'getUserById')
 		get "/user/list"(controller: 'user', action: 'listUsers')
-		get "/user/list/$companyId"(controller: 'user', action: 'listCompanyUsers')
 		delete "/user/delete/$id"(controller: 'user', action: 'deleteUser')
+		put "/user/update"(controller: 'user', action: 'updateUser')
 
 		post "/company/register"(controller: 'company', action: 'registerCompany')
 		get "/company/listAll"(controller: 'company', action: 'listCompanies')
-		get "/company/listOwned"(controller: 'company', action: 'listOwnedCompanies')
-		get "/company/list"(controller: 'company', action: 'listUserEnrolledCompanies')
+		get "/company/list"(controller: 'company', action: 'listOwnedCompanies')
 		put "/company/update"(controller: 'company', action: 'updateCompany')
 		put "/company/rename"(controller: 'company', action: 'renameCompany')
 
-		post "/userCompany/create"(controller: 'userCompany', action: 'assignUserRole')
-		get "/userCompany/list/$companyId"(controller: 'userCompany', action: 'listCompanyEmployees')
-		get "/userCompany/listUserRoles"(controller: 'userCompany', action: 'listUserRoles')
-
 		post "/tag/create"(controller: 'tag', action: 'createTag')
-		get "/tag/get/$tagId"(controller: 'tag', action: 'getTagById')
 		get "/tag/listAll"(controller: 'tag', action: 'listTags')
 		get "/tag/list/$companyId"(controller: 'tag', action: 'listCompanyTags')
-		get "/tag/listFolderTags/$folderId"(controller: 'tag', action: 'listFolderTags')
-		get "/tag/listDocumentTags/$documentId"(controller: 'tag', action: 'listDocumentTags')
-		put "/tag/update/$tagId"(controller: 'tag', action: 'updateTag')
-		delete "/tag/delete/$tagId"(controller: 'tag', action: 'deleteTag')
-
-		post "/tagAssociation/assignFolderTag"(controller: 'tagAssociation', action: 'assignTagFolder')
-		post "/tagAssociation/assignDocumentTag"(controller: 'tagAssociation', action: 'assignTagDocument')
-		delete "/tagAssociation/unassignFolderTag"(controller: 'tagAssociation', action: 'unassignTagFromFolder')
-		delete "/tagAssociation/unassignDocumentTag"(controller: 'tagAssociation', action: 'unassignTagFromDocument')
 
 		post "/folder/create"(controller: 'folder', action: 'createFolder')
-		get "/folder/get/$folderId"(controller: 'folder', action: 'getFolderById')
+		get "/folder/get/$id"(controller: 'folder', action: 'getFolderById')
 		get "/folder/list/$companyId"(controller: 'folder', action: 'listCompanyFolders')
-		get "/folder/listDeleted/$folderId"(controller: 'folder', action: 'listCompanyDeletedFolders')
-		put "/folder/update/$folderId"(controller: 'folder', action: 'updateFolderName')
-		put "/folder/move/$folderId"(controller: 'folder', action: 'moveFolder')
-		delete "/folder/delete/$folderId"(controller: 'folder', action: 'deleteFolder')
 
 		post "/document/create"(controller: 'document', action: 'createDocument')
-		get "/document/get/$documentId"(controller: 'document', action: 'getDocumentById')
+		get "/document/get/$id"(controller: 'document', action: 'getDocumentById')
 		get "/document/list/$folderId"(controller: 'document', action: 'listFolderDocuments')
-		get "/document/listDeleted/$folderId"(controller: 'document', action: 'listFolderDeletedDocuments')
-		put "/document/update/$documentId"(controller: 'document', action: 'updateDocument')
-		put "/document/move/$documentId"(controller: 'document', action: 'moveDocument')
-		delete "/document/delete/$documentId"(controller: 'document', action: 'deleteDocument')
-
-		post "/linkable/documentLink"(controller: 'linkable', action: 'generateDocumentLink')
-		post "/linkable/folderLink"(controller: 'linkable', action: 'generateFolderLink')
-		get "/linkable/list/$folderId"(controller: 'linkable', action: 'listFolderLinks')
-		get "/linkable/list/$documentId"(controller: 'linkable', action: 'listDocumentLinks')
-
 	}
 }

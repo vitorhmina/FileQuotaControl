@@ -1,0 +1,9 @@
+<div class="create-wrapper">
+  <p><a href="/#app/home">Home</a></p>
+  <span>Username</span>
+  <select [(ngModel)]="id" name="id">
+    <option *ngFor="let user of userList" [value]="user.id">{{ user.username }}</option>
+  </select>
+
+  <button (click)="onButtonClick()">Delete User</button>
+</div>
