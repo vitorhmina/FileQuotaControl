@@ -90,7 +90,7 @@ class UserTypeService {
     }
 
     // Service method to delete a UserType
-    UserTypeData deleteUserType(Long userTypeId) {
+    void deleteUserType(Long userTypeId) {
         // Log a message indicating the service operation
         log.info("[deleteUserType] Service To Delete UserType with ID: ${userTypeId}")
 
@@ -104,9 +104,6 @@ class UserTypeService {
 
         // Delete the selected userType
         userType.delete()
-
-        // Return the updated userType data
-        return buildUserTypeData(userType)
     }
 
     // A private method to build UserTypeData from UserType

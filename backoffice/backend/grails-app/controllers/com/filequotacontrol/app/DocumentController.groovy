@@ -127,7 +127,7 @@ class DocumentController {
     /**
      * Controller method to delete a Document by updating its status.
      * Path parameter: 'documentId'.
-     * Returns the updated DocumentData as JSON.
+     * Responds with a success message upon deletion.
      */
     def deleteDocument() {
         def documentId = params.documentId as Long
@@ -137,7 +137,7 @@ class DocumentController {
         // Call the DocumentService to delete the document
         DocumentData documentData = documentService.deleteDocument(documentId)
 
-        // Render the updated DocumentData as JSON
-        render(documentData as JSON)
+        // Respond with success
+        render([message: "Document deleted successfully"] as JSON)
     }
 }

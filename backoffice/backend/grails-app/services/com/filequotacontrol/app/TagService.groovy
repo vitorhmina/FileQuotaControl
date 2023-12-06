@@ -13,7 +13,7 @@ class TagService {
     TagData createTag(TagData tagData, Long companyId) {
         log.info("[createTag] Service To Create Tag for Company ID: ${companyId}")
 
-        Company company = companyService.getCompanyById(companyId)
+        Company company = Company.get(companyId)
         if (company == null) {
             log.error("Company with ID $companyId not found")
             throw new RuntimeException("Company not found: $companyId")
@@ -74,7 +74,7 @@ class TagService {
         log.info("[listCompanyTags] Service To List Tags for Company ID: ${companyId}")
 
         // Retrieve the company by ID
-        Company company = companyService.getCompanyById(companyId)
+        Company company = Company.get(companyId)
 
         // Retrieve a list of tags for the specified company from the database
         List<Tag> tags = Tag.findAllByCompany(company)
@@ -146,7 +146,7 @@ class TagService {
     }
 
     // Service method to delete a Tag
-    TagData deleteTag(Long tagId) {
+    void deleteTag(Long tagId) {
         // Log a message indicating the service operation
         log.info("[deleteTag] Service To Delete Tag with ID: ${tagId}")
 
@@ -170,9 +170,6 @@ class TagService {
 
         // Delete the selected tag
         tag.delete()
-
-        // Return the updated tag data
-        return buildTagData(tag)
     }
 
     // A private method to build TagData from Tag

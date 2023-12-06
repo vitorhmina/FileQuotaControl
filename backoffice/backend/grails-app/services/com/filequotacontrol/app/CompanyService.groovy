@@ -1,8 +1,10 @@
 package com.filequotacontrol.app
 
 import groovy.util.logging.Slf4j
+import grails.gorm.transactions.Transactional
 
 @Slf4j("log")
+@Transactional
 class CompanyService {
 
     UserCompanyService userCompanyService;
@@ -15,6 +17,40 @@ class CompanyService {
     CompanyData registerCompany(CompanyData companyData) {
         // Log a message indicating the service operation
         log.info("[registerCompany] Service To Register Company")
+
+        companyData.quota = 100
+
+        // Create a new Company instance
+        Company newCompany = companyService.createCompany(companyData)
+
+        // Save the Company to the database
+        newCompany.save()
+
+        // Verify if the save operation was successful or not
+        if (!newCompany || !newCompany.id) {
+            log.error("Failed to save the company: $newCompany")
+            throw new RuntimeException("Failed to save the company")
+        }
+
+        // Create a UserCompany object to connect User and Company
+        userCompanyService.createUserCompany('Owner', loggedInUser.id, newCompany.id)
+
+        // Create a Root Folder for the Company
+        FolderData folderData = new FolderData(
+                name: "${newCompany.title} Root"
+        )
+
+        // Create a Root Folder for the Company
+        folderService.createFolder(folderData, newCompany.id, null)
+
+        // Build Company and return it
+        return buildCompanyData(newCompany)
+    }
+
+    // Service method to register a Company as Admin
+    CompanyData registerCompanyByAdmin(CompanyData companyData) {
+        // Log a message indicating the service operation
+        log.info("[registerCompanyByAdmin] Service To Register Company as Admin")
 
         // Create a new Company instance
         Company newCompany = companyService.createCompany(companyData)
@@ -56,7 +92,7 @@ class CompanyService {
         // Create a new Company instance
         Company newCompany = new Company(
                 title: companyData.title,
-                quota: 100,
+                quota: companyData.quota,
         )
 
         // Return Company Instance
@@ -64,18 +100,18 @@ class CompanyService {
     }
 
     // Service method to get Company by ID
-    Company getCompanyById(Long id) {
+    CompanyData getCompanyById(Long companyId) {
         // Log a message indicating the service operation
-        log.info("[getCompanyById] Service To Get Company By ID");
+        log.info("[getCompanyById] Service To Get Company with ID: ${companyId}");
 
 
-        // Check if the input 'id' is null or less than 1 and throw an exception if it is
-        if (id == null || id < 1) {
+        // Check if the input 'companyId' is null or less than 1 and throw an exception if it is
+        if (companyId == null || companyId < 1) {
             throw new IllegalArgumentException("Invalid ID");
         }
 
         // Retrieve the Company instance with the given ID from the database
-        Company company = Company.get(id);
+        Company company = Company.get(companyId);
 
         // Check if the retrieved Company instance is null and throw an exception if it is
         if (company == null) {
@@ -83,7 +119,7 @@ class CompanyService {
         }
 
         // Return the company object
-        return company;
+        return buildCompanyData(company);
     }
 
     // Service method to list Companies
@@ -143,50 +179,20 @@ class CompanyService {
         return companyDataList
     }
 
-    // Method to update both title and quota
-    CompanyData updateCompany(Long companyId, String title, Integer quota) {
-        // Create a map with updates
-        def updates = ["title": title, "quota": quota]
-
-        // Use the generic updateCompany method
-        return updateCompany(companyId, updates)
-    }
-
-    // Method to update only the title
-    CompanyData renameCompany(Long companyId, String title) {
-        // Create a map with updates
-        def updates = ["title": title]
-
-        // Use the generic updateCompany method
-        return updateCompany(companyId, updates)
-    }
-
-    CompanyData updateCompany(Long companyId, Map<String, Object> updates) {
-        // Log a message indicating the service operation
-        log.info("[updateCompany] Service To Update Company")
-
+    // Service method to update a Company
+    CompanyData updateCompany(Long companyId, CompanyData companyData) {
         // Check if the company exists
         Company company = Company.get(companyId)
         if (company == null) {
             throw new IllegalArgumentException("Company with id $companyId does not exist")
         }
 
-        // Update the company properties
-        updates.each { key, value ->
-            switch (key) {
-                case "title":
-                    company.title = value
-                    break
-                case "quota":
-                    company.quota = value
-                    break
-            }
-        }
+        // Update the company
+        company.title = companyData.title
+        company.quota = companyData.quota
+        company.save(flush: true)
 
-        // Save the updated company to the database
-        company.save()
-
-        // Build and return CompanyData
+        // Return the updated CompanyData
         return buildCompanyData(company)
     }
 

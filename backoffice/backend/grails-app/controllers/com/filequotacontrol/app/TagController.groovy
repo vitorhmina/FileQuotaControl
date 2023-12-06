@@ -132,7 +132,7 @@ class TagController {
     /**
      * Controller method to delete a Tag by ID.
      * Path parameter: 'tagId'.
-     * Returns the updated TagData as JSON.
+     * Responds with a success message upon deletion.
      */
     def deleteTag() {
         def tagId = params.tagId as Long
@@ -142,7 +142,7 @@ class TagController {
         // Call the TagService to delete the tag
         TagData tagData = tagService.deleteTag(tagId)
 
-        // Render the updated TagData as JSON
-        render(tagData as JSON)
+        // Respond with success
+        render([message: "Tag deleted successfully"] as JSON)
     }
 }

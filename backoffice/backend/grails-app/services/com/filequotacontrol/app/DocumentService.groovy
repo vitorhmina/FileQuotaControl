@@ -142,7 +142,7 @@ class DocumentService {
     }
 
     // Service method to delete a Document by updating its status
-    DocumentData deleteDocument(Long documentId) {
+    void deleteDocument(Long documentId) {
         // Log a message indicating the service operation
         log.info("[deleteDocument] Service To Delete Document with ID: ${documentId}")
 
@@ -165,9 +165,6 @@ class DocumentService {
         // Update the status of the document to "DELETED"
         document.status = 'DELETED'
         document.save()
-
-        // Return the updated document data
-        return buildDocumentData(document)
     }
 
     // A private method to build DocumentData from Document

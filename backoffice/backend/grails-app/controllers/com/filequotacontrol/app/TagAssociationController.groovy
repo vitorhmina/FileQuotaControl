@@ -53,7 +53,7 @@ class TagAssociationController {
         tagAssociationService.deleteTagAssociationForFolder(tagId, folderId)
 
         // Respond with success
-        render("Tag association with folder deleted successfully")
+        render([message: "Tag association with folder deleted successfully"] as JSON)
     }
 
     /**
@@ -71,6 +71,6 @@ class TagAssociationController {
         tagAssociationService.deleteTagAssociationForDocument(tagId, documentId)
 
         // Respond with success
-        render("Tag association with document deleted successfully")
+        render([message: "Tag association with document deleted successfully"] as JSON)
     }
 }

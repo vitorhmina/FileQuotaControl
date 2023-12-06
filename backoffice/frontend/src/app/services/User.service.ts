@@ -25,13 +25,7 @@ export class UserService {
     return this.http.post<UserData>(`${Settings.API_URL}/user/register`, newUser);
   }
 
-  // List Users
-  listUsers(): Observable<UserData[]> {
-    return this.http.get<UserData[]>(`${Settings.API_URL}/user/list`);
-  }
-
   // Create a User by Admin
-
   createUser(username: string, firstName: string, lastName: string, email: string, password: string, userTypeId: number): Observable<UserData> {
     const newUser = {
       username: username,
@@ -42,11 +36,39 @@ export class UserService {
       userTypeId: userTypeId
     };
 
+
     return this.http.post<UserData>(`${Settings.API_URL}/user/create`, newUser);
   }
 
-  listCompanyUsers(companyId: number): Observable<UserData[]> {
-    return this.http.get<UserData[]>(`${Settings.API_URL}/user/list/${companyId}`);
+  getUserById(userId: number): Observable<UserData> {
+    return this.http.get<UserData>(`${Settings.API_URL}/user/get/${userId}`);
+  }
+
+  // List Users
+  listUsers(): Observable<UserData[]> {
+    return this.http.get<UserData[]>(`${Settings.API_URL}/user/list`);
+  }
+
+  listEnabledUsers(): Observable<UserData[]> {
+    return this.http.get<UserData[]>(`${Settings.API_URL}/user/listEnabled`);
+  }
+
+  // Update a User
+  updateUser(userId: number, newUsername: string, newFirstName: string, newLastName: string, newEmail: string, newPassword: string): Observable<UserData> {
+    const updatedUser = {
+      newUsername: newUsername,
+      newFirstName: newFirstName,
+      newLastName: newLastName,
+      newEmail: newEmail,
+      newPassword: newPassword
+    };
+
+    return this.http.put<UserData>(`${Settings.API_URL}/user/update/${userId}`, updatedUser);
+  }
+
+  // Delete a User
+  deleteUser(userId: number): Observable<void> {
+    return this.http.delete<void>(`${Settings.API_URL}/user/delete/${userId}`);
   }
 
 }

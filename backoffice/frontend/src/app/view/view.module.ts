@@ -14,19 +14,25 @@ import {ListUserTypesComponent} from "./list-user-types/list-user-types.componen
 import {UpdateUserTypeComponent} from "./update-user-type/update-user-type.component";
 import {DeleteUserTypeComponent} from "./delete-user-type/delete-user-type.component";
 
-import {RegisterUserComponent} from "./register-user/register-user.component";
-
 import {CreateUserComponent} from "./create-user/create-user.component";
+import {RegisterUserComponent} from "./register-user/register-user.component";
 import {ListUsersComponent} from "./list-users/list-users.component";
+import {UpdateUserComponent} from "./update-user/update-user.component";
+import {DeleteUserComponent} from "./delete-user/delete-user.component";
 
 import {RegisterCompanyComponent} from "./register-company/register-company.component";
+import {CreateCompanyComponent} from "./create-company/create-company.component";
 import {ListCompaniesComponent} from "./list-companies/list-companies.component";
 import {ListOwnedCompaniesComponent} from "./list-owned-companies/list-owned-companies.component";
 import {ListUserEnrolledCompaniesComponent} from "./list-user-enrolled-companies/list-user-enrolled-companies.component";
+import {UpdateCompanyComponent} from "./update-company/update-company.component";
+import {DeleteCompanyComponent} from "./delete-company/delete-company.component";
 
 import {CreateUserCompanyComponent} from "./create-user-company/create-user-company.component";
 import {ListCompanyEmployeesComponent} from "./list-company-employees/list-company-employees.component";
 import {ListUserRolesComponent} from "./list-user-roles/list-user-roles.component";
+import {UpdateUserCompanyComponent} from "./update-user-company/update-user-company.component";
+import {DeleteUserCompanyComponent} from "./delete-user-company/delete-user-company.component";
 
 import {CreateTagComponent} from "./create-tag/create-tag.component";
 import {ListTagsComponent} from "./list-tags/list-tags.component";
@@ -77,15 +83,22 @@ import {ListDocumentLinksComponent} from "./list-document-links/list-document-li
     UpdateUserTypeComponent,
     DeleteUserTypeComponent,
     CreateUserComponent,
-    ListUsersComponent,
-    RegisterCompanyComponent,
     RegisterUserComponent,
+    ListUsersComponent,
+    UpdateUserComponent,
+    DeleteUserComponent,
+    RegisterCompanyComponent,
+    CreateCompanyComponent,
     ListCompaniesComponent,
     ListOwnedCompaniesComponent,
     ListUserEnrolledCompaniesComponent,
+    UpdateCompanyComponent,
+    DeleteCompanyComponent,
     CreateUserCompanyComponent,
     ListCompanyEmployeesComponent,
     ListUserRolesComponent,
+    UpdateUserCompanyComponent,
+    DeleteUserCompanyComponent,
     CreateTagComponent,
     ListTagsComponent,
     ListCompanyTagsComponent,

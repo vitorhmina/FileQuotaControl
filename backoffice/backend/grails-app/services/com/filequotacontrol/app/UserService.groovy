@@ -1,10 +1,12 @@
 package com.filequotacontrol.app
 
 import groovy.util.logging.Slf4j
+import grails.gorm.transactions.Transactional
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
 import java.security.SecureRandom
 
 @Slf4j("log")
+@Transactional
 class UserService {
 
     UserTypeService userTypeService;
@@ -22,7 +24,7 @@ class UserService {
         User newUser = userService.createUser(userData, password)
 
         try {
-            newUser.userType = userTypeService.getUserTypeById(2);
+            newUser.userType = UserType.get(2);
             newUser.save();
 
             // Verify if the save operation was successful or not
@@ -45,7 +47,7 @@ class UserService {
 
         User newUser = userService.createUser(userData, password)
 
-        UserType userType = userTypeService.getUserTypeById(userTypeId)
+        UserType userType = UserType.get(userTypeId)
         if (userType == null) {
             log.error("User type with ID $userTypeId not found")
             throw new RuntimeException("User type not found: $userTypeId")
@@ -88,7 +90,7 @@ class UserService {
     }
 
     // Service method to get User by ID
-    User getUserById(Long id) {
+    UserData getUserById(Long id) {
         // Log a message indicating the service operation
         log.info("[getUserById] Service To Get User By ID");
 
@@ -106,7 +108,7 @@ class UserService {
         }
 
         // Return the user object
-        return user;
+        return buildUserData(user);
     }
 
     // Service method to list Users
@@ -125,43 +127,39 @@ class UserService {
         return userDataList
     }
 
-    // Service method to list Users for a specific company
-    List<UserData> listCompanyUsers(Long companyId) {
+    // Service method to list Enabled Users
+    List<UserData> listEnabledUsers() {
         // Log a message indicating the service operation
-        log.info("[listCompanyUsers] Service To List Users for Company ID: ${companyId}")
+        log.info("[listEnabledUsers] Service To List Enabled Users")
 
-        // Retrieve the company by ID
-        Company company = companyService.getCompanyById(companyId)
+        // Retrieve a list of enabled users from the database
+        List<User> enabledUsers = User.findAllByEnabled(true)
 
-        // Retrieve a list of userCompany for the specified company from the database
-        List<UserCompany> userCompanyList = UserCompany.findAllByCompany(company)
+        // Build UserData for each enabled User and store them in a list
+        List<UserData> userDataList = enabledUsers.collect { user ->
+            buildUserData(user)
+        }
 
-        // Extract the User objects from UserCompany
-        List<User> userList = userCompanyList.collect { it.user }
-
-        // Sort the userList by id
-        userList.sort { it.id }
-
-        // Build TagData for each Tag and store them in a list
-        List<UserData> users = userList.collect { buildUserData(it) }
-
-        return users
+        return userDataList
     }
 
     // Service method to update a User
-    UserData updateUser(Long userId, String username, String firstName, String lastName, String email, String password) {
+    UserData updateUser(Long userId, UserData userData, String password) {
         // Check if the user exists
         User user = User.get(userId)
         if (user == null) {
             throw new IllegalArgumentException("User with id $userId does not exist")
         }
 
+        // Encode the password
+        String encodedPassword = passwordEncoder.encode(password)
+
         // Update the user
-        user.username = username
-        user.firstName = firstName
-        user.lastName = lastName
-        user.email = email
-        user.password = password
+        user.username = userData.username
+        user.firstName = userData.firstName
+        user.lastName = userData.lastName
+        user.email = userData.email
+        user.password = encodedPassword
         user.save(flush: true)
 
         // Return the updated UserData
@@ -170,14 +168,23 @@ class UserService {
 
     // Service method to delete a User
     void deleteUser(Long userId) {
-        // Check if the user exists
+        // Log a message indicating the service operation
+        log.info("[deleteUser] Service To Delete User with ID: ${userId}")
+
+        // Retrieve the User instance with the given ID from the database
         User user = User.get(userId)
+
+        // Check if the retrieved User instance is null and throw an exception if it is
         if (user == null) {
-            throw new IllegalArgumentException("User with id $userId does not exist")
+            throw new RuntimeException("User not found");
         }
 
-        // Delete the user
-        user.delete()
+        // Delete associated UserCompany connections
+        UserCompany.deleteAllByUser(user)
+
+        // Update the status of the user to disabled
+        user.enabled = false
+        user.save()
     }
 
     // A private method to build UserData from User

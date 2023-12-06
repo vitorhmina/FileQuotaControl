@@ -1,8 +1,10 @@
 package com.filequotacontrol.app
 
 import groovy.util.logging.Slf4j
+import grails.gorm.transactions.Transactional
 
 @Slf4j("log")
+@Transactional
 class UserCompanyService {
 
     UserService userService;
@@ -25,8 +27,8 @@ class UserCompanyService {
             throw new IllegalArgumentException("Role, User, and Company cannot be null");
         }
 
-        User user = userService.getUserById(userId)
-        Company company = companyService.getCompanyById(companyId)
+        User user = User.get(userId)
+        Company company = Company.get(companyId)
 
         // Create a new UserCompany instance and set its properties
         UserCompany userCompany = new UserCompany(
@@ -43,13 +45,35 @@ class UserCompanyService {
         return buildUserCompanyData(userCompany)
     }
 
+    // Service method to get UserCompany by ID
+    UserCompanyData getUserCompanyById(Long userCompanyId) {
+        // Log a message indicating the service operation
+        log.info("[getUserCompanyById] Service To Get UserCompany with ID: ${userCompanyId}");
+
+        // Check if the input 'userCompanyId' is null or less than 1 and throw an exception if it is
+        if (userCompanyId == null || userCompanyId < 1) {
+            throw new IllegalArgumentException("Invalid ID");
+        }
+
+        // Retrieve the Tag instance with the given userCompanyId from the database
+        UserCompany userCompany = UserCompany.get(userCompanyId);
+
+        // Check if the retrieved UserCompany instance is null and throw an exception if it is
+        if (userCompany == null) {
+            throw new RuntimeException("UserCompany not found");
+        }
+
+        // Return the UserCompanyData
+        return buildUserCompanyData(userCompany);
+    }
+
     List<UserCompanyData> listUsersInCompany(Long companyId) {
         if (companyId == null) {
             throw new IllegalArgumentException("Company ID cannot be null")
         }
 
         // Get the company
-        Company company = companyService.getCompanyById(companyId)
+        Company company = Company.get(companyId)
 
         // Query the UserCompany table to get the list of users for the company
         List<UserCompany> userCompanies = UserCompany.findAllByCompany(company)
@@ -81,6 +105,41 @@ class UserCompanyService {
         }
 
         return companies
+    }
+
+    // Service method to update a UserCompany's role
+    UserCompanyData updateRole(Long userCompanyId, String role) {
+        log.info("[updateRole] Service To Update Role on UserCompany with ID: ${userCompanyId}")
+
+        // Check if the userCompany exists
+        UserCompany userCompany = UserCompany.get(userCompanyId)
+        if (userCompany == null) {
+            throw new IllegalArgumentException("UserCompany with id $userCompanyId does not exist")
+        }
+
+        // Update the userCompany
+        userCompany.role = role
+        userCompany.save(flush: true)
+
+        // Return the updated UserCompanyData
+        return buildUserCompanyData(userCompany)
+    }
+
+    // Service method to delete a UserCompany
+    void deleteUserCompany(Long userCompanyId) {
+        // Log a message indicating the service operation
+        log.info("[deleteUserCompany] Service To Delete UserCompany with ID: ${userCompanyId}")
+
+        // Retrieve the UserCompany instance with the given ID from the database
+        UserCompany userCompany = UserCompany.get(userCompanyId)
+
+        // Check if the retrieved UserCompany instance is null and throw an exception if it is
+        if (userCompany == null) {
+            throw new RuntimeException("UserCompany not found");
+        }
+
+        // Delete the selected userCompany
+        userCompany.delete()
     }
 
     // A private method to build UserCompanyData from UserCompany

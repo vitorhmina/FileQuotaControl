@@ -44,7 +44,7 @@ export class DocumentService {
       newFolderId: newFolderId
     });
   }
-  deleteDocument(documentId: number): Observable<DocumentData[]> {
-      return this.http.delete<DocumentData[]>(`${Settings.API_URL}/document/delete/${documentId}`);
+  deleteDocument(documentId: number): Observable<void> {
+      return this.http.delete<void>(`${Settings.API_URL}/document/delete/${documentId}`);
   }
 }

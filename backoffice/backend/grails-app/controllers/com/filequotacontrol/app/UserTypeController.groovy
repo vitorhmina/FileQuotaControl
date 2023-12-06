@@ -75,7 +75,7 @@ class UserTypeController {
     /**
      * Controller method to delete a User Type by ID.
      * Path parameter: 'userTypeId'.
-     * Returns the updated UserTypeData as JSON.
+     * Responds with a success message upon deletion.
      */
     def deleteUserType() {
         def userTypeId = params.userTypeId as Long
@@ -85,7 +85,7 @@ class UserTypeController {
         // Call the UserTypeService to delete the user type
         UserTypeData userTypeData = userTypeService.deleteUserType(userTypeId)
 
-        // Render the updated UserTypeData as JSON
-        render(userTypeData as JSON)
+        // Respond with success
+        render([message: "User Type deleted successfully"] as JSON)
     }
 }

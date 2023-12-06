@@ -28,7 +28,7 @@ export class UserTypeService {
     });
   }
 
-  deleteUserType(userTypeId: number): Observable<UserTypeData[]> {
-    return this.http.delete<UserTypeData[]>(`${Settings.API_URL}/userType/delete/${userTypeId}`);
+  deleteUserType(userTypeId: number): Observable<void[]> {
+    return this.http.delete<void[]>(`${Settings.API_URL}/userType/delete/${userTypeId}`);
   }
 }

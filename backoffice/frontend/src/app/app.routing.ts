@@ -55,6 +55,13 @@ import {UpdateUserTypeComponent} from "./view/update-user-type/update-user-type.
 import {DeleteUserTypeComponent} from "./view/delete-user-type/delete-user-type.component";
 import {UnassignDocumentTagComponent} from "./view/unassign-document-tag/unassign-document-tag.component";
 import {UnassignFolderTagComponent} from "./view/unassign-folder-tag/unassign-folder-tag.component";
+import {UpdateUserCompanyComponent} from "./view/update-user-company/update-user-company.component";
+import {DeleteUserCompanyComponent} from "./view/delete-user-company/delete-user-company.component";
+import {DeleteUserComponent} from "./view/delete-user/delete-user.component";
+import {UpdateUserComponent} from "./view/update-user/update-user.component";
+import {CreateCompanyComponent} from "./view/create-company/create-company.component";
+import {UpdateCompanyComponent} from "./view/update-company/update-company.component";
+import {DeleteCompanyComponent} from "./view/delete-company/delete-company.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -111,10 +118,28 @@ export const viewsRoutes: Route[] = [{
     component: ListUsersComponent
   },
   {
+    path: 'User/update',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UpdateUserComponent
+  },
+  {
+    path: 'User/delete',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: DeleteUserComponent
+  },
+  {
     path: 'Company/register',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: RegisterCompanyComponent
+  },
+  {
+    path: 'Company/create',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: CreateCompanyComponent
   },
   {
     path: 'Company/listAll',
@@ -135,6 +160,18 @@ export const viewsRoutes: Route[] = [{
     component: ListUserEnrolledCompaniesComponent
   },
   {
+    path: 'Company/update',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UpdateCompanyComponent
+  },
+  {
+    path: 'Company/delete',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: DeleteCompanyComponent
+  },
+  {
     path: 'UserCompany/create',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
@@ -151,6 +188,18 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListUserRolesComponent
+  },
+  {
+    path: 'UserCompany/update',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UpdateUserCompanyComponent
+  },
+  {
+    path: 'UserCompany/delete',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: DeleteUserCompanyComponent
   },
   {
     path: 'Tag/create',

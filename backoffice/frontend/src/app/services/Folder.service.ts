@@ -9,41 +9,42 @@ import { FolderData } from '../model/FolderData';
 })
 export class FolderService {
 
-  constructor(private readonly http: HttpClient) {}
+    constructor(private readonly http: HttpClient) {}
 
-  createFolder(name: string, companyId: number, folderId: number): Observable<FolderData> {
+    createFolder(name: string, companyId: number, folderId: number): Observable<FolderData> {
       return this.http.post<FolderData>(`${Settings.API_URL}/folder/create`, {
           name: name,
           companyId: companyId,
           folderId: folderId
       });
-  }
+    }
 
-  getFolderById(folderId: number): Observable<FolderData> {
+    getFolderById(folderId: number): Observable<FolderData> {
     return this.http.get<FolderData>(`${Settings.API_URL}/folder/get/${folderId}`);
-  }
+    }
 
-  listCompanyFolders(companyId: number): Observable<FolderData[]> {
+    listCompanyFolders(companyId: number): Observable<FolderData[]> {
       console.log(companyId)
       return this.http.get<FolderData[]>(`${Settings.API_URL}/folder/list/${companyId}`);
-  }
+    }
 
-  listCompanyDeletedFolders(companyId: number): Observable<FolderData[]> {
+    listCompanyDeletedFolders(companyId: number): Observable<FolderData[]> {
       return this.http.get<FolderData[]>(`${Settings.API_URL}/folder/listDeleted/${companyId}`);
-  }
+    }
 
-  updateFolderName(folderId: number, newName: string): Observable<FolderData> {
+    updateFolderName(folderId: number, newName: string): Observable<FolderData> {
     return this.http.put<FolderData>(`${Settings.API_URL}/folder/update/${folderId}`, {
       newName: newName
     });
-  }
+    }
 
-  moveFolder(folderId: number, newFolderId: number): Observable<FolderData> {
+    moveFolder(folderId: number, newFolderId: number): Observable<FolderData> {
     return this.http.put<FolderData>(`${Settings.API_URL}/folder/move/${folderId}`, {
       newFolderId: newFolderId
     });
-  }
-  deleteFolder(folderId: number): Observable<FolderData[]> {
-      return this.http.delete<FolderData[]>(`${Settings.API_URL}/folder/delete/${folderId}`);
-  }
+    }
+
+    deleteFolder(folderId: number): Observable<void> {
+        return this.http.delete<void>(`${Settings.API_URL}/folder/delete/${folderId}`);
+    }
 }

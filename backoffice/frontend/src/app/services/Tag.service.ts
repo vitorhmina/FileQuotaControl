@@ -10,7 +10,6 @@ import {DocumentData} from "../model/DocumentData";
 })
 export class TagService {
   constructor(private readonly http: HttpClient) {}
-
   createTag(label: string, color: string, companyId: number): Observable<TagData> {
     return this.http.post<TagData>(`${Settings.API_URL}/tag/create`, {
       label: label,
@@ -18,7 +17,6 @@ export class TagService {
       companyId: companyId
     });
   }
-
   getTagById(tagId: number): Observable<TagData> {
     return this.http.get<TagData>(`${Settings.API_URL}/tag/get/${tagId}`);
   }
@@ -44,7 +42,7 @@ export class TagService {
       color: color
     });
   }
-  deleteTag(tagId: number): Observable<TagData[]> {
-    return this.http.delete<TagData[]>(`${Settings.API_URL}/tag/delete/${tagId}`);
+  deleteTag(tagId: number): Observable<void> {
+      return this.http.delete<void>(`${Settings.API_URL}/tag/delete/${tagId}`);
   }
 }

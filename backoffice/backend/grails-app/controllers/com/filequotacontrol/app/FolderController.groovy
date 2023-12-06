@@ -123,7 +123,7 @@ class FolderController {
     /**
      * Controller method to delete a Folder by updating its status.
      * Path parameter: 'folderId'.
-     * Returns the updated FolderData as JSON.
+     * Responds with a success message upon deletion.
      */
     def deleteFolder() {
         def folderId = params.folderId as Long
@@ -133,7 +133,7 @@ class FolderController {
         // Call the FolderService to delete the folder
         FolderData folderData = folderService.deleteFolder(folderId)
 
-        // Render the updated FolderData as JSON
-        render(folderData as JSON)
+        // Respond with success
+        render([message: "Folder deleted successfully"] as JSON)
     }
 }

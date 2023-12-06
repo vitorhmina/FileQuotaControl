@@ -16,7 +16,7 @@ class FolderService {
         log.info("[createFolder] Service To Create a Folder for Company ID: ${companyId} in Folder ID: ${folderId}")
 
         // Retrieve the company by ID
-        Company company = companyService.getCompanyById(companyId)
+        Company company = Company.get(companyId)
 
         // Check if the company exists
         if (company == null) {
@@ -24,13 +24,14 @@ class FolderService {
             throw new RuntimeException("Company not found: $companyId")
         }
 
-        // Retrieve the parent folder by ID
-        Folder folder = Folder.get(folderId)
+        Folder folder = null
+        if (folderId) {
+            folder = Folder.get(folderId)
 
-        // Check if the parent folder exists and belongs to the specified company
-        if (folder == null || folder.company.id != companyId) {
-            log.error("Parent folder with ID $folderId not found in the specified company")
-            throw new RuntimeException("Invalid parent folder: $folderId")
+            if (folder == null || folder.company.id != companyId) {
+                log.error("Parent folder with ID $folderId not found in the specified company")
+                throw new RuntimeException("Invalid parent folder: $folderId")
+            }
         }
 
         // Create a new Folder instance and save it
@@ -75,7 +76,7 @@ class FolderService {
         log.info("[listFoldersByCompany] Service To List ACTIVE Folders for Company ID: ${companyId}")
 
         // Retrieve the company by ID
-        Company company = companyService.getCompanyById(companyId)
+        Company company = Company.get(companyId)
 
         // Retrieve a list of active folders for the specified company from the database
         List<Folder> activeFolders = Folder.findAllByCompanyAndStatus(company, 'ACTIVE')
@@ -152,7 +153,7 @@ class FolderService {
     }
 
     // Service method to delete a Folder by updating its status
-    FolderData deleteFolder(Long folderId) {
+    void deleteFolder(Long folderId) {
         // Log a message indicating the service operation
         log.info("[deleteFolder] Service To Delete Folder with ID: ${folderId}")
 
@@ -184,9 +185,6 @@ class FolderService {
         tagAssociations.each { tagAssociation ->
             tagAssociation.delete()
         }
-
-        // Return the updated folder data
-        return buildFolderData(folder)
     }
 
     // A private method to build FolderData from Folder
