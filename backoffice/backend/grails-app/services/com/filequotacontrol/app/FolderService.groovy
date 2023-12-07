@@ -1,13 +1,15 @@
 package com.filequotacontrol.app
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 import groovy.util.logging.Slf4j
 import grails.gorm.transactions.Transactional
 
 @Slf4j("log")
 @Transactional
 class FolderService {
-
-    CompanyService companyService;
 
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
@@ -44,8 +46,30 @@ class FolderService {
                 folder: folder,
         ]).save()
 
+        // Create corresponding folder on the local file system
+        createFolderOnFileSystem(newFolder)
+
         // Return the folder object
         return buildFolderData(newFolder)
+    }
+
+    // Method to create folder on the local file system
+    private void createFolderOnFileSystem(Folder folder) {
+        try {
+            // Define the base path (C:/filequotacontrol/server)
+            Path basePath = Paths.get("C:/filequotacontrol/server");
+
+            // Use the name property of the folder to create a corresponding folder on the local file system
+            Path folderPath = basePath.resolve(folder.getName());
+
+            // Create the folder if it doesn't exist
+            if (!Files.exists(folderPath)) {
+                Files.createDirectories(folderPath);
+            }
+        } catch (Exception e) {
+            log.error("Error creating folder on the file system", e);
+            // Handle the exception according to your application's requirements
+        }
     }
 
     // Service method to get Folder by ID

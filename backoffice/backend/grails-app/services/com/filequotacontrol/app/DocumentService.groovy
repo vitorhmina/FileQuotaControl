@@ -1,14 +1,15 @@
 package com.filequotacontrol.app
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 import groovy.util.logging.Slf4j
 import grails.gorm.transactions.Transactional
 
 @Slf4j("log")
 @Transactional
 class DocumentService {
-
-    FolderService  folderService;
-    DocumentService documentService;
 
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
@@ -34,7 +35,37 @@ class DocumentService {
                 folder: folder
         ]).save();
 
-        return buildDocumentData(newDocument)
+        // Create corresponding document file on the local file system
+        createDocumentFileOnFileSystem(newDocument);
+
+        return buildDocumentData(newDocument);
+    }
+
+// Method to create document file on the local file system
+    private void createDocumentFileOnFileSystem(Document document) {
+        try {
+            // Define the base path (C:/filequotacontrol/server)
+            Path basePath = Paths.get("C:/filequotacontrol/server");
+
+            // Use the folder name and document name to create corresponding folder and file on the local file system
+            Path folderPath = basePath.resolve(document.folder.getName());
+            Path documentPath = folderPath.resolve(document.getName());
+
+            // Create the folder if it doesn't exist
+            if (!Files.exists(folderPath)) {
+                Files.createDirectories(folderPath);
+            }
+
+            // Create the document file if it doesn't exist
+            if (!Files.exists(documentPath)) {
+                Files.createFile(documentPath);
+                // You can write content to the file if needed
+                // Example: Files.write(documentPath, "Your document content".getBytes());
+            }
+        } catch (Exception e) {
+            log.error("Error creating document file on the file system", e);
+            // Handle the exception according to your application's requirements
+        }
     }
 
     // Service method to get Document by ID
