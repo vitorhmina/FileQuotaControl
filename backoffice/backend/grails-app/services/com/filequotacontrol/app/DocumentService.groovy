@@ -24,8 +24,12 @@ class DocumentService {
             throw new RuntimeException("Folder not found: $folderId")
         }
 
+        // Generate a random unique link using UUID
+        String uuid = UUID.randomUUID().toString()
+
         // Create a new Document instance and save it
         Document newDocument = new Document([
+                uuid: uuid,
                 name: documentData.name,
                 description: documentData.description,
                 creationDate: new Date(),
@@ -48,8 +52,8 @@ class DocumentService {
             Path basePath = Paths.get("C:/filequotacontrol/server");
 
             // Use the folder name and document name to create corresponding folder and file on the local file system
-            Path folderPath = basePath.resolve(document.folder.getName());
-            Path documentPath = folderPath.resolve(document.getName());
+            Path folderPath = basePath.resolve(document.folder.getUuid());
+            Path documentPath = folderPath.resolve(document.getUuid());
 
             // Create the folder if it doesn't exist
             if (!Files.exists(folderPath)) {

@@ -2,6 +2,7 @@ package com.filequotacontrol.app
 
 class Document {
     Long id
+    String uuid
     String name
     String description
     Date creationDate
@@ -11,6 +12,7 @@ class Document {
     Folder folder
 
     static constraints = {
+        uuid blank: false, nullable: false
         name blank: false, nullable: false
         description nullable: true
         creationDate blank: false, nullable: false

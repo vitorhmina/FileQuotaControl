@@ -36,8 +36,12 @@ class FolderService {
             }
         }
 
+        // Generate a random unique link using UUID
+        String uuid = UUID.randomUUID().toString()
+
         // Create a new Folder instance and save it
         Folder newFolder = new Folder([
+                uuid: uuid,
                 name: folderData.name,
                 creationDate: new Date(),
                 status: 'ACTIVE',
@@ -60,7 +64,7 @@ class FolderService {
             Path basePath = Paths.get("C:/filequotacontrol/server");
 
             // Use the name property of the folder to create a corresponding folder on the local file system
-            Path folderPath = basePath.resolve(folder.getName());
+            Path folderPath = basePath.resolve(folder.getUuid());
 
             // Create the folder if it doesn't exist
             if (!Files.exists(folderPath)) {
