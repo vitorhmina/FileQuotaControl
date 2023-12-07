@@ -37,7 +37,7 @@ class FolderController {
      * Returns FolderData as JSON.
      */
     def getFolderById() {
-        def folderId = params.folderId as Long
+        Long folderId = params.folderId as Long
 
         log.info("[getFolderById] Controller method called with folderId: $folderId")
 
@@ -54,7 +54,7 @@ class FolderController {
      * Returns a list of Folders as JSON.
      */
     def listCompanyFolders() {
-        def companyId = params.companyId as Long
+        Long companyId = params.companyId as Long
 
         log.info("[listCompanyFolders] Controller method called with companyId: $companyId")
 
@@ -71,7 +71,7 @@ class FolderController {
      * Returns a list of deleted Folders as JSON.
      */
     def listCompanyDeletedFolders() {
-        def folderId = params.folderId as Long
+        Long folderId = params.folderId as Long
 
         log.info("[listCompanyDeletedFolders] Controller method called with folderId: $folderId")
 
@@ -89,7 +89,7 @@ class FolderController {
      */
     def updateFolderName() {
         def requestData = request.getJSON() as Map
-        def folderId = params.folderId as Long
+        Long folderId = params.folderId as Long
         String newName = requestData.newName
 
         log.info("[updateFolderName] Controller method called with folderId: $folderId, newName: $newName")
@@ -108,7 +108,7 @@ class FolderController {
      */
     def moveFolder() {
         def requestData = request.getJSON() as Map
-        def folderId = params.folderId as Long
+        Long folderId = params.folderId as Long
         Long newFolderId = requestData.newFolderId
 
         log.info("[moveFolder] Controller method called with folderId: $folderId, newFolderId: $newFolderId")
@@ -126,7 +126,7 @@ class FolderController {
      * Responds with a success message upon deletion.
      */
     def deleteFolder() {
-        def folderId = params.folderId as Long
+        Long folderId = params.folderId as Long
 
         log.info("[deleteFolder] Controller method called with folderId: $folderId")
 

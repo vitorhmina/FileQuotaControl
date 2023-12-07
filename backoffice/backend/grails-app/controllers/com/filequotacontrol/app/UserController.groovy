@@ -69,7 +69,7 @@ class UserController {
      * Returns the UserData for the specified ID as JSON.
      */
     def getUserById() {
-        def userId = params.userId as Long
+        Long userId = params.userId as Long
 
         // Log a message indicating the controller method called
         log.info("[getUserById] Controller method called with userId: ${userId}")
@@ -119,7 +119,7 @@ class UserController {
      */
     def updateUser() {
         // Log a message indicating the controller method called
-        def userId = params.userId as Long
+        Long userId = params.userId as Long
         log.info("[updateUser] Controller method called with userId: $userId")
 
         // Extract updated user data from the request
@@ -147,7 +147,7 @@ class UserController {
      */
     def deleteUser() {
         // Log a message indicating the controller method called
-        def userId = params.userId as Long
+        Long userId = params.userId as Long
         log.info("[deleteUser] Controller method called with userId: $userId")
 
         // Call the UserService to delete the selected user

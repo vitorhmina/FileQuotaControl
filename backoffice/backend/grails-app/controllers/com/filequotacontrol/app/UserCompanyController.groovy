@@ -34,7 +34,7 @@ class UserCompanyController {
      * Returns UserCompanyData as JSON.
      */
     def getUserCompanyById() {
-        def userCompanyId = params.userCompanyId as Long
+        Long userCompanyId = params.userCompanyId as Long
 
         log.info("[getUserCompanyById] Controller method called with userCompanyId: $userCompanyId")
 
@@ -51,7 +51,7 @@ class UserCompanyController {
      * Returns a list of UserCompanyData as JSON.
      */
     def listCompanyEmployees() {
-        def companyId = params.getLong('companyId')
+        Long companyId = params.getLong('companyId')
 
         // Call the CompanyService to retrieve a list of employees in the specified company
         List<UserCompanyData> users = userCompanyService.listUsersInCompany(companyId)
@@ -80,7 +80,7 @@ class UserCompanyController {
      */
     def updateUserCompany() {
         def requestData = request.getJSON() as Map
-        def userCompanyId = params.userCompanyId as Long
+        Long userCompanyId = params.userCompanyId as Long
 
         String role = requestData.newRole
 
@@ -99,7 +99,7 @@ class UserCompanyController {
      * Responds with a success message upon deletion.
      */
     def deleteUserCompany() {
-        def userCompanyId = params.userCompanyId as Long
+        Long userCompanyId = params.userCompanyId as Long
 
         log.info("[deleteUserCompany] Controller method called with userCompanyId: $userCompanyId")
 

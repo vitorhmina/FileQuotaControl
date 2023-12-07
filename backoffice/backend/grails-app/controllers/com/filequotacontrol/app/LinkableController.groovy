@@ -31,7 +31,7 @@ class LinkableController {
     }
 
     def listFolderLinks() {
-        def folderId = params.getLong('folderId')
+        Long folderId = params.getLong('folderId')
 
         // Call the LinkableService to retrieve a list of linkables for the specified folder
         List<LinkableData> links = linkableService.listFolderLinks(folderId)
@@ -41,7 +41,7 @@ class LinkableController {
     }
 
     def listDocumentLinks() {
-        def documentId = params.getLong('documentId')
+        Long documentId = params.getLong('documentId')
 
         // Call the LinkableService to retrieve a list of linkables for the specified document
         List<LinkableData> links = linkableService.listDocumentLinks(documentId)

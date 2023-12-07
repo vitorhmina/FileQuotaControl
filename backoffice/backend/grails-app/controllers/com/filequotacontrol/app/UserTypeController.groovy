@@ -28,7 +28,7 @@ class UserTypeController {
      * Returns UserTypeData as JSON.
      */
     def getUserTypeById() {
-        def userTypeId = params.userTypeId as Long
+        Long userTypeId = params.userTypeId as Long
 
         log.info("[getUserTypeById] Controller method called with userTypeId: $userTypeId")
 
@@ -59,7 +59,7 @@ class UserTypeController {
      */
     def updateUserType() {
         def requestData = request.getJSON() as Map
-        def userTypeId = params.userTypeId as Long
+        Long userTypeId = params.userTypeId as Long
 
         String newUserType = requestData.newUserType
 
@@ -78,7 +78,7 @@ class UserTypeController {
      * Responds with a success message upon deletion.
      */
     def deleteUserType() {
-        def userTypeId = params.userTypeId as Long
+        Long userTypeId = params.userTypeId as Long
 
         log.info("[deleteUserType] Controller method called with userTypeId: $userTypeId")
 

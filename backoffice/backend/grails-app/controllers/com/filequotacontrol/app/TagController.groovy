@@ -32,7 +32,7 @@ class TagController {
      * Returns TagData as JSON.
      */
     def getTagById() {
-        def tagId = params.tagId as Long
+        Long tagId = params.tagId as Long
 
         log.info("[getTagById] Controller method called with tagId: $tagId")
 
@@ -61,7 +61,7 @@ class TagController {
      * Returns a list of TagData as JSON.
      */
     def listCompanyTags() {
-        def companyId = params.getLong('companyId')
+        Long companyId = params.getLong('companyId')
 
         log.info("[listCompanyTags] Controller method called with companyId: $companyId")
 
@@ -78,7 +78,7 @@ class TagController {
      * Returns a list of TagData as JSON.
      */
     def listFolderTags() {
-        def folderId = params.getLong('folderId')
+        Long folderId = params.getLong('folderId')
 
         log.info("[listFolderTags] Controller method called with folderId: $folderId")
 
@@ -95,7 +95,7 @@ class TagController {
      * Returns a list of TagData as JSON.
      */
     def listDocumentTags() {
-        def documentId = params.getLong('documentId')
+        Long documentId = params.getLong('documentId')
 
         log.info("[listDocumentTags] Controller method called with documentId: $documentId")
 
@@ -114,7 +114,7 @@ class TagController {
      */
     def updateTag() {
         def requestData = request.getJSON() as Map
-        def tagId = params.tagId as Long
+        Long tagId = params.tagId as Long
         TagData tagData = new TagData(
                 label: requestData.label,
                 color: requestData.color
@@ -135,7 +135,7 @@ class TagController {
      * Responds with a success message upon deletion.
      */
     def deleteTag() {
-        def tagId = params.tagId as Long
+        Long tagId = params.tagId as Long
 
         log.info("[deleteTag] Controller method called with tagId: $tagId")
 

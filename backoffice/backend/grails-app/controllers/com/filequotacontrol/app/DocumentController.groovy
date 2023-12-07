@@ -37,7 +37,7 @@ class DocumentController {
      * Returns DocumentData as JSON.
      */
     def getDocumentById() {
-        def documentId = params.documentId as Long
+        Long documentId = params.documentId as Long
 
         log.info("[getDocumentById] Retrieving Document with ID: ${documentId}")
 
@@ -54,7 +54,7 @@ class DocumentController {
      * Returns a list of Documents as JSON.
      */
     def listFolderDocuments() {
-        def folderId = params.folderId as Long
+        Long folderId = params.folderId as Long
 
         log.info("[listFolderDocuments] Listing Documents for Folder ID: ${folderId}")
 
@@ -71,7 +71,7 @@ class DocumentController {
      * Returns a list of deleted Documents as JSON.
      */
     def listFolderDeletedDocuments() {
-        def folderId = params.folderId as Long
+        Long folderId = params.folderId as Long
 
         log.info("[listFolderDeletedDocuments] List Deleted Documents for Folder ID: ${folderId}")
 
@@ -90,7 +90,7 @@ class DocumentController {
      */
     def updateDocument() {
         def requestData = request.getJSON() as Map
-        def documentId = params.documentId as Long
+        Long documentId = params.documentId as Long
         DocumentData documentData = new DocumentData(
                 name: requestData.newName,
                 description: requestData.newDescription
@@ -112,7 +112,7 @@ class DocumentController {
      */
     def moveDocument() {
         def requestData = request.getJSON() as Map
-        def documentId = params.documentId as Long
+        Long documentId = params.documentId as Long
         Long newFolderId = requestData.newFolderId
 
         log.info("[moveDocument] Controller method called with documentId: $documentId, newFolderId: $newFolderId")
@@ -130,7 +130,7 @@ class DocumentController {
      * Responds with a success message upon deletion.
      */
     def deleteDocument() {
-        def documentId = params.documentId as Long
+        Long documentId = params.documentId as Long
 
         log.info("[deleteDocument] Deleting Document with ID: ${documentId}")
 

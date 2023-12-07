@@ -59,7 +59,7 @@ class CompanyController {
      * Returns the CompanyData for the specified ID as JSON.
      */
     def getCompanyById() {
-        def companyId = params.companyId as Long
+        Long companyId = params.companyId as Long
 
         // Log a message indicating the controller method called
         log.info("[getCompanyById] Controller method called with companyId: ${companyId}")
@@ -125,7 +125,7 @@ class CompanyController {
     def updateCompany() {
         // Log a message indicating the controller method called
         def requestData = request.getJSON() as Map
-        def companyId = params.companyId as Long
+        Long companyId = params.companyId as Long
         log.info("[updateCompany] Controller method called with companyId: $companyId")
 
         // Extract updated company data from the request
@@ -148,7 +148,7 @@ class CompanyController {
      */
     def deleteCompany() {
         // Log a message indicating the controller method called
-        def companyId = params.companyId as Long
+        Long companyId = params.companyId as Long
         log.info("[deleteCompany] Controller method called with companyId: $companyId")
 
         // Call the CompanyService to delete the selected company
