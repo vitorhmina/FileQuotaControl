@@ -38,6 +38,7 @@ export class CreateDocumentComponent {
         });
   }
 
+<<<<<<< Updated upstream
     onCompanyChange() {
         // Check if a company is selected
         if (this.selectedCompanyId) {
@@ -52,20 +53,40 @@ export class CreateDocumentComponent {
             this.folderList = [];
         }
     }
+=======
+  onFileSelected(event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+    this.file = inputElement.files.item(0);
+  }
+
+  onCompanyChange() {
+      // Check if a company is selected
+      if (this.selectedCompanyId) {
+          this.folderService
+              .listCompanyFolders(this.selectedCompanyId)
+              .pipe(first())
+              .subscribe((result: FolderData[]) => {
+                  this.folderList = result;
+              });
+      } else {
+          // Clear the tag list if no company is selected
+          this.folderList = [];
+      }
+  }
+>>>>>>> Stashed changes
 
   onButtonClick(): void {
     // Check if any of the fields are blank or null
 
     const folderIdNumber: number = +this.folderId;
 
+    console.log("file: ", this.file)
+    console.log("tipo: ", typeof(this.file))
+
     if (!this.name || !this.description ) {
       // Show an error message to the user, indicating that all fields must be filled
       alert('All fields must be filled');
     } else {
-      name: this.name;
-        description: this.description;
-        folderId: folderIdNumber;
-
       this.documentService
           .createDocument(this.name, this.description, folderIdNumber)
           .pipe(first())
