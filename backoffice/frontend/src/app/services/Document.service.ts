@@ -13,14 +13,7 @@ export class DocumentService {
 
   constructor(private readonly http: HttpClient) {}
 
-<<<<<<< Updated upstream
-  createDocument(name: string, description: string, folderId: number): Observable<DocumentData> {
-      return this.http.post<DocumentData>(`${Settings.API_URL}/document/create`, {
-          name: name,
-          description: description,
-          folderId: folderId
-      });
-=======
+
   createDocument(name: string, description: string, folderId: number, file: File): Observable<DocumentData> {
     const formData = new FormData();
     formData.append('name', name);
@@ -42,7 +35,6 @@ export class DocumentService {
 
       reader.readAsDataURL(file);
     });
->>>>>>> Stashed changes
   }
 
   getDocumentById(documentId: number): Observable<DocumentData> {

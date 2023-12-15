@@ -23,15 +23,6 @@ class DocumentController {
 
             def folderId = params.folderId.toLong()
 
-<<<<<<< Updated upstream
-        log.info("[createDocument] Created Document in Folder ID: ${folderId}")
-
-        // Call the DocumentService to create a new Document
-        DocumentData result = documentService.createDocument(documentData, folderId)
-
-        // Render the result as JSON
-        render(result as JSON)
-=======
             // Access binary data directly from the 'file' parameter
             byte[] fileContent = params.file.bytes
             log.info("filecontent: " + fileContent)
@@ -46,7 +37,7 @@ class DocumentController {
             // Handle the exception appropriately and return an error response
             render status: 500, contentType: 'application/json', text: '{"error": "Internal Server Error"}'
         }
->>>>>>> Stashed changes
+
     }
 
     /**

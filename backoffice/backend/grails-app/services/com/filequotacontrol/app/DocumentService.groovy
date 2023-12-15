@@ -13,13 +13,9 @@ class DocumentService {
 
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
-<<<<<<< Updated upstream
-    // Service method to create a Document
-    DocumentData createDocument(DocumentData documentData, Long folderId) {
-=======
 // Service method to create a Document
     DocumentData createDocument(DocumentData documentData, Long folderId, byte[] fileContent) {
->>>>>>> Stashed changes
+
         log.info("[createDocument] Service To Create a Document for folder ID: ${folderId}")
 
         // Check if folderId is valid
@@ -53,21 +49,13 @@ class DocumentService {
         ]).save()
 
         // Create corresponding document file on the local file system
-<<<<<<< Updated upstream
-        createDocumentFileOnFileSystem(newDocument);
-=======
         createDocumentFileOnFileSystem(newDocument, fileContent);
->>>>>>> Stashed changes
 
         return buildDocumentData(newDocument);
     }
 
 // Method to create document file on the local file system
-<<<<<<< Updated upstream
-    private void createDocumentFileOnFileSystem(Document document) {
-=======
     private void createDocumentFileOnFileSystem(Document document, byte[] fileContent) {
->>>>>>> Stashed changes
         try {
             // Define the base path (C:/filequotacontrol/server)
             Path basePath = Paths.get("C:/filequotacontrol/server");
@@ -82,16 +70,8 @@ class DocumentService {
             }
 
             // Create the document file if it doesn't exist
-<<<<<<< Updated upstream
-            if (!Files.exists(documentPath)) {
-                Files.createFile(documentPath);
-                // You can write content to the file if needed
-                // Example: Files.write(documentPath, "Your document content".getBytes());
-            }
-=======
             Files.write(documentPath, fileContent);
 
->>>>>>> Stashed changes
         } catch (Exception e) {
             log.error("Error creating document file on the file system", e);
             // Handle the exception according to your application's requirements
