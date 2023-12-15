@@ -8,10 +8,11 @@
   <select [(ngModel)]="folderId" name="folder">
     <option *ngFor="let folder of folderList" [value]="folder.folderId">{{ folder.name }}</option>
   </select>
+  <span>File </span>
+  <input type="file" (change)="onFileSelected($event)">
   <span>Name </span>
   <input id="name" type="text" [(ngModel)]="name"/>
   <span>Description </span>
   <input id="description" type="text" [(ngModel)]="description"/>
   <button (click)="onButtonClick()">Submit</button>
 </div>
-

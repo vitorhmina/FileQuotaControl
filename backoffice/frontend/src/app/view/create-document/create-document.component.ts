@@ -20,6 +20,7 @@ export class CreateDocumentComponent {
   companyList: CompanyData[] = [];
   folderId: number;
   folderList: FolderData[] = [];
+  file: File;
 
 
   constructor(
@@ -38,22 +39,6 @@ export class CreateDocumentComponent {
         });
   }
 
-<<<<<<< Updated upstream
-    onCompanyChange() {
-        // Check if a company is selected
-        if (this.selectedCompanyId) {
-            this.folderService
-                .listCompanyFolders(this.selectedCompanyId)
-                .pipe(first())
-                .subscribe((result: FolderData[]) => {
-                    this.folderList = result;
-                });
-        } else {
-            // Clear the tag list if no company is selected
-            this.folderList = [];
-        }
-    }
-=======
   onFileSelected(event: Event): void {
     const inputElement = event.target as HTMLInputElement;
     this.file = inputElement.files.item(0);
@@ -73,7 +58,6 @@ export class CreateDocumentComponent {
           this.folderList = [];
       }
   }
->>>>>>> Stashed changes
 
   onButtonClick(): void {
     // Check if any of the fields are blank or null
@@ -88,7 +72,7 @@ export class CreateDocumentComponent {
       alert('All fields must be filled');
     } else {
       this.documentService
-          .createDocument(this.name, this.description, folderIdNumber)
+          .createDocument(this.name, this.description, folderIdNumber, this.file)
           .pipe(first())
           .subscribe((result: DocumentData) => {
             if (result) {
