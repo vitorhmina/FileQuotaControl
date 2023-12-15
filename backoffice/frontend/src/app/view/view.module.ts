@@ -65,6 +65,7 @@ import {GenerateFolderLinkComponent} from "./generate-folder-link/generate-folde
 import {GenerateDocumentLinkComponent} from "./generate-document-link/generate-document-link.component";
 import {ListFolderLinksComponent} from "./list-folder-links/list-folder-links.component";
 import {ListDocumentLinksComponent} from "./list-document-links/list-document-links.component";
+import {DownloadDocumentComponent} from "./download-document/download-document.component";
 
 @NgModule({
   imports: [
@@ -126,6 +127,7 @@ import {ListDocumentLinksComponent} from "./list-document-links/list-document-li
     GenerateDocumentLinkComponent,
     ListFolderLinksComponent,
     ListDocumentLinksComponent,
+    DownloadDocumentComponent,
     LoginComponent,
     LogoutComponent
   ]

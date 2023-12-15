@@ -62,6 +62,7 @@ import {UpdateUserComponent} from "./view/update-user/update-user.component";
 import {CreateCompanyComponent} from "./view/create-company/create-company.component";
 import {UpdateCompanyComponent} from "./view/update-company/update-company.component";
 import {DeleteCompanyComponent} from "./view/delete-company/delete-company.component";
+import {DownloadDocumentComponent} from "./view/download-document/download-document.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -362,6 +363,12 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ListDocumentLinksComponent
+  },
+  {
+    path: 'Linkable/download',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: DownloadDocumentComponent
   }
 ];
 

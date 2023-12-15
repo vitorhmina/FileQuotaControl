@@ -49,4 +49,15 @@ class LinkableController {
         // Render the list of links as JSON
         render(links as JSON)
     }
+
+    // Controller method to download a folder or document based on the public link
+    def downloadLinkable() {
+        String publicLink = params.publicLink
+
+        File downloadedFile = linkableService.downloadLinkable(publicLink)
+
+        response.setHeader('Content-Disposition', "attachment; filename=${downloadedFile.name}")
+        response.outputStream << downloadedFile.bytes
+
+    }
 }

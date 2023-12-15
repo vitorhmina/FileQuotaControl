@@ -3,6 +3,11 @@ package com.filequotacontrol.app
 import groovy.util.logging.Slf4j
 import groovy.time.TimeCategory
 
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.Paths
+import java.nio.file.StandardCopyOption
+
 @Slf4j("log")
 class LinkableService {
 
@@ -135,4 +140,60 @@ class LinkableService {
         // Build LinkableData and return it
         return new LinkableData(linkable);
     }
+
+    // Service method to download a linkable (folder or document) and its file
+    File downloadLinkable(String publicLink) {
+        log.info("[downloadLinkable] Service To Download Linkable with Public Link: $publicLink")
+
+        // Retrieve the Linkable by public link
+        Linkable linkable = Linkable.findByPublicLink(publicLink)
+
+        if (linkable == null) {
+            log.error("Linkable with public link $publicLink not found")
+            throw new RuntimeException("Linkable not found for public link: $publicLink")
+        }
+
+        // Determine if the Linkable is associated with a folder or document
+        if (linkable.folder != null) {
+            log.error("Linkable with public link $publicLink is associated with a folder, not a document")
+            throw new RuntimeException("Invalid Linkable association")
+        } else if (linkable.document != null) {
+            // Download the document file
+            return downloadDocumentFile(linkable.document)
+        } else {
+            log.error("Linkable with public link $publicLink is not associated with a folder or document")
+            throw new RuntimeException("Invalid Linkable association")
+        }
+    }
+
+// Service method to download a document file
+    public File downloadDocumentFile(Document document) {
+        log.info("[downloadDocumentFile] Service To Download Document File: ${document.name}");
+
+        try {
+            // Define the base path (C:/filequotacontrol/server)
+            Path basePath = Paths.get("C:/filequotacontrol/server");
+
+            // Use the folder name and document name to locate the file on the server
+            Path folderPath = basePath.resolve(document.getFolder().getUuid());  // Assuming getFolder() method is available
+            Path documentPath = folderPath.resolve(document.getUuid());
+
+            // Read the file content from the server
+            byte[] fileContent = Files.readAllBytes(documentPath);
+
+            // Create the destination path within the user's home directory
+            // Adjust the path as needed for your use case
+            Path destinationPath = Paths.get(System.getProperty("user.home"), "Downloads", document.getName());
+            log.info("content:: " + destinationPath)
+            // Write the file content to the destination file
+            Files.write(destinationPath, fileContent);
+
+            return destinationPath.toFile();
+        } catch (IOException e) {
+            log.error("Error downloading document file from the server", e);
+            // Handle the exception according to your application's requirements
+            throw new RuntimeException("Error downloading document file from the server", e);
+        }
+    }
+
 }

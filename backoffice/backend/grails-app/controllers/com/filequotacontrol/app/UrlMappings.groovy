@@ -71,6 +71,7 @@ class UrlMappings {
 		get "/linkable/list/$folderId"(controller: 'linkable', action: 'listFolderLinks')
 		get "/linkable/list/$documentId"(controller: 'linkable', action: 'listDocumentLinks')
 
-		//get "/sharable/file/download/$linkuuid"(controller: 'linkable', action: 'DownloadFile')
+		get "/linkable/download/$publicLink"(controller: 'linkable', action: 'downloadLinkable')
+
 	}
 }
