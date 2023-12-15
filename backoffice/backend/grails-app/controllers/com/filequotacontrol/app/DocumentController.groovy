@@ -23,11 +23,12 @@ class DocumentController {
 
             def folderId = params.folderId.toLong()
 
+            String fileName = params.file.originalFilename
             // Access binary data directly from the 'file' parameter
             byte[] fileContent = params.file.bytes
-            log.info("filecontent: " + fileContent)
+            log.info("filecontent: " + params.file.originalFilename)
             // Call the DocumentService to create a new Document
-            def result = documentService.createDocument(documentData, folderId, fileContent)
+            def result = documentService.createDocument(documentData, folderId, fileContent, fileName)
 
 
             // Render the result as JSON

@@ -13,9 +13,7 @@ class DocumentService {
 
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
-// Service method to create a Document
-    DocumentData createDocument(DocumentData documentData, Long folderId, byte[] fileContent) {
-
+    DocumentData createDocument(DocumentData documentData, Long folderId, byte[] fileContent, String fileName) {
         log.info("[createDocument] Service To Create a Document for folder ID: ${folderId}")
 
         // Check if folderId is valid
@@ -35,6 +33,10 @@ class DocumentService {
         // Generate a random unique link using UUID
         String uuid = UUID.randomUUID().toString()
 
+        // Determine file extension based on the document name
+        log.info("fileName: ", fileName)
+        String fileExtension = fileName.substring(fileName.lastIndexOf('.') + 1)
+
         // Create a new Document instance and save it
         Document newDocument = new Document([
                 uuid: uuid,
@@ -45,24 +47,25 @@ class DocumentService {
                 user: loggedInUser,
                 company: folder.company,
                 folder: folder,
-                fileContent: fileContent
+                fileContent: fileContent,
+                fileExtension: fileExtension
         ]).save()
 
         // Create corresponding document file on the local file system
-        createDocumentFileOnFileSystem(newDocument, fileContent);
+        createDocumentFileOnFileSystem(newDocument, fileContent, fileExtension)
 
-        return buildDocumentData(newDocument);
+        return buildDocumentData(newDocument)
     }
 
 // Method to create document file on the local file system
-    private void createDocumentFileOnFileSystem(Document document, byte[] fileContent) {
+    private void createDocumentFileOnFileSystem(Document document, byte[] fileContent, String fileExtension) {
         try {
             // Define the base path (C:/filequotacontrol/server)
             Path basePath = Paths.get("C:/filequotacontrol/server");
 
             // Use the folder name and document name to create corresponding folder and file on the local file system
             Path folderPath = basePath.resolve(document.folder.getUuid());
-            Path documentPath = folderPath.resolve(document.getUuid());
+            Path documentPath = folderPath.resolve(document.getUuid() + "." + fileExtension); // Add file extension to the document file name
 
             // Create the folder if it doesn't exist
             if (!Files.exists(folderPath)) {
@@ -78,6 +81,7 @@ class DocumentService {
             throw new RuntimeException("Error creating document file on the file system", e);
         }
     }
+
 
     // Service method to get Document by ID
     DocumentData getDocumentById(Long documentId) {
