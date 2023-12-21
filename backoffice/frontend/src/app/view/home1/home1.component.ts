@@ -10,6 +10,8 @@ import { TagData } from "../../model/TagData";
 import { TagService } from "../../services/Tag.service";
 import {DocumentData} from "../../model/DocumentData";
 import {DocumentService} from "../../services/Document.service";
+import {LinkableData} from "../../model/LinkableData";
+import {Router} from "@angular/router";
 
 @Component({
   selector: 'fqc-home',
@@ -26,15 +28,18 @@ export class Home1Component {
   showCompanyList: boolean = false;
   userData: UserData;
   selectedItem: string;
+  name: string;
 
 
   constructor(
     private readonly companyService: CompanyService,
     private readonly folderService: FolderService,
-    private readonly documentService : DocumentService,
+    private readonly documentService: DocumentService,
     private readonly tagService: TagService,
-    private readonly authenticationService: AuthenticationService
-  ) {}
+    private readonly authenticationService: AuthenticationService,
+    private readonly router: Router,
+  ) {
+  }
 
   ngOnInit(): void {
     this.refreshCompaniesList();
@@ -127,4 +132,24 @@ export class Home1Component {
         );
     }
   }
+    editModeFolder: FolderData; // Track the folder in edit mode
+
+    enableEditMode(folder: FolderData): void {
+        this.editModeFolder = folder;
+    }
+
+    disableEditMode(): void {
+        this.editModeFolder = null;
+    }
+
+    onFolderUpdate(folderId: number): void {
+        this.folderService.updateFolderName(folderId, this.name)
+            .pipe(first())
+            .subscribe((result: FolderData) => {
+                if (result) {
+                    // Folder update was successful; navigate to a success page or home page
+                    this.router.navigate(['app', 'home1']).then(() => noop());
+                }
+            });
+    }
 }

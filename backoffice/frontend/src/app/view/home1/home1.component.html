@@ -86,27 +86,45 @@
       <ng-container *ngFor="let folder of folderList">
         <div class="list-folder">
           <img class="folder-icon" src="https://c.animaapp.com/QvgX1ppq/img/folder-2.svg" />
-          <div class="folder-name">{{ folder.name }}</div>
+
+          <div *ngIf="editModeFolder !== folder; else editModeTemplate">
+            <div class="folder-name">
+              {{ folder.name }}
+            </div>
+          </div>
+
+          <ng-template #editModeTemplate>
+            <input
+                    id="folderInput_{{ folder.folderId }}"
+                    class="folder-input"
+                    [(ngModel)]="folder.name"
+                    (blur)="disableEditMode()"
+                    [class.edit-mode]="editModeFolder === folder"
+            />
+          </ng-template>
 
           <div class="tag-list">
             <ng-container *ngIf="folderTagsMap[folder.folderId] && folderTagsMap[folder.folderId].length > 0">
-                <ng-container *ngFor="let tag of folderTagsMap[folder.folderId]">
-                  <div class="color-box" [style.backgroundColor]="tag.color">
-                    <div class="tag-label">{{ tag.label }}</div>
-                  </div>
-                </ng-container>
+              <ng-container *ngFor="let tag of folderTagsMap[folder.folderId]">
+                <div class="color-box" [style.backgroundColor]="tag.color">
+                  <div class="tag-label">{{ tag.label }}</div>
+                </div>
+              </ng-container>
             </ng-container>
           </div>
 
           <div class="folder-date">{{ folder.creationDate }}</div>
 
-          <img class="edit-icon" src="https://c.animaapp.com/qYLqqDG2/img/edit.svg" />
+          <img class="edit-icon" src="https://c.animaapp.com/qYLqqDG2/img/edit.svg" (click)="enableEditMode(folder)" />
           <img class="link-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg" />
-          <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onFolderDelete(folder.folderId)"/>
+          <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onFolderDelete(folder.folderId)" />
 
         </div>
       </ng-container>
     </div>
+
     <img class="add-square" src="https://c.animaapp.com/QvgX1ppq/img/add-square-1.png" />
   </div>
 </div>
+
+
