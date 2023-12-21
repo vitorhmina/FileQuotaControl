@@ -67,6 +67,7 @@ import {ListFolderLinksComponent} from "./list-folder-links/list-folder-links.co
 import {ListDocumentLinksComponent} from "./list-document-links/list-document-links.component";
 import {DownloadDocumentComponent} from "./download-document/download-document.component";
 import {DownloadFolderComponent} from "./download-folder/download-folder.component";
+import {Home1Component} from "./home1/home1.component";
 
 @NgModule({
   imports: [
@@ -80,6 +81,7 @@ import {DownloadFolderComponent} from "./download-folder/download-folder.compone
   ],
   declarations: [
     HomeComponent,
+    Home1Component,
     CreateUserTypeComponent,
     ListUserTypesComponent,
     UpdateUserTypeComponent,
