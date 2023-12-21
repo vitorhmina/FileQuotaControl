@@ -236,27 +236,28 @@ class LinkableService {
         }
     }
 
+    // Service method to download a folder
     File downloadFolder(Folder folder) {
         log.info("[downloadFolder] Service To Download Folder: ${folder.name}")
 
         try {
-            // Define o diretório base (C:/filequotacontrol/server)
+            // Define the base directory (C:/filequotacontrol/server)
             Path basePath = Paths.get("C:/filequotacontrol/server");
 
-            // Use o nome da pasta e o UUID da pasta para localizar o diretório no servidor
+            // Use the folder name and UUID to locate the directory on the server
             Path folderPath = basePath.resolve(folder.getUuid());
 
-            // Crie um arquivo zip temporário para armazenar o conteúdo da pasta
+            // Create a temporary zip file to store the contents of the folder
             Path zipFilePath = Files.createTempFile("folder", ".zip");
 
             try (ZipOutputStream zipOutputStream = new ZipOutputStream(Files.newOutputStream(zipFilePath))) {
-                // Crie um visitante de arquivo para percorrer todos os arquivos na pasta
+                // Create a file visitor to iterate through all files in the folder
                 FileVisitor<Path> fileVisitor = new SimpleFileVisitor<Path>() {
                     @Override
                     public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
-                        // Adicione cada arquivo à entrada do arquivo zip
+                        // Add each file to the zip file entry
 
-                        String renamedFileName = file.getFileName();
+                        String renamedFileName = file.getFileName().toString();
                         zipOutputStream.putNextEntry(new ZipEntry(renamedFileName));
                         Files.copy(file, zipOutputStream);
                         zipOutputStream.closeEntry();
@@ -264,21 +265,19 @@ class LinkableService {
                     }
                 };
 
-                // Recursivamente visite todos os arquivos na pasta e adicione ao arquivo zip
+                // Recursively visit all files in the folder and add to the zip file
                 Files.walkFileTree(folderPath, EnumSet.noneOf(FileVisitOption.class), Integer.MAX_VALUE, fileVisitor);
             }
 
-            // Mova o arquivo zip para o diretório de downloads do usuário
+            // Move the zip file to the user's downloads directory
             Path destinationPath = Paths.get(System.getProperty("user.home"), "Downloads", folder.getName() + ".zip");
             Files.move(zipFilePath, destinationPath, StandardCopyOption.REPLACE_EXISTING);
 
             return destinationPath.toFile();
         } catch (IOException e) {
-            log.error("Erro ao baixar a pasta do servidor", e);
-            // Lide com a exceção de acordo com os requisitos da sua aplicação
-            throw new RuntimeException("Erro ao baixar a pasta do servidor", e);
+            log.error("Error downloading folder from the server", e);
+            // Handle the exception according to your application's requirements
+            throw new RuntimeException("Error downloading folder from the server", e);
         }
     }
-
-
 }
