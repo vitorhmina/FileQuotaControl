@@ -175,16 +175,45 @@ class LinkableService {
             Path basePath = Paths.get("C:/filequotacontrol/server");
 
             // Use the folder name and document name to locate the file on the server
-            Path folderPath = basePath.resolve(document.getFolder().getUuid());  // Assuming getFolder() method is available
-            Path documentPath = folderPath.resolve(document.getUuid());
+            Path folderPath = basePath.resolve(document.getFolder().getUuid());
+
+            // Extract the extension from files in the folderPath
+            File[] files = folderPath.toFile().listFiles();
+            String documentUuidWithExtension = null;
+
+            if (files != null) {
+                for (File file : files) {
+                    String fileName = file.getName();
+                    if (fileName.startsWith(document.getUuid())) {
+                        documentUuidWithExtension = fileName;
+                        break;
+                    }
+                }
+            }
+
+            if (documentUuidWithExtension == null) {
+                throw new FileNotFoundException("Document file not found on the server");
+            }
+
+            Path documentPath = folderPath.resolve(documentUuidWithExtension);
+
+            log.info("Files in directory: {}", Arrays.toString(files));
+            log.info("info:: " + documentPath);
 
             // Read the file content from the server
             byte[] fileContent = Files.readAllBytes(documentPath);
 
+            // Extract extension from the document name
+            String documentExtension = documentPath.toString().substring(documentPath.toString().lastIndexOf('.'));
+
+            // Combine the document uuid and extension
+            String finalDocumentName = document.getName() + documentExtension;
+
             // Create the destination path within the user's home directory
             // Adjust the path as needed for your use case
-            Path destinationPath = Paths.get(System.getProperty("user.home"), "Downloads", document.getName());
-            log.info("content:: " + destinationPath)
+            Path destinationPath = Paths.get(System.getProperty("user.home"), "Downloads", finalDocumentName);
+            log.info("content:: " + destinationPath);
+
             // Write the file content to the destination file
             Files.write(destinationPath, fileContent);
 
@@ -195,5 +224,4 @@ class LinkableService {
             throw new RuntimeException("Error downloading document file from the server", e);
         }
     }
-
 }
