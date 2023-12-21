@@ -68,7 +68,7 @@ class UrlMappings {
 
 		post "/linkable/documentLink"(controller: 'linkable', action: 'generateDocumentLink')
 		post "/linkable/folderLink"(controller: 'linkable', action: 'generateFolderLink')
-		get "/linkable/list/$folderId"(controller: 'linkable', action: 'listFolderLinks')
+		get "/linkable/listFolder/$folderId"(controller: 'linkable', action: 'listFolderLinks')
 		get "/linkable/list/$documentId"(controller: 'linkable', action: 'listDocumentLinks')
 
 		get "/linkable/download/$publicLink"(controller: 'linkable', action: 'downloadLinkable')

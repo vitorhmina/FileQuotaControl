@@ -24,7 +24,7 @@ export class LinkableService {
   }
 
   listFolderLinks(folderId: number): Observable<LinkableData[]> {
-    return this.http.get<LinkableData[]>(`${Settings.API_URL}/linkable/list/${folderId}`);
+    return this.http.get<LinkableData[]>(`${Settings.API_URL}/linkable/listFolder/${folderId}`);
   }
 
   listDocumentLinks(documentId: number): Observable<LinkableData[]> {

@@ -1,12 +1,22 @@
 package com.filequotacontrol.app
 
+import grails.io.IOUtils
 import groovy.util.logging.Slf4j
 import groovy.time.TimeCategory
 
+import java.nio.file.FileVisitResult
+import java.nio.file.FileVisitor
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
+import java.nio.file.SimpleFileVisitor
 import java.nio.file.StandardCopyOption
+import java.nio.file.attribute.BasicFileAttributes
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+
+import java.nio.file.FileVisitOption
+import java.util.EnumSet
 
 @Slf4j("log")
 class LinkableService {
@@ -141,7 +151,7 @@ class LinkableService {
         return new LinkableData(linkable);
     }
 
-    // Service method to download a linkable (folder or document) and its file
+    // Service method to download a linkable document file
     File downloadLinkable(String publicLink) {
         log.info("[downloadLinkable] Service To Download Linkable with Public Link: $publicLink")
 
@@ -155,8 +165,9 @@ class LinkableService {
 
         // Determine if the Linkable is associated with a folder or document
         if (linkable.folder != null) {
-            log.error("Linkable with public link $publicLink is associated with a folder, not a document")
-            throw new RuntimeException("Invalid Linkable association")
+            if(linkable.document == null){
+                return downloadFolder(linkable.folder)
+            }
         } else if (linkable.document != null) {
             // Download the document file
             return downloadDocumentFile(linkable.document)
@@ -224,4 +235,50 @@ class LinkableService {
             throw new RuntimeException("Error downloading document file from the server", e);
         }
     }
+
+    File downloadFolder(Folder folder) {
+        log.info("[downloadFolder] Service To Download Folder: ${folder.name}")
+
+        try {
+            // Define o diretório base (C:/filequotacontrol/server)
+            Path basePath = Paths.get("C:/filequotacontrol/server");
+
+            // Use o nome da pasta e o UUID da pasta para localizar o diretório no servidor
+            Path folderPath = basePath.resolve(folder.getUuid());
+
+            // Crie um arquivo zip temporário para armazenar o conteúdo da pasta
+            Path zipFilePath = Files.createTempFile("folder", ".zip");
+
+            try (ZipOutputStream zipOutputStream = new ZipOutputStream(Files.newOutputStream(zipFilePath))) {
+                // Crie um visitante de arquivo para percorrer todos os arquivos na pasta
+                FileVisitor<Path> fileVisitor = new SimpleFileVisitor<Path>() {
+                    @Override
+                    public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
+                        // Adicione cada arquivo à entrada do arquivo zip
+
+                        String renamedFileName = file.getFileName();
+                        zipOutputStream.putNextEntry(new ZipEntry(renamedFileName));
+                        Files.copy(file, zipOutputStream);
+                        zipOutputStream.closeEntry();
+                        return FileVisitResult.CONTINUE;
+                    }
+                };
+
+                // Recursivamente visite todos os arquivos na pasta e adicione ao arquivo zip
+                Files.walkFileTree(folderPath, EnumSet.noneOf(FileVisitOption.class), Integer.MAX_VALUE, fileVisitor);
+            }
+
+            // Mova o arquivo zip para o diretório de downloads do usuário
+            Path destinationPath = Paths.get(System.getProperty("user.home"), "Downloads", folder.getName() + ".zip");
+            Files.move(zipFilePath, destinationPath, StandardCopyOption.REPLACE_EXISTING);
+
+            return destinationPath.toFile();
+        } catch (IOException e) {
+            log.error("Erro ao baixar a pasta do servidor", e);
+            // Lide com a exceção de acordo com os requisitos da sua aplicação
+            throw new RuntimeException("Erro ao baixar a pasta do servidor", e);
+        }
+    }
+
+
 }
