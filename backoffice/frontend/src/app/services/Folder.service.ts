@@ -24,7 +24,6 @@ export class FolderService {
     }
 
     listCompanyFolders(companyId: number): Observable<FolderData[]> {
-      console.log(companyId)
       return this.http.get<FolderData[]>(`${Settings.API_URL}/folder/list/${companyId}`);
     }
 

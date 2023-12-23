@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, Renderer2} from '@angular/core';
 import { CompanyData } from "../../model/CompanyData";
 import { CompanyService } from "../../services/Company.service";
 import {first, noop} from "rxjs";
@@ -28,8 +28,7 @@ export class Home1Component {
   showCompanyList: boolean = false;
   userData: UserData;
   selectedItem: string;
-  name: string;
-
+  editModeFolderName: string;
 
   constructor(
     private readonly companyService: CompanyService,
@@ -132,24 +131,50 @@ export class Home1Component {
         );
     }
   }
-    editModeFolder: FolderData; // Track the folder in edit mode
+    editModeFolder: FolderData;
+
+    editMode: boolean = false;
 
     enableEditMode(folder: FolderData): void {
         this.editModeFolder = folder;
+        this.editModeFolderName = folder.name;
+        this.editMode = true;
     }
 
     disableEditMode(): void {
         this.editModeFolder = null;
+        this.editMode = false;
+
     }
 
-    onFolderUpdate(folderId: number): void {
-        this.folderService.updateFolderName(folderId, this.name)
+    onFolderEditConfirm(folderId: number): void {
+        this.folderService.updateFolderName(folderId, this.editModeFolderName)
             .pipe(first())
-            .subscribe((result: FolderData) => {
-                if (result) {
-                    // Folder update was successful; navigate to a success page or home page
-                    this.router.navigate(['app', 'home1']).then(() => noop());
+            .subscribe(
+                (result: FolderData) => {
+                    // Refresh folders and tags after the update is successful
+                    this.refreshFoldersAndTags();
+
+                    // Optionally, you can perform any additional actions after successful update
+                },
+                (error) => {
+                    // Handle error (show a message, log it, etc.)
+                    console.error('Error updating folder name:', error);
                 }
-            });
+            );
+
+        // Disable edit mode after confirming
+        this.disableEditMode();
     }
+
+
+
+    onFolderEditCancel(): void {
+        // Handle cancel logic here
+        // For example, you can reset the name input or perform any other actions needed
+
+        // Disable edit mode after canceling
+        this.disableEditMode();
+    }
+
 }
