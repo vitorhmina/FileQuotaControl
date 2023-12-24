@@ -17,7 +17,7 @@
       </div>
     </div>
     <div class="list-container">
-      <div class="list-item" (click)="onItemSelected('Overview')" [class.selected]="selectedItem === 'Overview' || selectedCompanyId">
+      <div class="list-item" (click)="onItemSelected('Overview')" [class.selected]="selectedItem === 'Overview'">
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-17.svg" />
         <div class="label">Overview</div>
       </div>
@@ -64,19 +64,19 @@
   </div>
   <div class="main-content">
     <div class="top-bar">
-      <div class="document-tab">
+      <div class="document-tab" (click)="onTopBarItemSelected('Documents')" [class.selected]="selectedTopBarOption === 'Documents'">
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/file-dock.svg" />
         <div class="text-wrapper">Documents</div>
       </div>
-      <div class="company-tab">
+      <div class="company-tab" (click)="onTopBarItemSelected('Company')" [class.selected]="selectedTopBarOption === 'Company'">
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
         <div class="text-wrapper">Company</div>
       </div>
-      <div class="team-tab">
+      <div class="team-tab" (click)="onTopBarItemSelected('Teams')" [class.selected]="selectedTopBarOption === 'Teams'">
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-8.svg" />
         <div class="text-wrapper">Teams</div>
       </div>
-      <div class="support-button-tab">
+      <div class="support-button-tab" (click)="onTopBarItemSelected('Support')" [class.selected]="selectedTopBarOption === 'Support'">
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-7.svg" />
         <div class="text-wrapper">Support</div>
       </div>

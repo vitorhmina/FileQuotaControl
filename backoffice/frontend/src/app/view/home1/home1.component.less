@@ -120,9 +120,9 @@
   display: flex;
   flex-direction: row;
   padding: 8px;
-  justify-content: center;
-  align-items: center;
+  width: 10rem;
   gap: 8px;
+  align-items: center;
 }
 
 .list-item.selected {
@@ -247,16 +247,17 @@
 .top-bar .document-tab {
   display: flex;
   flex-direction: row;
+  margin-left: 10px;
 }
 .top-bar .company-tab {
   display: flex;
   flex-direction: row;
-  margin-left: 20px;
+  margin-left: 10px;
 }
 .top-bar .team-tab {
   display: flex;
   flex-direction: row;
-  margin-left: 20px;
+  margin-left: 10px;
 }
 
 .top-bar .support-button-tab {
@@ -269,6 +270,14 @@
   color: white;
   margin-left: 7px;
 }
+
+.top-bar .document-tab.selected,
+.top-bar .company-tab.selected,
+.top-bar .team-tab.selected,
+.top-bar .support-button-tab.selected {
+  border-bottom: 1px solid #6580f0;
+}
+
 
 .folder-list {
   position: absolute;

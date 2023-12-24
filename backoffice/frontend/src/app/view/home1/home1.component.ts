@@ -30,6 +30,7 @@ export class Home1Component {
     showCompanyList: boolean = false;
     userData: UserData;
     selectedItem: string;
+    selectedTopBarOption: string;
     editModeFolderName: string;
     editModeDocumentName: string;
 
@@ -63,17 +64,38 @@ export class Home1Component {
 
     onItemSelected(item: string): void {
         if (item === 'Overview' || item === 'Trash' || item === 'Shared') {
-            // Clear selected company when Overview, Trash, or Shared is selected
-            // this.selectedCompanyId = null;
         }
 
         this.selectedItem = item;
         // Add additional logic if needed when an item is selected
     }
 
+    onTopBarItemSelected(item: string): void {
+        this.selectedTopBarOption = item;
+
+        // Add additional logic if needed when a top bar item is selected
+        // For example, navigate to a specific view based on the selected option
+        switch (item) {
+            case 'Documents':
+                // Handle Documents tab selection
+                break;
+            case 'Company':
+                break;
+            case 'Teams':
+                // Handle Teams tab selection
+                break;
+            case 'Support':
+                // Handle Support tab selection
+                break;
+            default:
+                break;
+        }
+    }
+
     onCompanySelect(selectedCompanyId: number) {
         this.selectedCompanyId = selectedCompanyId;
         this.selectedItem = 'Overview';
+        this.selectedTopBarOption = 'Documents';
 
         // Refresh folders and tags when the company is selected
         this.refreshFoldersAndTags();
