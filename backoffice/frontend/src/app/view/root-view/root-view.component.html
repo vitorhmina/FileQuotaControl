@@ -90,6 +90,7 @@
       </div>
     </div>
 
+    <div class="listing-container">
     <div class="folder-list" *ngIf="folderList && folderList.length > 0">
       <ng-container *ngFor="let folder of folderList">
         <div class="list-folder">
@@ -119,14 +120,12 @@
           <div class="folder-date">{{ folder.creationDate }}</div>
           <div class="icon-container">
           <div *ngIf="!editMode || editModeFolder !== folder; else confirmCancelIcons">
-            <!-- Original icons -->
             <img class="edit-icon" src="https://c.animaapp.com/qYLqqDG2/img/edit.svg" (click)="enableEditMode(folder)" />
             <img class="link-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg" />
             <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onFolderDelete(folder.folderId)" />
           </div>
 
           <ng-template #confirmCancelIcons>
-            <!-- Confirm and cancel icons -->
             <img class="confirm-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/89bd3390d9f72e289f351321a495cc01ff7219ec28413c358c158ed412334c53?" (click)="onFolderEditConfirm(folder.folderId)" />
             <img class="cancel-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/44e321fb474ff4c6add0d0f88d0df58bde31f2c7076e89f7e42b0238f0368d88?" (click)="onFolderEditCancel()" />
           </ng-template>
@@ -176,6 +175,7 @@
           </div>
         </div>
       </ng-container>
+    </div>
     </div>
     <img class="add-square" src="https://c.animaapp.com/QvgX1ppq/img/add-square-1.png" />
   </div>
