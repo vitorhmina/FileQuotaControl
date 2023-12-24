@@ -118,6 +118,65 @@ class FolderService {
         return folderDataList
     }
 
+    // Service method to list folders inside a folder
+    List<FolderData> listFoldersInsideFolder(Long folderId) {
+        log.info("[listFoldersInsideFolder] Service To List Folders Inside Folder with ID: ${folderId}")
+
+        // Retrieve the folder by ID
+        Folder folder = Folder.get(folderId)
+
+        // Check if the folder exists
+        if (folder == null) {
+            log.error("Folder with ID $folderId not found")
+            throw new RuntimeException("Folder not found: $folderId")
+        }
+
+        // Retrieve a list of active folders inside the specified folder from the database
+        List<Folder> subFolders = Folder.findAllByFolderAndStatus(folder, 'ACTIVE')
+
+        // Sort the subfolders list by id
+        subFolders.sort { it.id }
+
+        // Build FolderData for each subfolder and store them in a list
+        List<FolderData> folderDataList = subFolders.collect { buildFolderData(it) }
+
+        return folderDataList
+    }
+
+    // Service method to list folders inside the root of a company
+    List<FolderData> listFoldersInsideRootFolder(Long companyId) {
+        log.info("[listFoldersInsideRootFolder] Service To List Folders Inside Root Folder for Company ID: ${companyId}")
+
+        // Retrieve the company by ID
+        Company company = Company.get(companyId)
+
+        // Check if the company exists
+        if (company == null) {
+            log.error("Company with ID $companyId not found")
+            throw new RuntimeException("Company not found: $companyId")
+        }
+
+        // Retrieve the root folder for the specified company from the database
+        Folder rootFolder = Folder.findByCompanyAndFolderIsNullAndStatus(company, 'ACTIVE')
+
+        // Check if the root folder exists
+        if (rootFolder == null) {
+            log.error("Root folder not found for Company ID $companyId")
+            throw new RuntimeException("Root folder not found for Company ID: $companyId")
+        }
+
+        // Retrieve a list of active child folders under the root folder
+        List<Folder> childFolders = Folder.findAllByFolderAndStatus(rootFolder, 'ACTIVE')
+
+        // Sort the child folders list by id
+        childFolders.sort { it.id }
+
+        // Build FolderData for each child folder and store them in a list
+        List<FolderData> folderDataList = childFolders.collect { buildFolderData(it) }
+
+        return folderDataList
+    }
+
     // Service method to list deleted Folders by Parent Folder
     List<FolderData> listDeletedFoldersByFolder(Long folderId) {
         // Log a message indicating the service operation

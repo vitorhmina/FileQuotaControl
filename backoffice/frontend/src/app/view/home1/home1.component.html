@@ -84,7 +84,7 @@
 
     <div class="folder-list" *ngIf="folderList && folderList.length > 0">
       <ng-container *ngFor="let folder of folderList">
-        <div class="list-folder">
+        <div class="list-folder" (click)="onFolderClick(folder.folderId)">
           <img class="folder-icon" src="https://c.animaapp.com/QvgX1ppq/img/folder-2.svg" />
 
           <div *ngIf="editModeFolder !== folder; else editModeTemplate">
@@ -126,6 +126,47 @@
       </ng-container>
     </div>
 
+    <div class="document-list" *ngIf="documentList && documentList.length > 0">
+      <ng-container *ngFor="let document of documentList">
+        <div class="list-document">
+          <img class="document-icon" src="https://c.animaapp.com/QvgX1ppq/img/file-1.svg" />
+
+          <div *ngIf="!editMode || editModeDocument !== document; else editModeTemplate">
+            <div class="document-name">
+              {{ document.name }}
+            </div>
+          </div>
+
+          <ng-template #editModeTemplate>
+            <input class="edit-mode" [(ngModel)]="editModeDocumentName" placeholder="{{ editModeDocument.name }}" />
+          </ng-template>
+
+          <div class="tag-list">
+            <ng-container *ngIf="documentTagsMap[document.documentId] && documentTagsMap[document.documentId].length > 0">
+              <ng-container *ngFor="let tag of documentTagsMap[document.documentId]">
+                <div class="color-box" [style.backgroundColor]="tag.color">
+                  <div class="tag-label">{{ tag.label }}</div>
+                </div>
+              </ng-container>
+            </ng-container>
+          </div>
+
+          <div class="document-date">{{ document.creationDate }}</div>
+          <div class="icon-container">
+            <div *ngIf="!editMode || editModeDocument !== document; else confirmCancelIcons">
+              <img class="edit-icon" src="https://c.animaapp.com/qYLqqDG2/img/edit.svg" (click)="enableEditModeDocument(document)" />
+              <img class="link-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg"/>
+              <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onDocumentDelete(document.documentId)" />
+            </div>
+
+            <ng-template #confirmCancelIcons>
+              <img class="confirm-icon" src="https://example.com/path/to/confirm-icon.png" (click)="onDocumentEditConfirm(document.documentId)" />
+              <img class="cancel-icon" src="https://example.com/path/to/cancel-icon.png" (click)="onDocumentEditCancel()" />
+            </ng-template>
+          </div>
+        </div>
+      </ng-container>
+    </div>
     <img class="add-square" src="https://c.animaapp.com/QvgX1ppq/img/add-square-1.png" />
   </div>
 </div>

@@ -27,6 +27,14 @@ export class FolderService {
       return this.http.get<FolderData[]>(`${Settings.API_URL}/folder/list/${companyId}`);
     }
 
+    listFoldersInsideFolder(folderId: number): Observable<FolderData[]> {
+        return this.http.get<FolderData[]>(`${Settings.API_URL}/folder/listFolders/${folderId}`);
+    }
+
+    listFoldersInsideRootFolder(companyId: number): Observable<FolderData[]> {
+        return this.http.get<FolderData[]>(`${Settings.API_URL}/folder/listRootFolders/${companyId}`);
+    }
+
     listCompanyDeletedFolders(companyId: number): Observable<FolderData[]> {
       return this.http.get<FolderData[]>(`${Settings.API_URL}/folder/listDeleted/${companyId}`);
     }

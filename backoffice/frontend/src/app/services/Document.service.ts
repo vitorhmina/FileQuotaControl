@@ -41,6 +41,10 @@ export class DocumentService {
     return this.http.get<DocumentData>(`${Settings.API_URL}/document/get/${documentId}`);
   }
 
+  listRootFolderDocuments(companyId: number): Observable<DocumentData[]> {
+    return this.http.get<DocumentData[]>(`${Settings.API_URL}/document/listRoot/${companyId}`);
+  }
+
   listFolderDocuments(folderId: number): Observable<DocumentData[]> {
       return this.http.get<DocumentData[]>(`${Settings.API_URL}/document/list/${folderId}`);
   }

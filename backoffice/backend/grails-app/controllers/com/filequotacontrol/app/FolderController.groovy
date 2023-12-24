@@ -66,6 +66,40 @@ class FolderController {
     }
 
     /**
+     * Controller method to retrieve a list of Folders inside a specified folder.
+     * Path parameter: 'folderId'.
+     * Returns a list of Folders as JSON.
+     */
+    def listFoldersInsideFolder() {
+        Long folderId = params.folderId as Long
+
+        log.info("[listFoldersInsideFolder] Controller method called with folderId: $folderId")
+
+        // Call the FolderService to retrieve a list of folders inside the specified folder
+        List<FolderData> folders = folderService.listFoldersInsideFolder(folderId)
+
+        // Render the list of folders as JSON
+        render(folders as JSON)
+    }
+
+    /**
+     * Controller method to retrieve a list of Folders inside the root folder for a specified company.
+     * Path parameter: 'companyId'.
+     * Returns a list of Folders as JSON.
+     */
+    def listFoldersInsideRootFolder() {
+        Long companyId = params.companyId as Long
+
+        log.info("[listFoldersInsideRootFolder] Controller method called with companyId: $companyId")
+
+        // Call the FolderService to retrieve a list of folders inside the root folder for the specified company
+        List<FolderData> folders = folderService.listFoldersInsideRootFolder(companyId)
+
+        // Render the list of folders as JSON
+        render(folders as JSON)
+    }
+
+    /**
      * Controller method to retrieve a list of deleted Folders for a specified Folder.
      * Path parameter: 'folderId'.
      * Returns a list of deleted Folders as JSON.

@@ -59,6 +59,23 @@ class DocumentController {
     }
 
     /**
+     * Controller method to retrieve a list of Documents in the root folder of a company.
+     * Path parameter: 'companyId'.
+     * Returns a list of Documents as JSON.
+     */
+    def listRootFolderDocuments() {
+        Long companyId = params.companyId as Long
+
+        log.info("[listRootFolderDocuments] Listing Documents in Root Folder for Company ID: ${companyId}")
+
+        // Call the DocumentService to retrieve a list of documents in the root folder of the company
+        List<DocumentData> documents = documentService.listDocumentsInRootFolder(companyId)
+
+        // Render the list of documents as JSON
+        render(documents as JSON)
+    }
+
+    /**
      * Controller method to retrieve a list of Documents for a specified folder.
      * Path parameter: 'folderId'.
      * Returns a list of Documents as JSON.

@@ -106,6 +106,39 @@ class DocumentService {
         return buildDocumentData(document);
     }
 
+    // Service method to list ACTIVE documents in the root folder of a company
+    List<DocumentData> listDocumentsInRootFolder(Long companyId) {
+        // Log a message indicating the service operation
+        log.info("[listDocumentsInRootFolder] Service To List ACTIVE Documents in the Root Folder of Company ID: ${companyId}")
+
+        // Retrieve the company by ID
+        Company company = Company.get(companyId)
+
+        // Check if the company exists
+        if (company == null) {
+            throw new IllegalArgumentException("Company with id $companyId does not exist")
+        }
+
+        // Retrieve the root folder for the specified company from the database
+        Folder rootFolder = Folder.findByCompanyAndFolderIsNullAndStatus(company, 'ACTIVE')
+
+        // Check if the root folder exists
+        if (rootFolder == null) {
+            throw new RuntimeException("Root folder not found for company: $companyId")
+        }
+
+        // Retrieve a list of ACTIVE documents in the root folder from the database
+        List<Document> documents = Document.findAllByFolderAndStatus(rootFolder, 'ACTIVE')
+
+        // Sort the documents list by id
+        documents.sort { it.id }
+
+        // Build DocumentData for each document and store them in a list
+        List<DocumentData> documentDataList = documents.collect { buildDocumentData(it) }
+
+        return documentDataList
+    }
+
     List<DocumentData> listDocumentsByFolder(Long folderId) {
         // Log a message indicating the service operation
         log.info("[listDocumentsByFolder] Service To List ACTIVE Documents for Folder ID: ${folderId}")

@@ -53,6 +53,8 @@ class UrlMappings {
 		post "/folder/create"(controller: 'folder', action: 'createFolder')
 		get "/folder/get/$folderId"(controller: 'folder', action: 'getFolderById')
 		get "/folder/list/$companyId"(controller: 'folder', action: 'listCompanyFolders')
+		get "/folder/listFolders/$folderId"(controller: 'folder', action: 'listFoldersInsideFolder')
+		get "/folder/listRootFolders/$companyId"(controller: 'folder', action: 'listFoldersInsideRootFolder')
 		get "/folder/listDeleted/$folderId"(controller: 'folder', action: 'listCompanyDeletedFolders')
 		put "/folder/update/$folderId"(controller: 'folder', action: 'updateFolderName')
 		put "/folder/move/$folderId"(controller: 'folder', action: 'moveFolder')
@@ -60,6 +62,7 @@ class UrlMappings {
 
 		post "/document/create"(controller: 'document', action: 'createDocument')
 		get "/document/get/$documentId"(controller: 'document', action: 'getDocumentById')
+		get "/document/listRoot/$companyId"(controller: 'document', action: 'listRootFolderDocuments')
 		get "/document/list/$folderId"(controller: 'document', action: 'listFolderDocuments')
 		get "/document/listDeleted/$folderId"(controller: 'document', action: 'listFolderDeletedDocuments')
 		put "/document/update/$documentId"(controller: 'document', action: 'updateDocument')
