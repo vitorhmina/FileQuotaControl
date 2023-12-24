@@ -1,0 +1,176 @@
+<div class="main-container">
+  <div class="menu">
+    <div class="logo-container">
+      <img class="icon" src="./assets/icons/favicon.png" />
+      <div class="text-wrapper">File Quota Control</div>
+    </div>
+    <div class="search-container">
+      <div class="search-wrapper">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/search.svg" />
+        <div class="label">Search</div>
+      </div>
+    </div>
+    <div class="button-container">
+      <div class="button-primary">
+        <div class="text-wrapper">Upload File</div>
+        <div class="icon"><img class="file" src="https://cdn.builder.io/api/v1/image/assets/TEMP/85eb9aaeae369cab34a2ae557a024d07c3fb15811b2e52303ce404d36cf384b3?" /></div>
+      </div>
+    </div>
+    <div class="list-container">
+      <div class="list-item" (click)="onItemSelected('Overview')" [class.selected]="selectedItem === 'Overview'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-17.svg" />
+        <div class="label">Overview</div>
+      </div>
+
+      <div class="list-item" (click)="onItemSelected('Shared')" [class.selected]="selectedItem === 'Shared'">
+        <img class="img" src="https://c.animaapp.com/QvgX1ppq/img/link-alt-1.svg" />
+        <div class="label">Shared</div>
+      </div>
+
+      <div class="list-item" (click)="onItemSelected('Trash')" [class.selected]="selectedItem === 'Trash'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-15.svg" />
+        <div class="label">Trash</div>
+      </div>
+
+    </div>
+    <div class="lower-menu">
+      <div class="company-list" *ngIf="showCompanyList && companyList && companyList.length > 0">
+        <ng-container *ngFor="let company of companyList">
+          <div class="list-company" (click)="onCompanySelect(company.companyId)" [class.selected]="selectedCompanyId === company.companyId">
+            <div class="label">{{ company.title }}</div>
+            <img *ngIf="selectedCompanyId === company.companyId" class="icon" src="https://c.animaapp.com/QvgX1ppq/img/check-round-fill.svg" />
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="list-item" (click)="toggleCompanyList()">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+        <div class="label">Companies</div>
+        <img class="arrow-drop-down" src="https://c.animaapp.com/QvgX1ppq/img/arrow-drop-down.svg" />
+      </div>
+      <div class="quota">
+        <div class="icon" src="https://c.animaapp.com/QvgX1ppq/img/cloud-alt.svg"></div>
+        <div class="label">Storage(40 GB of 100GB Used)</div>
+      </div>
+      <div class="profile">
+        <img class="avatar" src="https://c.animaapp.com/QvgX1ppq/img/avatar@2x.png" />
+        <div class="user-info">
+          <div class="name">{{ loggedInUserData.firstName }} {{ loggedInUserData.lastName }}</div>
+          <div class="title">Company Owner</div>
+        </div>
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" />
+      </div>
+    </div>
+  </div>
+  <div class="main-content">
+    <div class="top-bar">
+      <div class="document-tab" (click)="onTopBarItemSelected('Documents')" [class.selected]="selectedTopBarOption === 'Documents'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/file-dock.svg" />
+        <div class="text-wrapper">Documents</div>
+      </div>
+      <div class="company-tab" (click)="onTopBarItemSelected('Company')" [class.selected]="selectedTopBarOption === 'Company'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+        <div class="text-wrapper">Company</div>
+      </div>
+      <div class="team-tab" (click)="onTopBarItemSelected('Teams')" [class.selected]="selectedTopBarOption === 'Teams'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-8.svg" />
+        <div class="text-wrapper">Teams</div>
+      </div>
+      <div class="support-button-tab" (click)="onTopBarItemSelected('Support')" [class.selected]="selectedTopBarOption === 'Support'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-7.svg" />
+        <div class="text-wrapper">Support</div>
+      </div>
+    </div>
+
+    <div class="folder-list" *ngIf="folderList && folderList.length > 0">
+      <ng-container *ngFor="let folder of folderList">
+        <div class="list-folder">
+          <img class="folder-icon" src="https://c.animaapp.com/QvgX1ppq/img/folder-2.svg" />
+
+          <div *ngIf="editModeFolder !== folder; else editModeTemplate">
+            <div class="folder-name" (click)="onFolderClick(folder.folderId)">
+              {{ folder.name }}
+            </div>
+          </div>
+
+          <ng-template #editModeTemplate>
+            <input class="edit-mode" [(ngModel)]="editModeFolderName" placeholder="{{ editModeFolder.name }}" />
+          </ng-template>
+
+          <div class="tag-list">
+            <ng-container *ngIf="folderTagsMap[folder.folderId] && folderTagsMap[folder.folderId].length > 0">
+              <ng-container *ngFor="let tag of folderTagsMap[folder.folderId]">
+                <div class="color-box" [style.backgroundColor]="tag.color">
+                  <div class="tag-label">{{ tag.label }}</div>
+                  <img class="remove-tag-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/552570ab1fe5622cdc316b69688b49f2f3ed18ad72007a4645fcb21b3d9b17d9?" (click)="removeFolderTag(tag.tagId, folder.folderId)">
+                </div>
+              </ng-container>
+            </ng-container>
+          </div>
+
+          <div class="folder-date">{{ folder.creationDate }}</div>
+          <div class="icon-container">
+          <div *ngIf="!editMode || editModeFolder !== folder; else confirmCancelIcons">
+            <!-- Original icons -->
+            <img class="edit-icon" src="https://c.animaapp.com/qYLqqDG2/img/edit.svg" (click)="enableEditMode(folder)" />
+            <img class="link-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg" />
+            <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onFolderDelete(folder.folderId)" />
+          </div>
+
+          <ng-template #confirmCancelIcons>
+            <!-- Confirm and cancel icons -->
+            <img class="confirm-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/89bd3390d9f72e289f351321a495cc01ff7219ec28413c358c158ed412334c53?" (click)="onFolderEditConfirm(folder.folderId)" />
+            <img class="cancel-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/44e321fb474ff4c6add0d0f88d0df58bde31f2c7076e89f7e42b0238f0368d88?" (click)="onFolderEditCancel()" />
+          </ng-template>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="document-list" *ngIf="documentList && documentList.length > 0">
+      <ng-container *ngFor="let document of documentList">
+        <div class="list-document">
+          <img class="document-icon" src="https://c.animaapp.com/QvgX1ppq/img/file-1.svg" />
+
+          <div *ngIf="!editMode || editModeDocument !== document; else editModeTemplate">
+            <div class="document-name">
+              {{ document.name }}
+            </div>
+          </div>
+
+          <ng-template #editModeTemplate>
+            <input class="edit-mode" [(ngModel)]="editModeDocumentName" placeholder="{{ editModeDocument.name }}" />
+          </ng-template>
+
+          <div class="tag-list">
+            <ng-container *ngIf="documentTagsMap[document.documentId] && documentTagsMap[document.documentId].length > 0">
+              <ng-container *ngFor="let tag of documentTagsMap[document.documentId]">
+                <div class="color-box" [style.backgroundColor]="tag.color">
+                  <div class="tag-label">{{ tag.label }}</div>
+                  <img class="remove-tag-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/552570ab1fe5622cdc316b69688b49f2f3ed18ad72007a4645fcb21b3d9b17d9?" (click)="removeFolderTag(tag.tagId, document.documentId)">
+                </div>
+              </ng-container>
+            </ng-container>
+          </div>
+
+          <div class="document-date">{{ document.creationDate }}</div>
+          <div class="icon-container">
+            <div *ngIf="!editMode || editModeDocument !== document; else confirmCancelIcons">
+              <img class="edit-icon" src="https://c.animaapp.com/qYLqqDG2/img/edit.svg" (click)="enableEditModeDocument(document)" />
+              <img class="link-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg"/>
+              <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onDocumentDelete(document.documentId)" />
+            </div>
+
+            <ng-template #confirmCancelIcons>
+              <img class="confirm-icon" src="https://example.com/path/to/confirm-icon.png" (click)="onDocumentEditConfirm(document.documentId)" />
+              <img class="cancel-icon" src="https://example.com/path/to/cancel-icon.png" (click)="onDocumentEditCancel()" />
+            </ng-template>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    <img class="add-square" src="https://c.animaapp.com/QvgX1ppq/img/add-square-1.png" />
+  </div>
+</div>
+
+

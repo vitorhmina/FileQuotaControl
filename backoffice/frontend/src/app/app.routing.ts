@@ -2,69 +2,70 @@ import {Route, RouterModule, Routes} from '@angular/router';
 import {NgModule} from '@angular/core';
 import {HomeComponent} from './view/home/home.component';
 
-import {CreateUserTypeComponent} from './view/create-user-type/create-user-type.component';
-import {ListUserTypesComponent} from './view/list-user-types/list-user-types.component';
+import {CreateUserTypeComponent} from './view/api-index/create-user-type/create-user-type.component';
+import {ListUserTypesComponent} from './view/api-index/list-user-types/list-user-types.component';
 
-import {CreateUserComponent} from './view/create-user/create-user.component';
-import {ListUsersComponent} from './view/list-users/list-users.component';
-import {RegisterUserComponent} from "./view/register-user/register-user.component";
+import {CreateUserComponent} from './view/api-index/create-user/create-user.component';
+import {ListUsersComponent} from './view/api-index/list-users/list-users.component';
+import {RegisterUserComponent} from "./view/api-index/register-user/register-user.component";
 
-import {RegisterCompanyComponent} from './view/register-company/register-company.component';
-import {ListCompaniesComponent} from './view/list-companies/list-companies.component';
-import {ListOwnedCompaniesComponent} from './view/list-owned-companies/list-owned-companies.component';
-import {ListUserEnrolledCompaniesComponent} from './view/list-user-enrolled-companies/list-user-enrolled-companies.component';
+import {RegisterCompanyComponent} from './view/api-index/register-company/register-company.component';
+import {ListCompaniesComponent} from './view/api-index/list-companies/list-companies.component';
+import {ListOwnedCompaniesComponent} from './view/api-index/list-owned-companies/list-owned-companies.component';
+import {ListUserEnrolledCompaniesComponent} from './view/api-index/list-user-enrolled-companies/list-user-enrolled-companies.component';
 
-import {CreateTagComponent} from './view/create-tag/create-tag.component';
-import {ListTagsComponent} from './view/list-tags/list-tags.component';
-import {ListCompanyTagsComponent} from './view/list-company-tags/list-company-tags.component';
-import {ListFolderTagsComponent} from './view/list-folder-tags/list-folder-tags.component';
-import {ListDocumentTagsComponent} from './view/list-document-tags/list-document-tags.component';
+import {CreateTagComponent} from './view/api-index/create-tag/create-tag.component';
+import {ListTagsComponent} from './view/api-index/list-tags/list-tags.component';
+import {ListCompanyTagsComponent} from './view/api-index/list-company-tags/list-company-tags.component';
+import {ListFolderTagsComponent} from './view/api-index/list-folder-tags/list-folder-tags.component';
+import {ListDocumentTagsComponent} from './view/api-index/list-document-tags/list-document-tags.component';
 
-import {CreateFolderComponent} from './view/create-folder/create-folder.component';
-import {ListCompanyFoldersComponent} from "./view/list-company-folders/list-company-folders.component";
+import {CreateFolderComponent} from './view/api-index/create-folder/create-folder.component';
+import {ListCompanyFoldersComponent} from "./view/api-index/list-company-folders/list-company-folders.component";
 
-import {CreateDocumentComponent} from './view/create-document/create-document.component';
-import {ListFolderDocumentsComponent} from "./view/list-folder-documents/list-folder-documents.component";
-import {ListFolderDeletedDocumentsComponent} from "./view/list-folder-deleted-documents/list-folder-deleted-documents.component";
+import {CreateDocumentComponent} from './view/api-index/create-document/create-document.component';
+import {ListFolderDocumentsComponent} from "./view/api-index/list-folder-documents/list-folder-documents.component";
+import {ListFolderDeletedDocumentsComponent} from "./view/api-index/list-folder-deleted-documents/list-folder-deleted-documents.component";
 
-import {GenerateFolderLinkComponent} from "./view/generate-folder-link/generate-folder-link.component";
-import {GenerateDocumentLinkComponent} from "./view/generate-document-link/generate-document-link.component";
+import {GenerateFolderLinkComponent} from "./view/api-index/generate-folder-link/generate-folder-link.component";
+import {GenerateDocumentLinkComponent} from "./view/api-index/generate-document-link/generate-document-link.component";
 
 import {CommonComponent} from './components/common/common.component';
-import {LoginComponent} from './view/login/login.component';
-import {LogoutComponent} from './view/logout/logout.component';
+import {LoginComponent} from './view/api-index/login/login.component';
+import {LogoutComponent} from './view/api-index/logout/logout.component';
 import {AuthenticationGuard} from './guards/authentication.guard';
-import {ApiIndexComponent} from "./view/api-index/api-index.component";
-import {ListFolderLinksComponent} from "./view/list-folder-links/list-folder-links.component";
-import {ListDocumentLinksComponent} from "./view/list-document-links/list-document-links.component";
-import {CreateUserCompanyComponent} from "./view/create-user-company/create-user-company.component";
-import {ListCompanyEmployeesComponent} from './view/list-company-employees/list-company-employees.component';
-import {ListUserRolesComponent} from "./view/list-user-roles/list-user-roles.component";
-import {AssignFolderTagComponent} from "./view/assign-folder-tag/assign-folder-tag.component";
-import {AssignDocumentTagComponent} from "./view/assign-document-tag/assign-document-tag.component";
-import {DeleteDocumentComponent} from "./view/delete-document/delete-document.component";
-import {DeleteFolderComponent} from "./view/delete-folder/delete-folder.component";
-import {ListCompanyDeletedFoldersComponent} from "./view/list-company-deleted-folders/list-company-deleted-folders.component";
-import {UpdateFolderComponent} from "./view/update-folder/update-folder.component";
-import {MoveFolderComponent} from "./view/move-folder/move-folder.component";
-import {MoveDocumentComponent} from "./view/move-document/move-document.component";
-import {UpdateDocumentComponent} from "./view/update-document/update-document.component";
-import {DeleteTagComponent} from "./view/delete-tag/delete-tag.component";
-import {UpdateTagComponent} from "./view/update-tag/update-tag.component";
-import {UpdateUserTypeComponent} from "./view/update-user-type/update-user-type.component";
-import {DeleteUserTypeComponent} from "./view/delete-user-type/delete-user-type.component";
-import {UnassignDocumentTagComponent} from "./view/unassign-document-tag/unassign-document-tag.component";
-import {UnassignFolderTagComponent} from "./view/unassign-folder-tag/unassign-folder-tag.component";
-import {UpdateUserCompanyComponent} from "./view/update-user-company/update-user-company.component";
-import {DeleteUserCompanyComponent} from "./view/delete-user-company/delete-user-company.component";
-import {DeleteUserComponent} from "./view/delete-user/delete-user.component";
-import {UpdateUserComponent} from "./view/update-user/update-user.component";
-import {CreateCompanyComponent} from "./view/create-company/create-company.component";
-import {UpdateCompanyComponent} from "./view/update-company/update-company.component";
-import {DeleteCompanyComponent} from "./view/delete-company/delete-company.component";
-import {DownloadDocumentComponent} from "./view/download-document/download-document.component";
-import {DownloadFolderComponent} from "./view/download-folder/download-folder.component";
-import {Home1Component} from "./view/home1/home1.component";
+import {ApiIndexPageComponent} from "./view/api-index/api-index-page/api-index-page.component";
+import {ListFolderLinksComponent} from "./view/api-index/list-folder-links/list-folder-links.component";
+import {ListDocumentLinksComponent} from "./view/api-index/list-document-links/list-document-links.component";
+import {CreateUserCompanyComponent} from "./view/api-index/create-user-company/create-user-company.component";
+import {ListCompanyEmployeesComponent} from './view/api-index/list-company-employees/list-company-employees.component';
+import {ListUserRolesComponent} from "./view/api-index/list-user-roles/list-user-roles.component";
+import {AssignFolderTagComponent} from "./view/api-index/assign-folder-tag/assign-folder-tag.component";
+import {AssignDocumentTagComponent} from "./view/api-index/assign-document-tag/assign-document-tag.component";
+import {DeleteDocumentComponent} from "./view/api-index/delete-document/delete-document.component";
+import {DeleteFolderComponent} from "./view/api-index/delete-folder/delete-folder.component";
+import {ListCompanyDeletedFoldersComponent} from "./view/api-index/list-company-deleted-folders/list-company-deleted-folders.component";
+import {UpdateFolderComponent} from "./view/api-index/update-folder/update-folder.component";
+import {MoveFolderComponent} from "./view/api-index/move-folder/move-folder.component";
+import {MoveDocumentComponent} from "./view/api-index/move-document/move-document.component";
+import {UpdateDocumentComponent} from "./view/api-index/update-document/update-document.component";
+import {DeleteTagComponent} from "./view/api-index/delete-tag/delete-tag.component";
+import {UpdateTagComponent} from "./view/api-index/update-tag/update-tag.component";
+import {UpdateUserTypeComponent} from "./view/api-index/update-user-type/update-user-type.component";
+import {DeleteUserTypeComponent} from "./view/api-index/delete-user-type/delete-user-type.component";
+import {UnassignDocumentTagComponent} from "./view/api-index/unassign-document-tag/unassign-document-tag.component";
+import {UnassignFolderTagComponent} from "./view/api-index/unassign-folder-tag/unassign-folder-tag.component";
+import {UpdateUserCompanyComponent} from "./view/api-index/update-user-company/update-user-company.component";
+import {DeleteUserCompanyComponent} from "./view/api-index/delete-user-company/delete-user-company.component";
+import {DeleteUserComponent} from "./view/api-index/delete-user/delete-user.component";
+import {UpdateUserComponent} from "./view/api-index/update-user/update-user.component";
+import {CreateCompanyComponent} from "./view/api-index/create-company/create-company.component";
+import {UpdateCompanyComponent} from "./view/api-index/update-company/update-company.component";
+import {DeleteCompanyComponent} from "./view/api-index/delete-company/delete-company.component";
+import {DownloadDocumentComponent} from "./view/api-index/download-document/download-document.component";
+import {DownloadFolderComponent} from "./view/api-index/download-folder/download-folder.component";
+import {RootViewComponent} from "./view/root-view/root-view.component";
+import {CompanyDetailsComponent} from "./view/company-details/company-details.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -76,13 +77,19 @@ export const viewsRoutes: Route[] = [{
     path: 'api-index',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
-    component: ApiIndexComponent
+    component: ApiIndexPageComponent
   },
   {
-    path: 'home1',
+    path: 'root-view',
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
-    component: Home1Component
+    component: RootViewComponent
+  },
+  {
+    path: 'Company/details',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: CompanyDetailsComponent
   },
   {
     path: 'UserType/create',
