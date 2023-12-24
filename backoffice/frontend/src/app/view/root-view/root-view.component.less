@@ -109,7 +109,21 @@
   position: relative;
   flex: 0 0 auto;
   border-bottom: 1px solid #151c38;
-  width: calc(100% - 32px);
+  width: calc(100% - 16px);
+  height: 8rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-right: -16px;
+}
+
+.list-container::-webkit-scrollbar {
+  width: 8px;
+  background-color: #000000;
+}
+
+.list-container::-webkit-scrollbar-thumb {
+  background-color: #6580f0;
+  border-radius: 6px;
 }
 
 .list-container .label {
@@ -151,6 +165,22 @@
   color: white;
 }
 
+.company-list {
+  height: 7rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.company-list::-webkit-scrollbar {
+  width: 8px;
+  background-color: #000000;
+}
+
+.company-list::-webkit-scrollbar-thumb {
+  background-color: #6580f0;
+  border-radius: 6px;
+}
+
 .company-list .list-company {
   display: flex;
   flex-direction: row;
@@ -163,7 +193,6 @@
   border-radius: 8px;
   background-color: #1D2852;
 }
-
 
 .list-company .icon {
   position: absolute;
@@ -202,8 +231,8 @@
 }
 
 .profile .avatar {
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
 }
 
 .profile .user-info {

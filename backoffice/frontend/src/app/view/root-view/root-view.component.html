@@ -32,6 +32,16 @@
         <div class="label">Trash</div>
       </div>
 
+      <div *ngIf="loggedInUserData?.userTypeId === 1" class="list-item" (click)="onItemSelected('AdminOption')" [class.selected]="selectedItem === 'AdminOption'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+        <div class="label">Company Management</div>
+      </div>
+
+      <div *ngIf="loggedInUserData?.userTypeId === 1" class="list-item" (click)="onItemSelected('ManagerOption')" [class.selected]="selectedItem === 'ManagerOption'">
+        <img class="icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/8b39eedf8d40337e0d353c688a60bd7adcc3fe3c12c7532329a43e86132d235e?"/>
+        <div class="label">User Management</div>
+      </div>
+
     </div>
     <div class="lower-menu">
       <div class="company-list" *ngIf="showCompanyList && companyList && companyList.length > 0">
@@ -53,7 +63,7 @@
         <div class="label">Storage(40 GB of 100GB Used)</div>
       </div>
       <div class="profile">
-        <img class="avatar" src="https://c.animaapp.com/QvgX1ppq/img/avatar@2x.png" />
+        <img class="avatar" src="https://cdn.builder.io/api/v1/image/assets/TEMP/384ef0b64832034cbb5cbefdffd4c013404fa473d567a5b37e0ca6b9943cc828?"/>
         <div class="user-info">
           <div class="name">{{ loggedInUserData.firstName }} {{ loggedInUserData.lastName }}</div>
           <div class="title">Company Owner</div>
