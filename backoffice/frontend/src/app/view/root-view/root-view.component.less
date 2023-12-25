@@ -1,7 +1,5 @@
 .main-container {
-
 }
-
 
 .menu {
   display: inline-flex;
@@ -319,8 +317,20 @@
   position: absolute;
   top: 40px;
   width: -webkit-fill-available;
+  height: 32rem;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
+.listing-container::-webkit-scrollbar {
+  width: 12px;
+  background-color: #0C101F;
+}
+
+.listing-container::-webkit-scrollbar-thumb {
+  background-color: #6580f0;
+  border-radius: 6px;
+}
 
 .folder-list {
 }
