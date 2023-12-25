@@ -46,6 +46,24 @@ class UserCompanyController {
     }
 
     /**
+     * Controller method to get the role of a user in a specific company.
+     * Expects JSON: { 'userId', 'companyId' }.
+     * Returns the role as JSON.
+     */
+    def getUserRoleInCompany() {
+        Long userId = params.userId as Long
+        Long companyId = params.companyId as Long
+
+        log.info("[getUserRoleInCompany] Controller method called with userId: $userId, companyId: $companyId")
+
+        // Call the UserCompanyService to get the user's role in the specified company
+        UserCompanyData result = userCompanyService.getUserRoleInCompany(userId, companyId)
+
+        // Render the role as JSON
+        render(result as JSON)
+    }
+
+    /**
      * Controller method to list employees in a specified company.
      * Path parameter: 'companyId'.
      * Returns a list of UserCompanyData as JSON.

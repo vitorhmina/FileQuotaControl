@@ -31,6 +31,7 @@ class UrlMappings {
 
 		post "/userCompany/create"(controller: 'userCompany', action: 'assignUserRole')
 		get "/userCompany/get/$userCompanyId"(controller: 'userCompany', action: 'getUserCompanyById')
+		get "/userCompany/getRole/$userId/$companyId"(controller: 'userCompany', action: 'getUserRoleInCompany')
 		get "/userCompany/list/$companyId"(controller: 'userCompany', action: 'listCompanyEmployees')
 		get "/userCompany/listUserRoles"(controller: 'userCompany', action: 'listUserRoles')
 		put "/userCompany/update/$userCompanyId"(controller: 'userCompany', action: 'updateUserCompany')

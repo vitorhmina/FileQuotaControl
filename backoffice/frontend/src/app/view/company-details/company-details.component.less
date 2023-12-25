@@ -27,6 +27,7 @@
   flex-direction: row;
   justify-content: center;
   border-bottom: 1px solid #151c38;
+  margin-bottom: 4px;
 }
 
 .icon {
@@ -104,12 +105,26 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  padding: 16px;
+  padding: 8px;
   display: flex;
   position: relative;
   flex: 0 0 auto;
   border-bottom: 1px solid #151c38;
-  width: calc(100% - 32px);
+  width: calc(100% - 16px);
+  height: 8rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-right: -16px;
+}
+
+.list-container::-webkit-scrollbar {
+  width: 8px;
+  background-color: #000000;
+}
+
+.list-container::-webkit-scrollbar-thumb {
+  background-color: #6580f0;
+  border-radius: 6px;
 }
 
 .list-container .label {
@@ -151,6 +166,28 @@
   color: white;
 }
 
+.list-item .archive-img {
+  width: 16px;
+  height: 16px;
+}
+
+.company-list {
+  position: relative;
+  height: 7rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.company-list::-webkit-scrollbar {
+  width: 8px;
+  background-color: #000000;
+}
+
+.company-list::-webkit-scrollbar-thumb {
+  background-color: #6580f0;
+  border-radius: 6px;
+}
+
 .company-list .list-company {
   display: flex;
   flex-direction: row;
@@ -163,7 +200,6 @@
   border-radius: 8px;
   background-color: #1D2852;
 }
-
 
 .list-company .icon {
   position: absolute;
@@ -202,8 +238,8 @@
 }
 
 .profile .avatar {
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
 }
 
 .profile .user-info {
@@ -232,11 +268,12 @@
   display: flex;
   width: -webkit-fill-available;
   align-items: flex-end;
-  padding: 8px 16px;
+  padding: 0px 16px;
   border-bottom: 1px solid #151C38;
   top: 0;
   right: 0;
   position: absolute;
+  height: 41px;
 }
 
 .top-bar .button-tab-1 {
@@ -247,17 +284,17 @@
 .top-bar .document-tab {
   display: flex;
   flex-direction: row;
-  margin-left: 10px;
+  padding: 0px 8px;
 }
 .top-bar .company-tab {
   display: flex;
   flex-direction: row;
-  margin-left: 10px;
+  padding: 0px 8px;
 }
 .top-bar .team-tab {
   display: flex;
   flex-direction: row;
-  margin-left: 10px;
+  padding: 0px 8px;
 }
 
 .top-bar .support-button-tab {
@@ -277,4 +314,3 @@
 .top-bar .support-button-tab.selected {
   border-bottom: 1px solid #6580f0;
 }
-

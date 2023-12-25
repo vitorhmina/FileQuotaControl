@@ -7,9 +7,6 @@ import grails.gorm.transactions.Transactional
 @Transactional
 class UserCompanyService {
 
-    UserService userService;
-    CompanyService companyService;
-
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
     // Service method to create a UserCompany
@@ -65,6 +62,27 @@ class UserCompanyService {
 
         // Return the UserCompanyData
         return buildUserCompanyData(userCompany);
+    }
+
+    // Service method to get the role of a user in a specific company
+    UserCompanyData getUserRoleInCompany(Long userId, Long companyId) {
+        log.info("[getUserRoleInCompany] Service To Get User Role for User ID: ${userId} in Company ID: ${companyId}")
+
+        // Check if input parameters are null
+        if (userId == null || companyId == null) {
+            throw new IllegalArgumentException("User ID and Company ID cannot be null");
+        }
+
+        // Find the UserCompany instance for the given user and company
+        UserCompany userCompany = UserCompany.findByUserAndCompany(User.get(userId), Company.get(companyId))
+
+        // Check if the retrieved UserCompany instance is null
+        if (userCompany == null) {
+            throw new RuntimeException("UserCompany not found");
+        }
+
+        // Return the role of the user in the specified company
+        return buildUserCompanyData((userCompany));
     }
 
     List<UserCompanyData> listUsersInCompany(Long companyId) {

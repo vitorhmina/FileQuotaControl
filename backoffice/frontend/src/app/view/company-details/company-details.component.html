@@ -21,15 +21,23 @@
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-17.svg" />
         <div class="label">Overview</div>
       </div>
-
-      <div class="list-item" (click)="onItemSelected('Shared')" [class.selected]="selectedItem === 'Shared'">
-        <img class="img" src="https://c.animaapp.com/QvgX1ppq/img/link-alt-1.svg" />
-        <div class="label">Shared</div>
-      </div>
-
       <div class="list-item" (click)="onItemSelected('Trash')" [class.selected]="selectedItem === 'Trash'">
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-15.svg" />
         <div class="label">Trash</div>
+      </div>
+      <div class="list-item" (click)="onItemSelected('Shared')" [class.selected]="selectedItem === 'Shared'">
+        <img class="archive-img"  src="https://cdn.builder.io/api/v1/image/assets/TEMP/a3169ad20d5c94f63f6c195bd0cfbcc8e16150bff429f1c88f2a01281391d65d?"/>
+        <div class="label">Archive</div>
+      </div>
+
+      <div *ngIf="loggedInUserData?.userTypeId === 1" class="list-item" (click)="onItemSelected('AdminOption')" [class.selected]="selectedItem === 'AdminOption'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+        <div class="label">Company Management</div>
+      </div>
+
+      <div *ngIf="loggedInUserData?.userTypeId === 1" class="list-item" (click)="onItemSelected('ManagerOption')" [class.selected]="selectedItem === 'ManagerOption'">
+        <img class="icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/8b39eedf8d40337e0d353c688a60bd7adcc3fe3c12c7532329a43e86132d235e?"/>
+        <div class="label">User Management</div>
       </div>
 
     </div>
@@ -53,9 +61,9 @@
         <div class="label">Storage(40 GB of 100GB Used)</div>
       </div>
       <div class="profile">
-        <img class="avatar" src="https://c.animaapp.com/QvgX1ppq/img/avatar@2x.png" />
+        <img class="avatar" src="https://cdn.builder.io/api/v1/image/assets/TEMP/384ef0b64832034cbb5cbefdffd4c013404fa473d567a5b37e0ca6b9943cc828?"/>
         <div class="user-info">
-          <div class="name">João Cristiano</div>
+          <div class="name">{{ loggedInUserData.firstName }} {{ loggedInUserData.lastName }}</div>
           <div class="title">Company Owner</div>
         </div>
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" />
@@ -83,5 +91,3 @@
     </div>
   </div>
 </div>
-
-

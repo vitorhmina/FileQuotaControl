@@ -12,6 +12,8 @@ import { DocumentService } from '../../services/Document.service';
 import { TagService } from '../../services/Tag.service';
 import { TagAssociationService } from '../../services/TagAssociation.service';
 import { AuthenticationService } from '../../services/authentication.service';
+import {UserCompanyData} from "../../model/UserCompanyData";
+import {UserCompanyService} from "../../services/UserCompany.service";
 
 @Component({
     selector: 'fqc-home',
@@ -35,6 +37,7 @@ export class RootViewComponent {
 
     // User data and UI state
     loggedInUserData: UserData;
+    loggedInUserCompanyData: UserCompanyData;
     selectedItem: string;
     selectedTopBarOption: string;
 
@@ -47,6 +50,7 @@ export class RootViewComponent {
 
     constructor(
         private readonly companyService: CompanyService,
+        private readonly userCompanyService: UserCompanyService,
         private readonly folderService: FolderService,
         private readonly documentService: DocumentService,
         private readonly tagService: TagService,
@@ -81,8 +85,26 @@ export class RootViewComponent {
 
     private refreshLoggedInUser(): void {
         this.loggedInUserData = this.authenticationService.getUserData();
+    }
 
-        console.log(this.loggedInUserData)
+    // Add this method to fetch the user's role in the selected company
+    private fetchUserRoleInCompany(): void {
+        this.userCompanyService
+            .getUserRoleInCompany(this.loggedInUserData.userId, this.selectedCompanyId)
+            .pipe(first())
+            .subscribe(
+                (userCompanyData: UserCompanyData) => {
+                    console.log(this.loggedInUserData.userId)
+                    console.log(this.selectedCompanyId)
+                    // Use the userRole as needed
+                    this.loggedInUserCompanyData = userCompanyData;
+                    console.log(this.loggedInUserCompanyData.role)
+                },
+                (error) => {
+                    // Handle error (show a message, log it, etc.)
+                    console.error('Error fetching user role:', error);
+                }
+            );
     }
 
 
@@ -142,6 +164,9 @@ export class RootViewComponent {
         this.selectedCompanyId = selectedCompanyId;
         this.selectedItem = 'Overview';
         this.selectedTopBarOption = 'Documents';
+
+
+        this.fetchUserRoleInCompany();
 
         // Refresh folders and tags when the company is selected
         this.refreshFoldersAndTags();

@@ -23,6 +23,10 @@ export class UserCompanyService {
     return this.http.get<UserCompanyData>(`${Settings.API_URL}/userCompany/get/${userCompanyId}`);
   }
 
+  getUserRoleInCompany(userId: number, companyId: number): Observable<UserCompanyData> {
+    return this.http.get<UserCompanyData>(`${Settings.API_URL}/userCompany/getRole/${userId}/${companyId}`);
+  }
+
   listUsersInCompany(companyId: number): Observable<UserCompanyData[]> {
     return this.http.get<UserCompanyData[]>(`${Settings.API_URL}/userCompany/list/${companyId}`);
   }

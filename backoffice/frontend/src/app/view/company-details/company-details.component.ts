@@ -25,7 +25,7 @@ export class CompanyDetailsComponent {
     showCompanyList: boolean = false;
 
     // User data and UI state
-    userData: UserData;
+    loggedInUserData: UserData;
     selectedItem: string;
     selectedTopBarOption: string;
 
@@ -44,6 +44,8 @@ export class CompanyDetailsComponent {
             this.selectedItem = params['selectedItem'];
             this.selectedTopBarOption = params['selectedTopBarOption'];
         });
+
+        this.refreshLoggedInUser();
     }
 
     private refreshCompaniesList(): void {
@@ -54,6 +56,13 @@ export class CompanyDetailsComponent {
                 this.companyList = result;
             });
     }
+
+    private refreshLoggedInUser(): void {
+        this.loggedInUserData = this.authenticationService.getUserData();
+
+        console.log(this.loggedInUserData)
+    }
+
 
     toggleCompanyList(): void {
         this.showCompanyList = !this.showCompanyList;
