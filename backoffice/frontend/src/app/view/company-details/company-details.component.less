@@ -253,7 +253,8 @@
 
 .main-content {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: center;
   height: -webkit-fill-available;
   width: 83%;
   background-color: #0C101F ;
@@ -313,4 +314,65 @@
 .top-bar .team-tab.selected,
 .top-bar .support-button-tab.selected {
   border-bottom: 1px solid #6580f0;
+}
+
+.details-container {
+  display: flex;
+  flex-direction: column;
+  width: 20rem;
+}
+
+.company-icon {
+  width: 180px;
+  margin-bottom: 20%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.input {
+  background-color: #0C101F;
+  color: white;
+  border-radius: 8px;
+  border: 1px solid #6580f0;
+  margin-bottom: 20%;
+  width: 100%;
+  height: 3rem;
+  font-size: 18px;
+}
+
+.update-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: #1D2852;
+  color: white;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 20%;
+  width: 100%;
+  height: 3rem;
+  font-size: 18px;
+}
+
+.update-button .update-icon {
+  margin-right: 2%;
+}
+
+.delete-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: #f44336;
+  color: white;
+  border-radius: 8px;
+  border: none;
+  width: 100%;
+  height: 3rem;
+  font-size: 18px;
+}
+
+.delete-button .delete-icon {
+  margin-right: 2%;
 }

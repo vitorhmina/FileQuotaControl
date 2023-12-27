@@ -12,6 +12,8 @@ import { DocumentService } from '../../services/Document.service';
 import { TagService } from '../../services/Tag.service';
 import { TagAssociationService } from '../../services/TagAssociation.service';
 import { AuthenticationService } from '../../services/authentication.service';
+import {UserCompanyData} from "../../model/UserCompanyData";
+import {UserCompanyService} from "../../services/UserCompany.service";
 
 @Component({
     selector: 'fqc-home',
@@ -19,101 +21,185 @@ import { AuthenticationService } from '../../services/authentication.service';
     styleUrls: ['./company-details.component.less']
 })
 export class CompanyDetailsComponent {
-    // Properties related to companies
-    selectedCompanyId: number;
-    companyList: CompanyData[];
-    showCompanyList: boolean = false;
+  // Properties related to companies
+  selectedCompanyId: number;
+  companyList: CompanyData[];
+  showCompanyList: boolean = false;
 
-    // User data and UI state
-    loggedInUserData: UserData;
-    selectedItem: string;
-    selectedTopBarOption: string;
+  // User data and UI state
+  loggedInUserData: UserData;
+  loggedInUserCompanyData: UserCompanyData;
+  selectedItem: string;
+  selectedTopBarOption: string;
 
-    constructor(
-        private readonly companyService: CompanyService,
-        private readonly authenticationService: AuthenticationService,
-        private readonly router: Router,
-        private readonly route: ActivatedRoute
-    ) { }
+  companyName: string;
+  companyQuota: string;
 
-    ngOnInit(): void {
-        this.refreshCompaniesList();
+  constructor(
+    private readonly companyService: CompanyService,
+    private readonly userCompanyService: UserCompanyService,
+    private readonly authenticationService: AuthenticationService,
+    private readonly router: Router,
+    private readonly route: ActivatedRoute
+  ) { }
 
-        this.route.queryParams.subscribe(params => {
-            this.selectedCompanyId = +params['companyId'];
-            this.selectedItem = params['selectedItem'];
-            this.selectedTopBarOption = params['selectedTopBarOption'];
-        });
+  ngOnInit(): void {
+    this.refreshCompaniesList();
 
-        this.refreshLoggedInUser();
-    }
+    this.route.queryParams.subscribe(params => {
+      this.selectedCompanyId = +params['companyId'];
+      this.selectedItem = params['selectedItem'];
+      this.selectedTopBarOption = params['selectedTopBarOption'];
+    });
 
-    private refreshCompaniesList(): void {
-        this.companyService
-            .listUserEnrolledCompanies()
-            .pipe(first())
-            .subscribe((result: CompanyData[]) => {
-                this.companyList = result;
-            });
-    }
-
-    private refreshLoggedInUser(): void {
-        this.loggedInUserData = this.authenticationService.getUserData();
-
-        console.log(this.loggedInUserData)
-    }
-
-
-    toggleCompanyList(): void {
-        this.showCompanyList = !this.showCompanyList;
-    }
-
-    onItemSelected(item: string): void {
-        if (item === 'Overview' || item === 'Trash' || item === 'Shared') {
+    this.refreshLoggedInUser();
+    this.fetchUserRoleInCompany();
+    this.companyService.getCompanyById(this.selectedCompanyId)
+      .pipe(first())
+      .subscribe(
+        (company: CompanyData) => {
+          // Populate the input field with the company name
+          this.companyName = company.title;
+          this.companyQuota = company.quota.toString();
+        },
+        (error) => {
+          // Handle error (show a message, log it, etc.)
+          console.error('Error fetching company details:', error);
         }
+      );
+  }
 
-        this.selectedItem = item;
-        // Add additional logic if needed when an item is selected
-    }
+  private refreshCompaniesList(): void {
+    this.companyService
+      .listUserEnrolledCompanies()
+      .pipe(first())
+      .subscribe((result: CompanyData[]) => {
+        this.companyList = result;
+      });
+  }
 
-    onTopBarItemSelected(item: string): void {
-        this.selectedTopBarOption = item;
+  private refreshLoggedInUser(): void {
+    this.loggedInUserData = this.authenticationService.getUserData();
+  }
 
-        // Add additional logic if needed when a top bar item is selected
-        // For example, navigate to a specific view based on the selected option
-        switch (item) {
-            case 'Documents':
-                this.router.navigate(['app', 'root-view'], {
-                    queryParams: {
-                        companyId: this.selectedCompanyId,
-                        selectedItem: this.selectedItem,
-                        selectedTopBarOption: this.selectedTopBarOption,
-                    },
-                }).then(() => noop());
-                break;
-            case 'Company':
-                break;
-            case 'Teams':
-                // Handle Teams tab selection
-                break;
-            case 'Support':
-                // Handle Support tab selection
-                break;
-            default:
-                break;
+  // Add this method to fetch the user's role in the selected company
+  private fetchUserRoleInCompany(): void {
+    this.userCompanyService
+      .getUserRoleInCompany(this.loggedInUserData.userId, this.selectedCompanyId)
+      .pipe(first())
+      .subscribe(
+        (userCompanyData: UserCompanyData) => {
+          console.log(this.loggedInUserData.userId)
+          console.log(this.selectedCompanyId)
+          // Use the userRole as needed
+          this.loggedInUserCompanyData = userCompanyData;
+          console.log(this.loggedInUserCompanyData.role)
+        },
+        (error) => {
+          // Handle error (show a message, log it, etc.)
+          console.error('Error fetching user role:', error);
         }
+      );
+  }
+
+
+  toggleCompanyList(): void {
+    this.showCompanyList = !this.showCompanyList;
+  }
+
+  onItemSelected(item: string): void {
+    if (item === 'Overview' || item === 'Trash' || item === 'Shared') {
     }
 
-    onCompanySelect(selectedCompanyId: number) {
-        this.selectedCompanyId = selectedCompanyId;
-        this.selectedItem = 'Overview';
-        this.selectedTopBarOption = 'Documents';
-        this.router.navigate(['app', 'home1'], {
-            queryParams: {
-                companyId: this.selectedCompanyId,
-                selectedItem: this.selectedItem,
-                selectedTopBarOption: this.selectedTopBarOption,
-            },
+    this.selectedItem = item;
+    // Add additional logic if needed when an item is selected
+  }
+
+  onTopBarItemSelected(item: string): void {
+    this.selectedTopBarOption = item;
+
+    switch (item) {
+      case 'Documents':
+        this.router.navigate(['app', 'root-view'], {
+          queryParams: {
+            companyId: this.selectedCompanyId,
+            selectedItem: this.selectedItem,
+            selectedTopBarOption: this.selectedTopBarOption,
+          },
         }).then(() => noop());
+        break;
+      case 'Company':
+        if (this.selectedCompanyId) {
+          this.router.navigate(['app', 'Company', 'details'], {
+            queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+            },
+          }).then(() => noop());
+        } else {
+          alert('Please select a company before navigating to Company details.');
+        }
+        break;
+      case 'Teams':
+        if (this.selectedCompanyId) {
+          this.router.navigate(['app', 'Company', 'employees'], {
+            queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+            },
+          }).then(() => noop());
+        } else {
+          alert('Please select a company before navigating to Teams.');
+        }
+        break;
+      case 'Support':
+        break;
+      default:
+        break;
     }
+  }
+
+  onCompanySelect(selectedCompanyId: number) {
+    this.selectedCompanyId = selectedCompanyId;
+
+    this.fetchUserRoleInCompany();
+  }
+
+  updateCompany(): void {
+    this.companyService.updateCompany(this.selectedCompanyId, this.companyName, this.companyQuota)
+      .pipe(first())
+      .subscribe((result: CompanyData) => {
+        if (result) {
+          // Document update was successful; navigate to a success page or home page
+          this.router.navigate(['app', 'api-index']).then(() => noop());
+        }
+      });
+  }
+
+  deleteCompany(): void {
+    // Show a confirmation dialog
+    const isConfirmed = window.confirm('Are you sure you want to delete this company?');
+
+    if (isConfirmed) {
+      // User confirmed deletion
+      this.companyService
+        .deleteCompany(this.selectedCompanyId)
+        .pipe(first())
+        .subscribe(
+          () => {
+            // Deletion was successful; navigate to a success page or home page
+            this.router.navigate(['app', 'root-view']).then(() => noop());
+          },
+          (error) => {
+            // Handle error
+            console.error('Error deleting company:', error);
+
+            // Show an alert with an appropriate error message
+            alert('Error deleting company. Make sure to delete all documents belonging to this company before deletion.');
+          }
+        );
+    }
+  }
 }

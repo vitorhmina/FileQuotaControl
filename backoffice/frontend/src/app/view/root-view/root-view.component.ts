@@ -15,93 +15,90 @@ import { AuthenticationService } from '../../services/authentication.service';
 import {UserCompanyData} from "../../model/UserCompanyData";
 import {UserCompanyService} from "../../services/UserCompany.service";
 
+
 @Component({
     selector: 'fqc-home',
     templateUrl: './root-view.component.html',
     styleUrls: ['./root-view.component.less']
 })
 export class RootViewComponent {
-    // Properties related to companies
-    selectedCompanyId: number;
-    companyList: CompanyData[];
-    showCompanyList: boolean = false;
+  // Properties related to companies
+  selectedCompanyId: number;
+  companyList: CompanyData[];
+  showCompanyList: boolean = false;
 
-    // Properties related to folders
-    selectedFolderId: number;
-    folderList: FolderData[] = [];
-    folderTagsMap: { [key: number]: TagData[] } = {};
+  // Properties related to folders
+  selectedFolderId: number;
+  folderList: FolderData[] = [];
+  folderTagsMap: { [key: number]: TagData[] } = {};
 
-    // Properties related to documents
-    documentList: DocumentData[] = [];
-    documentTagsMap: { [key: number]: TagData[] } = {};
+  // Properties related to documents
+  documentList: DocumentData[] = [];
+  documentTagsMap: { [key: number]: TagData[] } = {};
 
-    // User data and UI state
-    loggedInUserData: UserData;
-    loggedInUserCompanyData: UserCompanyData;
-    selectedItem: string;
-    selectedTopBarOption: string;
+  // User data and UI state
+  loggedInUserData: UserData;
+  loggedInUserCompanyData: UserCompanyData;
+  selectedItem: string;
+  selectedTopBarOption: string;
 
-    // Edit mode properties
-    editMode: boolean = false;
-    editModeFolder: FolderData;
-    editModeFolderName: string;
-    editModeDocument: DocumentData;
-    editModeDocumentName: string;
+  // Edit mode properties
+  editMode: boolean = false;
+  editModeFolder: FolderData;
+  editModeFolderName: string;
+  editModeDocument: DocumentData;
+  editModeDocumentName: string;
 
-    constructor(
-        private readonly companyService: CompanyService,
-        private readonly userCompanyService: UserCompanyService,
-        private readonly folderService: FolderService,
-        private readonly documentService: DocumentService,
-        private readonly tagService: TagService,
-        private readonly tagAssociationService: TagAssociationService,
-        private readonly authenticationService: AuthenticationService,
-        private readonly router: Router,
-        private readonly route: ActivatedRoute
+  constructor(
+    private readonly companyService: CompanyService,
+    private readonly userCompanyService: UserCompanyService,
+    private readonly folderService: FolderService,
+    private readonly documentService: DocumentService,
+    private readonly tagService: TagService,
+    private readonly tagAssociationService: TagAssociationService,
+    private readonly authenticationService: AuthenticationService,
+    private readonly router: Router,
+    private readonly route: ActivatedRoute
+  ) { }
 
-    ) { }
+  ngOnInit(): void {
+    this.refreshCompaniesList();
 
-    ngOnInit(): void {
-        this.refreshCompaniesList();
+    this.route.queryParams.subscribe(params => {
+        this.selectedCompanyId = +params['companyId'];
+        this.selectedItem = params['selectedItem'];
+        this.selectedTopBarOption = params['selectedTopBarOption'];
+    });
 
-        this.route.queryParams.subscribe(params => {
-            this.selectedCompanyId = +params['companyId'];
-            this.selectedItem = params['selectedItem'];
-            this.selectedTopBarOption = params['selectedTopBarOption'];
-        });
-
-        this.refreshFoldersAndTags();
-        this.refreshLoggedInUser();
+    this.refreshFoldersAndTags();
+    this.refreshLoggedInUser();
+    if (this.selectedCompanyId) {
+      this.fetchUserRoleInCompany();
     }
+  }
 
-    private refreshCompaniesList(): void {
-        this.companyService
-            .listUserEnrolledCompanies()
-            .pipe(first())
-            .subscribe((result: CompanyData[]) => {
-                this.companyList = result;
-            });
-    }
+  private refreshCompaniesList(): void {
+    this.companyService
+        .listUserEnrolledCompanies()
+        .pipe(first())
+        .subscribe((result: CompanyData[]) => {
+            this.companyList = result;
+    });
+  }
 
     private refreshLoggedInUser(): void {
         this.loggedInUserData = this.authenticationService.getUserData();
     }
 
-    // Add this method to fetch the user's role in the selected company
     private fetchUserRoleInCompany(): void {
         this.userCompanyService
             .getUserRoleInCompany(this.loggedInUserData.userId, this.selectedCompanyId)
             .pipe(first())
             .subscribe(
                 (userCompanyData: UserCompanyData) => {
-                    console.log(this.loggedInUserData.userId)
-                    console.log(this.selectedCompanyId)
-                    // Use the userRole as needed
                     this.loggedInUserCompanyData = userCompanyData;
-                    console.log(this.loggedInUserCompanyData.role)
                 },
                 (error) => {
-                    // Handle error (show a message, log it, etc.)
                     console.error('Error fetching user role:', error);
                 }
             );
@@ -123,36 +120,45 @@ export class RootViewComponent {
     onTopBarItemSelected(item: string): void {
         this.selectedTopBarOption = item;
 
-        // Add additional logic if needed when a top bar item is selected
-        // For example, navigate to a specific view based on the selected option
-        switch (item) {
-            case 'Documents':
-                this.refreshFoldersAndTags();
-                break;
-            case 'Company':
-                this.router.navigate(['app', 'Company', 'details'], {
-                    queryParams: {
-                        companyId: this.selectedCompanyId,
-                        selectedItem: this.selectedItem,
-                        selectedTopBarOption: this.selectedTopBarOption,
-                    },
-                }).then(() => noop());
-                break;
-            case 'Teams':
-                this.router.navigate(['app', 'Company', 'employees'], {
-                    queryParams: {
-                        companyId: this.selectedCompanyId,
-                        selectedItem: this.selectedItem,
-                        selectedTopBarOption: this.selectedTopBarOption,
-                    },
-                }).then(() => noop());
-                break;
-            case 'Support':
-                // Handle Support tab selection
-                break;
-            default:
-                break;
-        }
+      switch (item) {
+        case 'Documents':
+          if (this.selectedCompanyId) {
+            this.refreshFoldersAndTags();
+          } else {
+            alert('Please select a company before navigating to Documents.');
+          }
+          break;
+        case 'Company':
+          if (this.selectedCompanyId) {
+            this.router.navigate(['app', 'Company', 'details'], {
+              queryParams: {
+                companyId: this.selectedCompanyId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+              },
+            }).then(() => noop());
+          } else {
+            alert('Please select a company before navigating to Company details.');
+          }
+          break;
+        case 'Teams':
+          if (this.selectedCompanyId) {
+            this.router.navigate(['app', 'Company', 'employees'], {
+              queryParams: {
+                companyId: this.selectedCompanyId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+              },
+            }).then(() => noop());
+          } else {
+            alert('Please select a company before navigating to Teams.');
+          }
+          break;
+        case 'Support':
+          break;
+        default:
+          break;
+      }
     }
 
     onCompanySelect(selectedCompanyId: number) {

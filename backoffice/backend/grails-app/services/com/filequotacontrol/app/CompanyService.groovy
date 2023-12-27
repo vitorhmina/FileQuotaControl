@@ -204,6 +204,12 @@ class CompanyService {
             throw new IllegalArgumentException("Company with id $companyId does not exist")
         }
 
+        // Check if there are any documents associated with the company
+        List<Document> documents = Document.findAllByCompany(company)
+        if (documents) {
+            throw new IllegalStateException("Cannot delete the company. There are documents associated with it.")
+        }
+
         // Retrieve a list of UserCompany instances for the company
         List<UserCompany> userCompanies = UserCompany.findAllByCompany(company)
 
@@ -216,9 +222,16 @@ class CompanyService {
         // Delete the Tag instances
         tags.each { it.delete() }
 
+        // Retrieve a list of Folder instances for the company
+        List<Folder> folders = Folder.findAllByCompany(company)
+
+        // Delete the Folder instances
+        folders.each { it.delete() }
+
         // Delete the company
         company.delete()
     }
+
 
     // A private method to build CompanyData from Company
     private static buildCompanyData(Company company) {

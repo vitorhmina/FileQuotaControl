@@ -64,7 +64,7 @@
         <img class="avatar" src="https://cdn.builder.io/api/v1/image/assets/TEMP/384ef0b64832034cbb5cbefdffd4c013404fa473d567a5b37e0ca6b9943cc828?"/>
         <div class="user-info">
           <div class="name">{{ loggedInUserData.firstName }} {{ loggedInUserData.lastName }}</div>
-          <div class="title">Company Owner</div>
+          <div class="title">{{ loggedInUserCompanyData?.role }}</div>
         </div>
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" />
       </div>
@@ -89,5 +89,19 @@
         <div class="text-wrapper">Support</div>
       </div>
     </div>
+
+    <div class="details-container">
+      <img class="company-icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+      <input class="input" type="text" placeholder=" Company Name" [(ngModel)]="companyName"/>
+      <button class="update-button" (click)="updateCompany()">
+        <img class="update-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/a27b3efd19e316e84e5cd99f3f1d78c2e6288502c008d24f88260b5ea4c9e45e?" /> Update
+      </button>
+      <button class="delete-button" (click)="deleteCompany()">
+        <img class="delete-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/f4ac8bb5bbc1d241f2601fe2ee7be3d00f942935989c7c71d3847ea5083f8735?" /> Delete
+      </button>
+    </div>
+
   </div>
 </div>
+
+

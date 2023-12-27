@@ -111,10 +111,11 @@
               <ng-container *ngFor="let tag of folderTagsMap[folder.folderId]">
                 <div class="color-box" [style.backgroundColor]="tag.color">
                   <div class="tag-label">{{ tag.label }}</div>
-                  <img class="remove-tag-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/552570ab1fe5622cdc316b69688b49f2f3ed18ad72007a4645fcb21b3d9b17d9?" (click)="removeFolderTag(tag.tagId, folder.folderId)">
+                  <img class="remove-tag-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/691e0a738c57a70d28e06dfeb112f7ad8515c8b446b1045a0cc8f5e78aaa1ba5?" (click)="removeFolderTag(tag.tagId, folder.folderId)">
                 </div>
               </ng-container>
             </ng-container>
+            <img class="add-tag-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/393c7ad7b0961556ffae835b91f0c9590819e16fcbcfc59ee9c40ab782915cf9?">
           </div>
 
           <div class="folder-date">{{ folder.creationDate }}</div>
@@ -154,10 +155,11 @@
               <ng-container *ngFor="let tag of documentTagsMap[document.documentId]">
                 <div class="color-box" [style.backgroundColor]="tag.color">
                   <div class="tag-label">{{ tag.label }}</div>
-                  <img class="remove-tag-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/552570ab1fe5622cdc316b69688b49f2f3ed18ad72007a4645fcb21b3d9b17d9?" (click)="removeFolderTag(tag.tagId, document.documentId)">
+                  <img class="remove-tag-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/691e0a738c57a70d28e06dfeb112f7ad8515c8b446b1045a0cc8f5e78aaa1ba5?" (click)="removeFolderTag(tag.tagId, document.documentId)">
                 </div>
               </ng-container>
             </ng-container>
+            <img class="add-tag-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/393c7ad7b0961556ffae835b91f0c9590819e16fcbcfc59ee9c40ab782915cf9?">
           </div>
 
           <div class="document-date">{{ document.creationDate }}</div>

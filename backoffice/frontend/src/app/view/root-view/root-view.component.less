@@ -171,7 +171,7 @@
 
 .company-list {
   position: relative;
-  height: 7rem;
+  max-height: 7rem;
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -232,17 +232,18 @@
   justify-content: center;
   display: flex;
   flex-direction: row;
-  height: 80px;
+  height: 4rem;
 }
 
 .profile .avatar {
   width: 26px;
   height: 26px;
+  margin-right: 15px;
 }
 
 .profile .user-info {
   color: white;
-  margin-left: 10px;
+  margin-right: 5px;
 }
 
 .profile .icon {
@@ -317,7 +318,7 @@
   position: absolute;
   top: 40px;
   width: -webkit-fill-available;
-  height: 32rem;
+  height: 80%;
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -380,20 +381,24 @@
 }
 
 .tag-list .tag-label {
-  color: #ADB1C1;
+  color: #5c5f6d;
 }
 
 .tag-list .remove-tag-icon {
   margin-left: 5px;
-  width: 15px;
-  height: 15px;
-  padding: 2px;
+  width: 12px;
+  height: 12px;
+  color: #ADB1C1;
+}
+
+.tag-list .add-tag-icon {
+  margin-left: 5px;
   color: #ADB1C1;
 }
 
 .list-folder .folder-date {
   position: absolute;
-  margin-left: 32rem;
+  margin-left: 40rem;
 }
 
 .list-folder .icon-container {
@@ -458,7 +463,6 @@
 
 .list-document .document-name {
   margin-left: 10px;
-
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -476,12 +480,12 @@
 }
 
 .list-document .tag-list .tag-label {
-  color: #ADB1C1;
+  color: #5c5f6d;
 }
 
 .list-document .document-date {
   position: absolute;
-  margin-left: 32rem;
+  margin-left: 40rem;
 }
 
 .list-document .icon-container {
