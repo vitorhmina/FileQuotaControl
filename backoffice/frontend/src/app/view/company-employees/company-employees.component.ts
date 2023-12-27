@@ -177,7 +177,7 @@ export class CompanyEmployeesComponent {
     }
 
     onUserCompanyDelete(userCompanyId: number): void {
-        const confirmDelete = confirm('Are you sure you want to delete this folder?');
+        const confirmDelete = confirm('Are you sure you want to remove this employee?');
 
         if (confirmDelete) {
             this.userCompanyService

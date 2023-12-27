@@ -342,55 +342,40 @@
   border-radius: 6px;
 }
 
-.user-company-list {
-  display: flex;
-  flex-direction: column;
-  margin-top: 5px;
-
+.user-list {
 }
 
-.list-user-company {
+.list-user {
   align-items: center;
   display: flex;
   flex-direction: row;
   color: #ADB1C1;
   background-color: #1D2852;
+  margin-top: 5px;
   border-radius: 8px;
   border: 1px solid #6580f0;
   width: 98%;
-  margin-top: 5px;
   position: relative;
-  justify-content: center;
 }
 
-.list-user-company .user-icon {
-  margin-left: 10px;
-  width: 24px;
-  height: 24px;
-}
-
-.list-user-company .last-name {
-  margin-left: 5px;
-}
-
-.user-info-container {
-  display: flex;
-  align-items: center;
+.list-user .user-icon {
   margin-left: 10px;
 }
 
-.user-info {
+.list-user .user-role {
   margin-left: 10px;
-  display: flex;
-  flex-direction: row;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 10rem;
 }
 
-.list-user-company .role {
+.list-user .user-name {
   position: absolute;
-  margin-left: 20rem;
+  margin-left: 25rem;
 }
 
-.list-user-company .icon-container {
+.list-user .icon-container {
   margin-left: auto;
 }
 

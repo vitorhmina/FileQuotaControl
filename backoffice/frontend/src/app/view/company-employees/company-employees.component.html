@@ -97,41 +97,39 @@
     </div>
 
     <div class="listing-container">
-        <div class="user-company-list" *ngIf="userCompanyList && userCompanyList.length > 0">
-          <ng-container *ngFor="let userCompany of userCompanyList">
-            <div class="list-user-company">
-              <div *ngIf="editModeUserCompany !== userCompany; else editModeTemplate" class="user-info-container">
-                <img class="user-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/caa9edf0642e690a83c37fcc1b8eff1aaa3283c299fbcff630ed9ed1ff10b571" />
-                <div class="user-info">
-                  <div class="name">Name: <span class="first-name">{{ userCompany.firstName }}</span> <span class="last-name">{{ userCompany.lastName }}</span></div>
-                  <div class="role">Role: {{ userCompany.role }}
-                    <input [(ngModel)]="editedRole" *ngIf="editModeUserCompany === userCompany" placeholder="Enter new role" />
-                  </div>
-                </div>
+      <div class="user-list" *ngIf="userCompanyList && userCompanyList.length > 0">
+        <ng-container *ngFor="let userCompany of userCompanyList">
+          <div class="list-user">
+            <img class="user-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/caa9edf0642e690a83c37fcc1b8eff1aaa3283c299fbcff630ed9ed1ff10b571" />
+
+            <div *ngIf="editModeUserCompany !== userCompany; else editModeTemplate">
+              <div class="user-role">
+                {{ userCompany.role }}
               </div>
-
-              <ng-template #editModeTemplate>
-                <input [(ngModel)]="editedRole" placeholder="Enter new role" />
-              </ng-template>
-
-              <div class="icon-container" *ngIf="userCompany?.role === 'Owner'">
-                <div *ngIf="!editModeUserCompany || editModeUserCompany !== userCompany; else confirmCancelIcons">
-                  <img class="edit-icon" src="https://c.animaapp.com/qYLqqDG2/img/edit.svg" (click)="enableEditModeUserCompany(userCompany)" />
-                  <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onUserCompanyDelete(userCompany.userCompanyId)" />
-                </div>
-
-                <ng-template #confirmCancelIcons>
-                  <img class="confirm-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/89bd3390d9f72e289f351321a495cc01ff7219ec28413c358c158ed412334c53?" (click)="onUserCompanyEditConfirm(userCompany.userCompanyId)" />
-                  <img class="cancel-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/44e321fb474ff4c6add0d0f88d0df58bde31f2c7076e89f7e42b0238f0368d88?" (click)="onUserCompanyEditCancel()" />
-                </ng-template>
-              </div>
-
             </div>
-          </ng-container>
-        </div>
+
+            <ng-template #editModeTemplate>
+              <input class="edit-mode" [(ngModel)]="editedRole" placeholder="{{ editModeUserCompany.role }}" />
+            </ng-template>
+
+            <div class="user-name">{{ userCompany.firstName }} {{ userCompany.lastName }}</div>
+            <div class="icon-container">
+              <div *ngIf="!editMode || editModeUserCompany !== userCompany; else confirmCancelIcons">
+                <img class="edit-icon" src="https://c.animaapp.com/qYLqqDG2/img/edit.svg" (click)="enableEditModeUserCompany(userCompany)" />
+                <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onUserCompanyDelete(userCompany.userCompanyId)" />
+              </div>
+
+              <ng-template #confirmCancelIcons>
+                <img class="confirm-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/89bd3390d9f72e289f351321a495cc01ff7219ec28413c358c158ed412334c53?" (click)="onUserCompanyEditConfirm(userCompany.userCompanyId)" />
+                <img class="cancel-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/44e321fb474ff4c6add0d0f88d0df58bde31f2c7076e89f7e42b0238f0368d88?" (click)="onUserCompanyEditCancel()" />
+              </ng-template>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
     <img class="add-square" src="https://c.animaapp.com/QvgX1ppq/img/add-square-1.png" />
   </div>
-</div>
 </div>
 
 
