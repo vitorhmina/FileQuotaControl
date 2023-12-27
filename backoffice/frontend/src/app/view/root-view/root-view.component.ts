@@ -155,7 +155,11 @@ export class RootViewComponent {
           }
           break;
         case 'Support':
-          break;
+            this.router.navigate(['app', 'api-index']).then(() => noop());
+            break;
+        case 'Logout':
+              this.router.navigate(['logout']).then(() => noop());
+              break;
         default:
           break;
       }
@@ -479,5 +483,9 @@ export class RootViewComponent {
                 // Update the tags in the documentTagsMap
                 this.documentTagsMap[documentId] = documentTags;
             });
+    }
+
+    onSettings() {
+      this.router.navigate(['app', 'User', 'details']).then(() => noop());
     }
 }

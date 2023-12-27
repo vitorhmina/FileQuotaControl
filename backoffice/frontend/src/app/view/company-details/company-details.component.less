@@ -173,7 +173,7 @@
 
 .company-list {
   position: relative;
-  height: 7rem;
+  max-height: 9rem;
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -298,11 +298,24 @@
   padding: 0px 8px;
 }
 
+.top-bar .right-options {
+  margin-left: auto;
+  display: flex;
+  flex-direction: row;
+}
+
 .top-bar .support-button-tab {
+  display: flex;
+  flex-direction: row;
+  margin-right: 1rem;
+}
+
+.top-bar .logout-tab {
   display: flex;
   flex-direction: row;
   margin-left: auto;
 }
+
 
 .top-bar .text-wrapper {
   color: white;

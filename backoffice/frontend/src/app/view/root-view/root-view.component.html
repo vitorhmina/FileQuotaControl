@@ -66,7 +66,7 @@
           <div class="name">{{ loggedInUserData.firstName }} {{ loggedInUserData.lastName }}</div>
           <div class="title">{{ loggedInUserCompanyData?.role }}</div>
         </div>
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" />
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" (click)="onSettings()"/>
       </div>
     </div>
   </div>
@@ -84,9 +84,15 @@
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-8.svg" />
         <div class="text-wrapper">Teams</div>
       </div>
-      <div class="support-button-tab" (click)="onTopBarItemSelected('Support')" [class.selected]="selectedTopBarOption === 'Support'">
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-7.svg" />
-        <div class="text-wrapper">Support</div>
+      <div class="right-options">
+        <div  *ngIf="loggedInUserData?.userTypeId === 1" class="support-button-tab" (click)="onTopBarItemSelected('Support')" [class.selected]="selectedTopBarOption === 'Support'">
+          <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-7.svg" />
+          <div class="text-wrapper">API Index</div>
+        </div>
+        <div class="logout-tab" (click)="onTopBarItemSelected('Logout')">
+          <img class="icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/082f901d198067e7b1d10efc45e21831a4e2fd49fc0280815261e0e676cdbad1?"/>
+                <div class="text-wrapper">Logout</div>
+        </div>
       </div>
     </div>
 
@@ -155,7 +161,7 @@
               <ng-container *ngFor="let tag of documentTagsMap[document.documentId]">
                 <div class="color-box" [style.backgroundColor]="tag.color">
                   <div class="tag-label">{{ tag.label }}</div>
-                  <img class="remove-tag-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/691e0a738c57a70d28e06dfeb112f7ad8515c8b446b1045a0cc8f5e78aaa1ba5?" (click)="removeFolderTag(tag.tagId, document.documentId)">
+                  <img class="remove-tag-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/691e0a738c57a70d28e06dfeb112f7ad8515c8b446b1045a0cc8f5e78aaa1ba5?" (click)="removeDocumentTag(tag.tagId, document.documentId)">
                 </div>
               </ng-container>
             </ng-container>

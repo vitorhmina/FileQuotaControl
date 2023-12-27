@@ -101,7 +101,9 @@ class UserCompanyService {
             def userCompanyData = buildUserCompanyData(userCompany)
             // Fetch the user type using userTypeId
             User user = userCompany.user
-            userCompanyData.username = user ? user.username : null
+            // Update username with firstname and lastname
+            userCompanyData.firstName = user ? user.firstName : null
+            userCompanyData.lastName = user ? user.lastName : null
             userCompanyData
         }
 

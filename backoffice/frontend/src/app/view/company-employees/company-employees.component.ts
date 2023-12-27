@@ -1,0 +1,238 @@
+import { Component, OnInit } from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {first, noop} from 'rxjs';
+import { CompanyData } from '../../model/CompanyData';
+import { UserData } from '../../model/UserData';
+import { FolderData } from '../../model/FolderData';
+import { TagData } from '../../model/TagData';
+import { DocumentData } from '../../model/DocumentData';
+import { CompanyService } from '../../services/Company.service';
+import { FolderService } from '../../services/Folder.service';
+import { DocumentService } from '../../services/Document.service';
+import { TagService } from '../../services/Tag.service';
+import { TagAssociationService } from '../../services/TagAssociation.service';
+import { AuthenticationService } from '../../services/authentication.service';
+import {UserCompanyData} from "../../model/UserCompanyData";
+import {UserCompanyService} from "../../services/UserCompany.service";
+
+
+@Component({
+    selector: 'fqc-home',
+    templateUrl: './company-employees.component.html',
+    styleUrls: ['./company-employees.component.less']
+})
+export class CompanyEmployeesComponent {
+  // Properties related to companies
+  selectedCompanyId: number;
+  companyList: CompanyData[];
+  showCompanyList: boolean = false;
+
+  // Properties related to folders
+  selectedUserCompanyId: number;
+  userCompanyList: UserCompanyData[] = [];
+
+  // User data and UI state
+  loggedInUserData: UserData;
+  loggedInUserCompanyData: UserCompanyData;
+  selectedItem: string;
+  selectedTopBarOption: string;
+
+    // Edit mode properties
+    editMode: boolean = false;
+    editModeUserCompany: UserCompanyData;
+    editedRole: string;
+
+  constructor(
+    private readonly companyService: CompanyService,
+    private readonly userCompanyService: UserCompanyService,
+    private readonly authenticationService: AuthenticationService,
+    private readonly router: Router,
+    private readonly route: ActivatedRoute
+  ) { }
+
+  ngOnInit(): void {
+    this.refreshCompaniesList();
+
+    this.route.queryParams.subscribe(params => {
+        this.selectedCompanyId = +params['companyId'];
+        this.selectedItem = params['selectedItem'];
+        this.selectedTopBarOption = params['selectedTopBarOption'];
+    });
+
+    this.refreshCompanyEmployees();
+    this.refreshLoggedInUser();
+    if (this.selectedCompanyId) {
+      this.fetchUserRoleInCompany();
+    }
+  }
+
+  private refreshCompaniesList(): void {
+    this.companyService
+        .listUserEnrolledCompanies()
+        .pipe(first())
+        .subscribe((result: CompanyData[]) => {
+            this.companyList = result;
+    });
+  }
+
+    private refreshLoggedInUser(): void {
+        this.loggedInUserData = this.authenticationService.getUserData();
+    }
+
+    private fetchUserRoleInCompany(): void {
+        this.userCompanyService
+            .getUserRoleInCompany(this.loggedInUserData.userId, this.selectedCompanyId)
+            .pipe(first())
+            .subscribe(
+                (userCompanyData: UserCompanyData) => {
+                    this.loggedInUserCompanyData = userCompanyData;
+                },
+                (error) => {
+                    console.error('Error fetching user role:', error);
+                }
+            );
+    }
+
+    toggleCompanyList(): void {
+        this.showCompanyList = !this.showCompanyList;
+    }
+
+    onItemSelected(item: string): void {
+        if (item === 'Overview' || item === 'Trash' || item === 'Shared') {
+        }
+
+        this.selectedItem = item;
+        // Add additional logic if needed when an item is selected
+    }
+
+    onTopBarItemSelected(item: string): void {
+        this.selectedTopBarOption = item;
+
+      switch (item) {
+        case 'Documents':
+            this.router.navigate(['app', 'root-view'], {
+                queryParams: {
+                    companyId: this.selectedCompanyId,
+                    selectedItem: this.selectedItem,
+                    selectedTopBarOption: this.selectedTopBarOption,
+                },
+            }).then(() => noop());
+            break;
+        case 'Company':
+          if (this.selectedCompanyId) {
+            this.router.navigate(['app', 'Company', 'details'], {
+              queryParams: {
+                companyId: this.selectedCompanyId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+              },
+            }).then(() => noop());
+          } else {
+            alert('Please select a company before navigating to Company details.');
+          }
+          break;
+        case 'Teams':
+          if (this.selectedCompanyId) {
+            this.router.navigate(['app', 'Company', 'employees'], {
+              queryParams: {
+                companyId: this.selectedCompanyId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+              },
+            }).then(() => noop());
+          } else {
+            alert('Please select a company before navigating to Teams.');
+          }
+          break;
+        case 'Support':
+            this.router.navigate(['app', 'api-index']).then(() => noop());
+            break;
+        case 'Logout':
+              this.router.navigate(['logout']).then(() => noop());
+              break;
+        default:
+          break;
+      }
+    }
+
+    onCompanySelect(selectedCompanyId: number) {
+        this.selectedCompanyId = selectedCompanyId;
+
+        this.router.navigate(['app', 'root-view'], {
+            queryParams: {
+                companyId: this.selectedCompanyId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+            },
+        }).then(() => noop());
+    }
+
+    private refreshCompanyEmployees(): void {
+        this.userCompanyService
+            .listUsersInCompany(this.selectedCompanyId)
+            .pipe(first())
+            .subscribe((result: UserCompanyData[]) => {
+                this.userCompanyList = result;
+            });
+    }
+
+    onUserCompanyDelete(userCompanyId: number): void {
+        const confirmDelete = confirm('Are you sure you want to delete this folder?');
+
+        if (confirmDelete) {
+            this.userCompanyService
+                .deleteUserCompany(userCompanyId)
+                .pipe(first())
+                .subscribe(
+                    () => {
+                        console.log('Employee removed successfully.');
+
+                        this.refreshCompanyEmployees();
+                    },
+                    (error) => {
+                        console.error('Error removing employee:', error);
+                    }
+                );
+        }
+    }
+
+    enableEditModeUserCompany(userCompany: UserCompanyData): void {
+        this.editModeUserCompany = userCompany;
+        this.editedRole = userCompany.role;
+        this.editMode = true;
+    }
+
+    disableEditModeUserCompany(): void {
+        this.editModeUserCompany = null;
+        this.editMode = false;
+    }
+
+
+    onUserCompanyEditConfirm(userCompanyId: number): void {
+        this.userCompanyService.updateUserCompany(userCompanyId, this.editedRole)
+            .pipe(first())
+            .subscribe(
+                (result: UserCompanyData) => {
+                    this.refreshCompanyEmployees();
+                },
+                (error) => {
+                    console.error('Error updating employee role:', error);
+                }
+            );
+
+        // Disable edit mode after confirming
+        this.disableEditModeUserCompany();
+    }
+
+    onUserCompanyEditCancel(): void {
+        // Handle cancel logic here
+        // For example, you can reset the name input or perform any other actions needed
+
+        // Disable edit mode after canceling
+        this.disableEditModeUserCompany();
+    }
+
+    onSettings() {
+      this.router.navigate(['app', 'User', 'details']).then(() => noop());
+    }
+}

@@ -6,8 +6,8 @@ import {NgxPermissionsModule} from 'ngx-permissions';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {ModalModule} from 'ngx-bootstrap';
 import {HomeComponent} from './home/home.component';
-import {LoginComponent} from './api-index/login/login.component';
-import {LogoutComponent} from './api-index/logout/logout.component';
+import {LoginComponent} from './login/login.component';
+import {LogoutComponent} from './logout/logout.component';
 
 import {CreateUserTypeComponent} from "./api-index/create-user-type/create-user-type.component";
 import {ListUserTypesComponent} from "./api-index/list-user-types/list-user-types.component";
@@ -70,6 +70,9 @@ import {DownloadFolderComponent} from "./api-index/download-folder/download-fold
 
 import {RootViewComponent} from "./root-view/root-view.component";
 import {CompanyDetailsComponent} from "./company-details/company-details.component";
+import {UserDetailsComponent} from "./user-details/user-details.component";
+import {RegisterComponent} from "./register/register.component";
+import {CompanyEmployeesComponent} from "./company-employees/company-employees.component";
 
 @NgModule({
   imports: [
@@ -93,6 +96,7 @@ import {CompanyDetailsComponent} from "./company-details/company-details.compone
     ListUsersComponent,
     UpdateUserComponent,
     DeleteUserComponent,
+    UserDetailsComponent,
     RegisterCompanyComponent,
     CreateCompanyComponent,
     ListCompaniesComponent,
@@ -136,6 +140,8 @@ import {CompanyDetailsComponent} from "./company-details/company-details.compone
     DownloadDocumentComponent,
     DownloadFolderComponent,
     LoginComponent,
+    RegisterComponent,
+    CompanyEmployeesComponent,
     LogoutComponent
   ]
 })

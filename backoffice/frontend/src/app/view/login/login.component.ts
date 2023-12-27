@@ -1,5 +1,5 @@
 import {Component} from '@angular/core';
-import {AuthenticationService} from '../../../services/authentication.service';
+import {AuthenticationService} from '../../services/authentication.service';
 import {noop} from 'rxjs';
 import {Router} from '@angular/router';
 
@@ -9,7 +9,7 @@ import {Router} from '@angular/router';
   styleUrls: ['./login.component.less']
 })
 export class LoginComponent {
-  private redirectRoute = ['app', 'home'];
+  private redirectRoute = ['app', 'root-view'];
 
   username: string;
   password: string;
@@ -20,8 +20,10 @@ export class LoginComponent {
     }
   }
 
-  // Submit Login Form
-  submitForm(): void {
+  onLogin(): void {
     this.authenticationService.login(this.username, this.password, this.redirectRoute);
   }
-}
+
+  onRegister() {
+    this.router.navigate(['register']).then(() => noop());
+  }}

@@ -4,12 +4,6 @@
       <img class="icon" src="./assets/icons/favicon.png" />
       <div class="text-wrapper">File Quota Control</div>
     </div>
-    <div class="search-container">
-      <div class="search-wrapper">
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/search.svg" />
-        <div class="label">Search</div>
-      </div>
-    </div>
     <div class="button-container">
       <div class="button-primary">
         <div class="text-wrapper">Upload File</div>
@@ -66,7 +60,7 @@
           <div class="name">{{ loggedInUserData.firstName }} {{ loggedInUserData.lastName }}</div>
           <div class="title">{{ loggedInUserCompanyData?.role }}</div>
         </div>
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" />
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" (click)="onSettings()"/>
       </div>
     </div>
   </div>
@@ -84,9 +78,15 @@
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-8.svg" />
         <div class="text-wrapper">Teams</div>
       </div>
-      <div class="support-button-tab" (click)="onTopBarItemSelected('Support')" [class.selected]="selectedTopBarOption === 'Support'">
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-7.svg" />
-        <div class="text-wrapper">Support</div>
+      <div class="right-options">
+        <div  *ngIf="loggedInUserData?.userTypeId === 1" class="support-button-tab" (click)="onTopBarItemSelected('Support')" [class.selected]="selectedTopBarOption === 'Support'">
+          <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-7.svg" />
+          <div class="text-wrapper">API Index</div>
+        </div>
+        <div class="logout-tab" (click)="onTopBarItemSelected('Logout')">
+          <img class="icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/082f901d198067e7b1d10efc45e21831a4e2fd49fc0280815261e0e676cdbad1?"/>
+                <div class="text-wrapper">Logout</div>
+        </div>
       </div>
     </div>
 

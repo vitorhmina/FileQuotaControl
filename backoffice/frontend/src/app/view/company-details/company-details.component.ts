@@ -89,11 +89,7 @@ export class CompanyDetailsComponent {
       .pipe(first())
       .subscribe(
         (userCompanyData: UserCompanyData) => {
-          console.log(this.loggedInUserData.userId)
-          console.log(this.selectedCompanyId)
-          // Use the userRole as needed
           this.loggedInUserCompanyData = userCompanyData;
-          console.log(this.loggedInUserCompanyData.role)
         },
         (error) => {
           // Handle error (show a message, log it, etc.)
@@ -155,7 +151,11 @@ export class CompanyDetailsComponent {
         }
         break;
       case 'Support':
-        break;
+            this.router.navigate(['app', 'api-index']).then(() => noop());
+            break;
+        case 'Logout':
+            this.router.navigate(['logout']).then(() => noop());
+            break;
       default:
         break;
     }
@@ -201,5 +201,9 @@ export class CompanyDetailsComponent {
           }
         );
     }
+  }
+
+  onSettings() {
+    this.router.navigate(['app', 'User', 'details']).then(() => noop());
   }
 }

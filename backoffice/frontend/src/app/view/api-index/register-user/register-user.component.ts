@@ -38,7 +38,8 @@ export class RegisterUserComponent {
           .pipe(first())
           .subscribe((result: UserData) => {
             if (result) {
-              // User creation was successful; navigate to a success page or home page
+              alert('Account created successfully');
+
               this.router.navigate(['app', 'api-index']).then(() => noop());
             }
           });

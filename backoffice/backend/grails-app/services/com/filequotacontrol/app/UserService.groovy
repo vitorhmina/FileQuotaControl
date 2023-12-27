@@ -9,9 +9,7 @@ import java.security.SecureRandom
 @Transactional
 class UserService {
 
-    UserTypeService userTypeService;
     UserService userService;
-    CompanyService companyService;
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
     BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10, new SecureRandom())
@@ -178,9 +176,6 @@ class UserService {
         if (user == null) {
             throw new RuntimeException("User not found");
         }
-
-        // Delete associated UserCompany connections
-        UserCompany.deleteAllByUser(user)
 
         // Update the status of the user to disabled
         user.enabled = false

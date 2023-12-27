@@ -3,7 +3,8 @@ package com.filequotacontrol.app
 class UserCompanyData {
     Long userCompanyId
     String role
-    String username
+    String firstName
+    String lastName
     String companyName
     Long userId
 

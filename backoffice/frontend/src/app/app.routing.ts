@@ -31,8 +31,8 @@ import {GenerateFolderLinkComponent} from "./view/api-index/generate-folder-link
 import {GenerateDocumentLinkComponent} from "./view/api-index/generate-document-link/generate-document-link.component";
 
 import {CommonComponent} from './components/common/common.component';
-import {LoginComponent} from './view/api-index/login/login.component';
-import {LogoutComponent} from './view/api-index/logout/logout.component';
+import {LoginComponent} from './view/login/login.component';
+import {LogoutComponent} from './view/logout/logout.component';
 import {AuthenticationGuard} from './guards/authentication.guard';
 import {ApiIndexPageComponent} from "./view/api-index/api-index-page/api-index-page.component";
 import {ListFolderLinksComponent} from "./view/api-index/list-folder-links/list-folder-links.component";
@@ -66,6 +66,9 @@ import {DownloadDocumentComponent} from "./view/api-index/download-document/down
 import {DownloadFolderComponent} from "./view/api-index/download-folder/download-folder.component";
 import {RootViewComponent} from "./view/root-view/root-view.component";
 import {CompanyDetailsComponent} from "./view/company-details/company-details.component";
+import {UserDetailsComponent} from "./view/user-details/user-details.component";
+import {RegisterComponent} from "./view/register/register.component";
+import {CompanyEmployeesComponent} from "./view/company-employees/company-employees.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -84,6 +87,12 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: RootViewComponent
+  },
+  {
+    path: 'User/details',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UserDetailsComponent
   },
   {
     path: 'Company/details',
@@ -390,11 +399,18 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: DownloadFolderComponent
+  },
+  {
+    path: 'Company/employees',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: CompanyEmployeesComponent
   }
 ];
 
 export const routes: Routes = [
   {path: 'login', component: LoginComponent},
+  {path: 'register', component: RegisterComponent},
   {path: 'logout', component: LogoutComponent},
   {path: 'app', component: CommonComponent, children: viewsRoutes},
   {path: '**', redirectTo: '/app/home'}

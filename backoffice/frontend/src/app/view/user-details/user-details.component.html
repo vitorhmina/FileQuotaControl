@@ -1,0 +1,111 @@
+<div class="main-container">
+  <div class="menu">
+    <div class="logo-container">
+      <img class="icon" src="./assets/icons/favicon.png" />
+      <div class="text-wrapper">File Quota Control</div>
+    </div>
+    <div class="button-container">
+      <div class="button-primary">
+        <div class="text-wrapper">Upload File</div>
+        <div class="icon"><img class="file" src="https://cdn.builder.io/api/v1/image/assets/TEMP/85eb9aaeae369cab34a2ae557a024d07c3fb15811b2e52303ce404d36cf384b3?" /></div>
+      </div>
+    </div>
+    <div class="list-container">
+      <div class="list-item" (click)="onItemSelected('Overview')" [class.selected]="selectedItem === 'Overview'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-17.svg" />
+        <div class="label">Overview</div>
+      </div>
+      <div class="list-item" (click)="onItemSelected('Trash')" [class.selected]="selectedItem === 'Trash'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-15.svg" />
+        <div class="label">Trash</div>
+      </div>
+      <div class="list-item" (click)="onItemSelected('Shared')" [class.selected]="selectedItem === 'Shared'">
+        <img class="archive-img"  src="https://cdn.builder.io/api/v1/image/assets/TEMP/a3169ad20d5c94f63f6c195bd0cfbcc8e16150bff429f1c88f2a01281391d65d?"/>
+        <div class="label">Archive</div>
+      </div>
+
+      <div *ngIf="loggedInUserData?.userTypeId === 1" class="list-item" (click)="onItemSelected('AdminOption')" [class.selected]="selectedItem === 'AdminOption'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+        <div class="label">Company Management</div>
+      </div>
+
+      <div *ngIf="loggedInUserData?.userTypeId === 1" class="list-item" (click)="onItemSelected('ManagerOption')" [class.selected]="selectedItem === 'ManagerOption'">
+        <img class="icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/8b39eedf8d40337e0d353c688a60bd7adcc3fe3c12c7532329a43e86132d235e?"/>
+        <div class="label">User Management</div>
+      </div>
+
+    </div>
+    <div class="lower-menu">
+      <div class="company-list" *ngIf="showCompanyList && companyList && companyList.length > 0">
+        <ng-container *ngFor="let company of companyList">
+          <div class="list-company" (click)="onCompanySelect(company.companyId)" [class.selected]="selectedCompanyId === company.companyId">
+            <div class="label">{{ company.title }}</div>
+            <img *ngIf="selectedCompanyId === company.companyId" class="icon" src="https://c.animaapp.com/QvgX1ppq/img/check-round-fill.svg" />
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="list-item" (click)="toggleCompanyList()">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+        <div class="label">Companies</div>
+        <img class="arrow-drop-down" src="https://c.animaapp.com/QvgX1ppq/img/arrow-drop-down.svg" />
+      </div>
+      <div class="quota">
+        <div class="icon" src="https://c.animaapp.com/QvgX1ppq/img/cloud-alt.svg"></div>
+        <div class="label">Storage(40 GB of 100GB Used)</div>
+      </div>
+      <div class="profile">
+        <img class="avatar" src="https://cdn.builder.io/api/v1/image/assets/TEMP/384ef0b64832034cbb5cbefdffd4c013404fa473d567a5b37e0ca6b9943cc828?"/>
+        <div class="user-info">
+          <div class="name">{{ loggedInUserData.firstName }} {{ loggedInUserData.lastName }}</div>
+          <div class="title">{{ loggedInUserCompanyData?.role }}</div>
+        </div>
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" />
+      </div>
+    </div>
+  </div>
+  <div class="main-content">
+    <div class="top-bar">
+      <div class="document-tab" (click)="onTopBarItemSelected('Documents')" [class.selected]="selectedTopBarOption === 'Documents'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/file-dock.svg" />
+        <div class="text-wrapper">Documents</div>
+      </div>
+      <div class="company-tab" (click)="onTopBarItemSelected('Company')" [class.selected]="selectedTopBarOption === 'Company'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+        <div class="text-wrapper">Company</div>
+      </div>
+      <div class="team-tab" (click)="onTopBarItemSelected('Teams')" [class.selected]="selectedTopBarOption === 'Teams'">
+        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-8.svg" />
+        <div class="text-wrapper">Teams</div>
+      </div>
+      <div class="right-options">
+        <div  *ngIf="loggedInUserData?.userTypeId === 1" class="support-button-tab" (click)="onTopBarItemSelected('Support')" [class.selected]="selectedTopBarOption === 'Support'">
+          <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-7.svg" />
+          <div class="text-wrapper">API Index</div>
+        </div>
+        <div class="logout-tab" (click)="onTopBarItemSelected('Logout')">
+          <img class="icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/082f901d198067e7b1d10efc45e21831a4e2fd49fc0280815261e0e676cdbad1?"/>
+                <div class="text-wrapper">Logout</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-container">
+      <img class="user-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/384ef0b64832034cbb5cbefdffd4c013404fa473d567a5b37e0ca6b9943cc828?"/>
+      <input class="input" type="text" placeholder=" Username" [(ngModel)]="username"/>
+      <input class="input" type="text" placeholder=" First Name" [(ngModel)]="firstName"/>
+      <input class="input" type="text" placeholder=" Last Name" [(ngModel)]="lastName"/>
+      <input class="input" type="text" placeholder=" Email" [(ngModel)]="email"/>
+      <input class="input" type="text" placeholder=" Password" [(ngModel)]="password"/>
+      <button class="update-button" (click)="updateUser()">
+        <img class="update-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/a27b3efd19e316e84e5cd99f3f1d78c2e6288502c008d24f88260b5ea4c9e45e?" /> Update
+      </button>
+      <button class="delete-button" (click)="deleteUser()">
+        <img class="delete-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/f4ac8bb5bbc1d241f2601fe2ee7be3d00f942935989c7c71d3847ea5083f8735?" /> Delete
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
