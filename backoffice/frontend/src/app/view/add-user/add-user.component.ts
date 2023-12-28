@@ -1,0 +1,198 @@
+import { Component, OnInit } from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {first, noop} from 'rxjs';
+import { CompanyData } from '../../model/CompanyData';
+import { UserData } from '../../model/UserData';
+import { FolderData } from '../../model/FolderData';
+import { TagData } from '../../model/TagData';
+import { DocumentData } from '../../model/DocumentData';
+import { CompanyService } from '../../services/Company.service';
+import { FolderService } from '../../services/Folder.service';
+import { DocumentService } from '../../services/Document.service';
+import { TagService } from '../../services/Tag.service';
+import { TagAssociationService } from '../../services/TagAssociation.service';
+import { AuthenticationService } from '../../services/authentication.service';
+import {UserCompanyData} from "../../model/UserCompanyData";
+import {UserCompanyService} from "../../services/UserCompany.service";
+import {UserService} from "../../services/User.service";
+
+@Component({
+    selector: 'fqc-home',
+    templateUrl: './add-user.component.html',
+    styleUrls: ['./add-user.component.less']
+})
+export class AddUserComponent {
+  // Properties related to companies
+  selectedCompanyId: number;
+  companyList: CompanyData[];
+  showCompanyList: boolean = false;
+
+  // User data and UI state
+  loggedInUserData: UserData;
+  loggedInUserCompanyData: UserCompanyData;
+  selectedItem: string;
+  selectedTopBarOption: string;
+
+
+  selectedUserId: number;
+  userList: UserData[] = [];
+  role: string;
+
+  constructor(
+    private readonly companyService: CompanyService,
+    private readonly userService : UserService,
+    private readonly userCompanyService: UserCompanyService,
+    private readonly authenticationService: AuthenticationService,
+    private readonly router: Router,
+    private readonly route: ActivatedRoute
+  ) { }
+
+  ngOnInit(): void {
+    this.refreshCompaniesList();
+
+    this.route.queryParams.subscribe(params => {
+      this.selectedCompanyId = +params['companyId'];
+      this.selectedItem = params['selectedItem'];
+      this.selectedTopBarOption = params['selectedTopBarOption'];
+    });
+
+    this.refreshLoggedInUser();
+    this.fetchUserRoleInCompany();
+    this.refreshUserList();
+
+
+  }
+
+  private refreshCompaniesList(): void {
+    this.companyService
+      .listUserEnrolledCompanies()
+      .pipe(first())
+      .subscribe((result: CompanyData[]) => {
+        this.companyList = result;
+      });
+  }
+
+  private refreshUserList(): void {
+    this.userService
+        .listEnabledUsers()
+        .pipe(first())
+        .subscribe((result: UserData[]) => {
+          this.userList = result;
+        });
+  }
+
+  private refreshLoggedInUser(): void {
+    this.loggedInUserData = this.authenticationService.getUserData();
+  }
+
+  private fetchUserRoleInCompany(): void {
+    this.userCompanyService
+        .getUserRoleInCompany(this.loggedInUserData.userId, this.selectedCompanyId)
+        .pipe(first())
+        .subscribe(
+            (userCompanyData: UserCompanyData) => {
+              this.loggedInUserCompanyData = userCompanyData;
+            },
+            (error) => {
+              console.error('Error fetching user role:', error);
+            }
+        );
+  }
+
+  toggleCompanyList(): void {
+    this.showCompanyList = !this.showCompanyList;
+  }
+
+  onItemSelected(item: string): void {
+    if (item === 'Overview' || item === 'Trash' || item === 'Shared') {
+    }
+
+    this.selectedItem = item;
+  }
+
+  onTopBarItemSelected(item: string): void {
+    this.selectedTopBarOption = item;
+
+    switch (item) {
+      case 'Documents':
+        this.router.navigate(['app', 'root-view'], {
+          queryParams: {
+            companyId: this.selectedCompanyId,
+            selectedItem: this.selectedItem,
+            selectedTopBarOption: this.selectedTopBarOption,
+          },
+        }).then(() => noop());
+        break;
+      case 'Company':
+        if (this.selectedCompanyId) {
+          this.router.navigate(['app', 'Company', 'details'], {
+            queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+            },
+          }).then(() => noop());
+        } else {
+          alert('Please select a company before navigating to Company details.');
+        }
+        break;
+      case 'Teams':
+        if (this.selectedCompanyId) {
+          this.router.navigate(['app', 'Company', 'employees'], {
+            queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+            },
+          }).then(() => noop());
+        } else {
+          alert('Please select a company before navigating to Teams.');
+        }
+        break;
+      case 'Support':
+        this.router.navigate(['app', 'api-index']).then(() => noop());
+        break;
+      case 'Logout':
+        this.router.navigate(['logout']).then(() => noop());
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  onCompanySelect(selectedCompanyId: number) {
+    this.selectedCompanyId = selectedCompanyId;
+
+      this.router.navigate(['app', 'root-view'], {
+          queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+          },
+      }).then(() => noop());
+  }
+
+  onUserSelected(selectedUserId: number) {
+    this.selectedUserId = selectedUserId;
+  }
+
+  addUser(): void {
+    const userIdNumber: number = +this.selectedUserId;
+
+    // Ensure that this.selectedUserId is set appropriately before calling the service
+    this.userCompanyService.createUserCompany(this.role, userIdNumber, this.selectedCompanyId)
+        .pipe(first())
+        .subscribe((result: UserCompanyData) => {
+          if (result) {
+            this.router.navigate(['app', 'Company', 'employees'], {
+              queryParams: {
+                companyId: this.selectedCompanyId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+              },
+            }).then(() => noop());
+          }
+        });
+  }
+}

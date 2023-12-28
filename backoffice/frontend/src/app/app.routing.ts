@@ -69,6 +69,7 @@ import {CompanyDetailsComponent} from "./view/company-details/company-details.co
 import {UserDetailsComponent} from "./view/user-details/user-details.component";
 import {RegisterComponent} from "./view/register/register.component";
 import {CompanyEmployeesComponent} from "./view/company-employees/company-employees.component";
+import {AddUserComponent} from "./view/add-user/add-user.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -405,7 +406,13 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: CompanyEmployeesComponent
-  }
+  },
+  {
+    path: 'User/add',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: AddUserComponent
+  },
 ];
 
 export const routes: Routes = [

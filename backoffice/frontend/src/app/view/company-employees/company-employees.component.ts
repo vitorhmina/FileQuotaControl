@@ -157,6 +157,7 @@ export class CompanyEmployeesComponent {
 
     onCompanySelect(selectedCompanyId: number) {
         this.selectedCompanyId = selectedCompanyId;
+        this.selectedTopBarOption = 'Documents'
 
         this.router.navigate(['app', 'root-view'], {
             queryParams: {
@@ -234,5 +235,15 @@ export class CompanyEmployeesComponent {
 
     onSettings() {
       this.router.navigate(['app', 'User', 'details']).then(() => noop());
+    }
+
+    onAddUser() {
+        this.router.navigate(['app', 'User', 'add'], {
+            queryParams: {
+                companyId: this.selectedCompanyId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+            },
+        }).then(() => noop());
     }
 }

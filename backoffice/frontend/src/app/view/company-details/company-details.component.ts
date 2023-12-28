@@ -164,7 +164,15 @@ export class CompanyDetailsComponent {
   onCompanySelect(selectedCompanyId: number) {
     this.selectedCompanyId = selectedCompanyId;
 
-    this.fetchUserRoleInCompany();
+    this.selectedTopBarOption = 'Documents'
+
+    this.router.navigate(['app', 'root-view'], {
+      queryParams: {
+        companyId: this.selectedCompanyId,
+        selectedItem: this.selectedItem,
+        selectedTopBarOption: this.selectedTopBarOption,
+      },
+    }).then(() => noop());
   }
 
   updateCompany(): void {

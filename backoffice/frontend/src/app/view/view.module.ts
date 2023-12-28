@@ -73,6 +73,7 @@ import {CompanyDetailsComponent} from "./company-details/company-details.compone
 import {UserDetailsComponent} from "./user-details/user-details.component";
 import {RegisterComponent} from "./register/register.component";
 import {CompanyEmployeesComponent} from "./company-employees/company-employees.component";
+import {AddUserComponent} from "./add-user/add-user.component";
 
 @NgModule({
   imports: [
@@ -142,6 +143,7 @@ import {CompanyEmployeesComponent} from "./company-employees/company-employees.c
     LoginComponent,
     RegisterComponent,
     CompanyEmployeesComponent,
+    AddUserComponent,
     LogoutComponent
   ]
 })
