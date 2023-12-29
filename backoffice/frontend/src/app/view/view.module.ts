@@ -80,6 +80,9 @@ import {RecyclingFolderViewComponent} from "./recycling-folder-view/recycling-fo
 import {ArchiveViewComponent} from "./archive-view/archive-view.component";
 import {ArchiveFolderViewComponent} from "./archive-folder-view/archive-folder-view.component";
 import {UserListComponent} from "./user-list/user-list.component";
+import {AdminCreateUserComponent} from "./admin-create-user/admin-create-user.component";
+import {CompanyListComponent} from "./company-list/company-list.component";
+import {AdminCreateCompanyComponent} from "./admin-create-company/admin-create-company.component";
 
 @NgModule({
   imports: [
@@ -156,6 +159,9 @@ import {UserListComponent} from "./user-list/user-list.component";
     ArchiveViewComponent,
     ArchiveFolderViewComponent,
     UserListComponent,
+    AdminCreateUserComponent,
+    AdminCreateCompanyComponent,
+    CompanyListComponent,
     LogoutComponent
   ]
 })

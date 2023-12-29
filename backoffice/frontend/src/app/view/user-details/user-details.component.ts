@@ -134,7 +134,6 @@ export class UserDetailsComponent {
         }
         break;
       case 'AdminOption':
-        if (this.selectedCompanyId) {
           this.router.navigate(['app', 'company-list'], {
             queryParams: {
               companyId: this.selectedCompanyId,
@@ -142,12 +141,8 @@ export class UserDetailsComponent {
               selectedTopBarOption: this.selectedTopBarOption,
             },
           }).then(() => noop());
-        } else {
-          alert('Please select a company before navigating to Companies Management.');
-        }
         break;
       case 'ManagerOption':
-        if (this.selectedCompanyId) {
           this.router.navigate(['app', 'user-list'], {
             queryParams: {
               companyId: this.selectedCompanyId,
@@ -155,9 +150,6 @@ export class UserDetailsComponent {
               selectedTopBarOption: this.selectedTopBarOption,
             },
           }).then(() => noop());
-        } else {
-          alert('Please select a company before navigating to User Management.');
-        }
         break;
       default:
         break;

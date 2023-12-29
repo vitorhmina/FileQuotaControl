@@ -76,6 +76,9 @@ import {RecyclingFolderViewComponent} from "./view/recycling-folder-view/recycli
 import {ArchiveFolderViewComponent} from "./view/archive-folder-view/archive-folder-view.component";
 import {ArchiveViewComponent} from "./view/archive-view/archive-view.component";
 import {UserListComponent} from "./view/user-list/user-list.component";
+import {AdminCreateUserComponent} from "./view/admin-create-user/admin-create-user.component";
+import {CompanyListComponent} from "./view/company-list/company-list.component";
+import {AdminCreateCompanyComponent} from "./view/admin-create-company/admin-create-company.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -454,6 +457,24 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: ArchiveFolderViewComponent
+  },
+  {
+    path: 'admin-create-user',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: AdminCreateUserComponent
+  },
+  {
+    path: 'admin-create-company',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: AdminCreateCompanyComponent
+  },
+  {
+    path: 'company-list',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: CompanyListComponent
   },
 ];
 

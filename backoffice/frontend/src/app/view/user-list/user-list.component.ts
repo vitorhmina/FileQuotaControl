@@ -300,7 +300,7 @@ export class UserListComponent {
     }
 
     onAddUser() {
-        this.router.navigate(['app', 'User', 'create'], {
+        this.router.navigate(['app', 'admin-create-user'], {
             queryParams: {
                 companyId: this.selectedCompanyId,
                 selectedItem: this.selectedItem,
