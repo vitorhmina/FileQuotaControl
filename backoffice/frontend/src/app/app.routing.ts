@@ -75,6 +75,7 @@ import {RootFolderViewComponent} from "./view/root-folder-view/root-folder-view.
 import {RecyclingFolderViewComponent} from "./view/recycling-folder-view/recycling-folder-view.component";
 import {ArchiveFolderViewComponent} from "./view/archive-folder-view/archive-folder-view.component";
 import {ArchiveViewComponent} from "./view/archive-view/archive-view.component";
+import {UserListComponent} from "./view/user-list/user-list.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -417,6 +418,12 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: AddUserComponent
+  },
+  {
+    path: 'user-list',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UserListComponent
   },
   {
     path: 'recycling-view',

@@ -66,6 +66,17 @@ export class UserService {
     return this.http.put<UserData>(`${Settings.API_URL}/user/update/${userId}`, updatedUser);
   }
 
+  updateUserAdmin(userId: number, newUsername: string, newFirstName: string, newLastName: string, newEmail: string): Observable<UserData> {
+    const updatedUser = {
+      newUsername: newUsername,
+      newFirstName: newFirstName,
+      newLastName: newLastName,
+      newEmail: newEmail
+    };
+
+    return this.http.put<UserData>(`${Settings.API_URL}/user/update/${userId}`, updatedUser);
+  }
+
   // Delete a User
   deleteUser(userId: number): Observable<void> {
     return this.http.delete<void>(`${Settings.API_URL}/user/delete/${userId}`);

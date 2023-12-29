@@ -149,15 +149,19 @@ class UserService {
             throw new IllegalArgumentException("User with id $userId does not exist")
         }
 
-        // Encode the password
-        String encodedPassword = passwordEncoder.encode(password)
-
         // Update the user
         user.username = userData.username
         user.firstName = userData.firstName
         user.lastName = userData.lastName
         user.email = userData.email
-        user.password = encodedPassword
+
+        // Check if the password is provided
+        if (password != null) {
+            // Encode the password
+            String encodedPassword = passwordEncoder.encode(password)
+            user.password = encodedPassword
+        }
+
         user.save(flush: true)
 
         // Return the updated UserData

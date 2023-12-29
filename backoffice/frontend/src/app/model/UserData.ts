@@ -5,6 +5,7 @@ export interface UserData {
   lastName: string;
   email: string;
   password: string;
+  enabled: boolean;
   token: string;
   userType: string;
   userTypeId: number;

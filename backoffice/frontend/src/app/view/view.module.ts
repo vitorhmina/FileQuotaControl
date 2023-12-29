@@ -79,6 +79,7 @@ import {RootFolderViewComponent} from "./root-folder-view/root-folder-view.compo
 import {RecyclingFolderViewComponent} from "./recycling-folder-view/recycling-folder-view.component";
 import {ArchiveViewComponent} from "./archive-view/archive-view.component";
 import {ArchiveFolderViewComponent} from "./archive-folder-view/archive-folder-view.component";
+import {UserListComponent} from "./user-list/user-list.component";
 
 @NgModule({
   imports: [
@@ -154,6 +155,7 @@ import {ArchiveFolderViewComponent} from "./archive-folder-view/archive-folder-v
     RecyclingFolderViewComponent,
     ArchiveViewComponent,
     ArchiveFolderViewComponent,
+    UserListComponent,
     LogoutComponent
   ]
 })

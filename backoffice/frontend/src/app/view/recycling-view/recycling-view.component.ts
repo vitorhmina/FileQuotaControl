@@ -151,6 +151,24 @@ export class RecyclingViewComponent {
                     alert('Please select a company before navigating to Archive.');
                 }
                 break;
+            case 'AdminOption':
+                    this.router.navigate(['app', 'company-list'], {
+                        queryParams: {
+                            companyId: this.selectedCompanyId,
+                            selectedItem: this.selectedItem,
+                            selectedTopBarOption: this.selectedTopBarOption,
+                        },
+                    }).then(() => noop());
+                break;
+            case 'ManagerOption':
+                    this.router.navigate(['app', 'user-list'], {
+                        queryParams: {
+                            companyId: this.selectedCompanyId,
+                            selectedItem: this.selectedItem,
+                            selectedTopBarOption: this.selectedTopBarOption,
+                        },
+                    }).then(() => noop());
+                break;
             default:
                 break;
         }
