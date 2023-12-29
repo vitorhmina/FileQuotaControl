@@ -233,17 +233,27 @@ class DocumentService {
             throw new RuntimeException("Document not found");
         }
 
-        // Retrieve the list of tag associations related to the document
-        List<TagAssociation> tagAssociations = TagAssociation.findAllByDocument(document)
-
-        // Delete each tag association
-        tagAssociations.each { tagAssociation ->
-            tagAssociation.delete()
-        }
-
         // Update the status of the document to "DELETED"
         document.status = 'DELETED'
         document.save()
+    }
+
+    // Service method to archive a Document by updating its status
+    void archiveDocument(Long documentId) {
+        // Log a message indicating the service operation
+        log.info("[archiveDocument] Service To Archive Document with ID: " + documentId);
+
+        // Retrieve the Document instance with the given ID from the database
+        Document document = Document.get(documentId);
+
+        // Check if the retrieved Document instance is null and throw an exception if it is
+        if (document == null) {
+            throw new RuntimeException("Document not found");
+        }
+
+        // Update the status of the document to "ARCHIVED"
+        document.setStatus('ARCHIVED');
+        document.save();
     }
 
     // A private method to build DocumentData from Document

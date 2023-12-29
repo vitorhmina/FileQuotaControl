@@ -104,10 +104,51 @@ export class AddUserComponent {
   }
 
   onItemSelected(item: string): void {
-    if (item === 'Overview' || item === 'Trash' || item === 'Shared') {
-    }
-
     this.selectedItem = item;
+
+    switch (item) {
+      case 'Overview':
+        if (this.selectedCompanyId) {
+          this.router.navigate(['app', 'root-view'], {
+            queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+            },
+          }).then(() => noop());
+        } else {
+          alert('Please select a company before navigating to Overview.');
+        }
+        break;
+      case 'Recycling':
+        if (this.selectedCompanyId) {
+          this.router.navigate(['app', 'recycling-view'], {
+            queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+            },
+          }).then(() => noop());
+        } else {
+          alert('Please select a company before navigating to Recycling.');
+        }
+        break;
+      case 'Archive':
+        if (this.selectedCompanyId) {
+          this.router.navigate(['app', 'archive-view'], {
+            queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+            },
+          }).then(() => noop());
+        } else {
+          alert('Please select a company before navigating to Archive.');
+        }
+        break;
+      default:
+        break;
+    }
   }
 
   onTopBarItemSelected(item: string): void {

@@ -60,6 +60,7 @@ class UrlMappings {
 		put "/folder/update/$folderId"(controller: 'folder', action: 'updateFolderName')
 		put "/folder/move/$folderId"(controller: 'folder', action: 'moveFolder')
 		delete "/folder/delete/$folderId"(controller: 'folder', action: 'deleteFolder')
+		put "/folder/archive/$folderId"(controller: 'folder', action: 'archiveFolder')
 
 		post "/document/create"(controller: 'document', action: 'createDocument')
 		get "/document/get/$documentId"(controller: 'document', action: 'getDocumentById')
@@ -69,13 +70,24 @@ class UrlMappings {
 		put "/document/update/$documentId"(controller: 'document', action: 'updateDocument')
 		put "/document/move/$documentId"(controller: 'document', action: 'moveDocument')
 		delete "/document/delete/$documentId"(controller: 'document', action: 'deleteDocument')
+		put "/document/archive/$documentId"(controller: 'document', action: 'archiveDocument')
 
 		post "/linkable/documentLink"(controller: 'linkable', action: 'generateDocumentLink')
 		post "/linkable/folderLink"(controller: 'linkable', action: 'generateFolderLink')
 		get "/linkable/listFolder/$folderId"(controller: 'linkable', action: 'listFolderLinks')
 		get "/linkable/list/$documentId"(controller: 'linkable', action: 'listDocumentLinks')
+		get "/linkable/download/$publicLink"(controller: 'linkable', actions: 'downloadLinkable')
 
-		get "/linkable/download/$publicLink"(controller: 'linkable', action: 'downloadLinkable')
+		get "/deletedItem/listDeletedFolders/$companyId"(controller: 'deletedItem', action: 'listDeletedFoldersWithActiveFolder')
+		get "/deletedItem/listDeletedDocuments/$companyId"(controller: 'deletedItem', action: 'listDeletedDocumentsWithActiveFolder')
+		get "/deletedItem/listDeletedFoldersByFolder/$folderId"(controller: 'deletedItem', action: 'listDeletedFoldersByFolder')
+		get "/deletedItem/listDeletedDocumentsByFolder/$folderId"(controller: 'deletedItem', action: 'listDeletedDocumentsByFolder')
+		put "/deletedItem/restoreDeletedFolder/$folderId"(controller: 'deletedItem', action: 'restoreFolderToActive')
+		put "/deletedItem/restoreDeletedDocument/$documentId"(controller: 'deletedItem', action: 'restoreDocumentToActive')
 
+		get "/archivedItem/listArchivedFolders/$companyId"(controller: 'archivedItem', action: 'listArchivedFoldersWithActiveFolder')
+		get "/archivedItem/listArchivedDocuments/$companyId"(controller: 'archivedItem', action: 'listArchivedDocumentsWithActiveFolder')
+		get "/archivedItem/listArchivedFoldersByFolder/$folderId"(controller: 'archivedItem', action: 'listArchivedFoldersByFolder')
+		get "/archivedItem/listArchivedDocumentsByFolder/$folderId"(controller: 'archivedItem', action: 'listArchivedDocumentsByFolder')
 	}
 }

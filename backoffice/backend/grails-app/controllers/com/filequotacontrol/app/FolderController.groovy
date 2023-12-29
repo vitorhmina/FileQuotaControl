@@ -170,4 +170,21 @@ class FolderController {
         // Respond with success
         render([message: "Folder deleted successfully"] as JSON)
     }
+
+    /**
+     * Controller method to archive a Folder by updating its status.
+     * Path parameter: 'folderId'.
+     * Responds with a success message upon archiving.
+     */
+    def archiveFolder() {
+        Long folderId = params.folderId as Long
+
+        log.info("[archiveFolder] Controller method called with folderId: $folderId")
+
+        // Call the FolderService to archive the folder
+        FolderData folderData = folderService.archiveFolder(folderId)
+
+        // Respond with success
+        render([message: "Folder archived successfully"] as JSON)
+    }
 }

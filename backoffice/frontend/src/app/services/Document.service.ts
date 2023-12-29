@@ -13,7 +13,6 @@ export class DocumentService {
 
   constructor(private readonly http: HttpClient) {}
 
-
   createDocument(name: string, description: string, folderId: number, file: File): Observable<DocumentData> {
     const formData = new FormData();
     formData.append('name', name);
@@ -49,8 +48,20 @@ export class DocumentService {
       return this.http.get<DocumentData[]>(`${Settings.API_URL}/document/list/${folderId}`);
   }
 
-  listFolderDeletedDocuments(folderId: number): Observable<DocumentData[]> {
-      return this.http.get<DocumentData[]>(`${Settings.API_URL}/document/listDeleted/${folderId}`);
+  listCompanyDeletedDocuments(companyId: number): Observable<DocumentData[]> {
+    return this.http.get<DocumentData[]>(`${Settings.API_URL}/deletedItem/listDeletedDocuments/${companyId}`);
+  }
+
+  listDeletedDocumentsByFolder(folderId: number): Observable<DocumentData[]> {
+    return this.http.get<DocumentData[]>(`${Settings.API_URL}/deletedItem/listDeletedDocumentsByFolder/${folderId}`);
+  }
+
+  listCompanyArchivedDocuments(companyId: number): Observable<DocumentData[]> {
+    return this.http.get<DocumentData[]>(`${Settings.API_URL}/archivedItem/listArchivedDocuments/${companyId}`);
+  }
+
+  listArchivedDocumentsByFolder(folderId: number): Observable<DocumentData[]> {
+    return this.http.get<DocumentData[]>(`${Settings.API_URL}/archivedItem/listArchivedDocumentsByFolder/${folderId}`);
   }
 
   updateDocument(documentId: number, newName: string, newDescription: string): Observable<DocumentData> {
@@ -65,7 +76,16 @@ export class DocumentService {
       newFolderId: newFolderId
     });
   }
+
   deleteDocument(documentId: number): Observable<void> {
       return this.http.delete<void>(`${Settings.API_URL}/document/delete/${documentId}`);
+  }
+
+  archiveDocument(documentId: number): Observable<void> {
+    return this.http.put<void>(`${Settings.API_URL}/document/archive/${documentId}`, {});
+  }
+
+  restoreDeletedDocument(documentId: number): Observable<DocumentData> {
+    return this.http.put<DocumentData>(`${Settings.API_URL}/deletedItem/restoreDeletedDocument/${documentId}`, {});
   }
 }

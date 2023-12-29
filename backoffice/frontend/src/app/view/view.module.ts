@@ -74,6 +74,11 @@ import {UserDetailsComponent} from "./user-details/user-details.component";
 import {RegisterComponent} from "./register/register.component";
 import {CompanyEmployeesComponent} from "./company-employees/company-employees.component";
 import {AddUserComponent} from "./add-user/add-user.component";
+import {RecyclingViewComponent} from "./recycling-view/recycling-view.component";
+import {RootFolderViewComponent} from "./root-folder-view/root-folder-view.component";
+import {RecyclingFolderViewComponent} from "./recycling-folder-view/recycling-folder-view.component";
+import {ArchiveViewComponent} from "./archive-view/archive-view.component";
+import {ArchiveFolderViewComponent} from "./archive-folder-view/archive-folder-view.component";
 
 @NgModule({
   imports: [
@@ -144,6 +149,11 @@ import {AddUserComponent} from "./add-user/add-user.component";
     RegisterComponent,
     CompanyEmployeesComponent,
     AddUserComponent,
+    RecyclingViewComponent,
+    RootFolderViewComponent,
+    RecyclingFolderViewComponent,
+    ArchiveViewComponent,
+    ArchiveFolderViewComponent,
     LogoutComponent
   ]
 })

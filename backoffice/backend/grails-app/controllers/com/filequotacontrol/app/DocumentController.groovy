@@ -167,4 +167,21 @@ class DocumentController {
         // Respond with success
         render([message: "Document deleted successfully"] as JSON)
     }
+
+    /**
+     * Controller method to archive a Document by updating its status.
+     * Path parameter: 'documentId'.
+     * Responds with a success message upon archiving.
+     */
+    def archiveDocument() {
+        Long documentId = params.documentId as Long
+
+        log.info("[archiveDocument] Controller method called with documentId: $documentId")
+
+        // Call the DocumentService to archive the document
+        DocumentData documentData = documentService.archiveDocument(documentId)
+
+        // Respond with success
+        render([message: "Document archived successfully"] as JSON)
+    }
 }

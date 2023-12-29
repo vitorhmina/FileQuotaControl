@@ -70,6 +70,11 @@ import {UserDetailsComponent} from "./view/user-details/user-details.component";
 import {RegisterComponent} from "./view/register/register.component";
 import {CompanyEmployeesComponent} from "./view/company-employees/company-employees.component";
 import {AddUserComponent} from "./view/add-user/add-user.component";
+import {RecyclingViewComponent} from "./view/recycling-view/recycling-view.component";
+import {RootFolderViewComponent} from "./view/root-folder-view/root-folder-view.component";
+import {RecyclingFolderViewComponent} from "./view/recycling-folder-view/recycling-folder-view.component";
+import {ArchiveFolderViewComponent} from "./view/archive-folder-view/archive-folder-view.component";
+import {ArchiveViewComponent} from "./view/archive-view/archive-view.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -412,6 +417,36 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: AddUserComponent
+  },
+  {
+    path: 'recycling-view',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: RecyclingViewComponent
+  },
+  {
+    path: 'archive-view',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ArchiveViewComponent
+  },
+  {
+    path: 'root-folder-view',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: RootFolderViewComponent
+  },
+  {
+    path: 'recycling-folder-view',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: RecyclingFolderViewComponent
+  },
+  {
+    path: 'archive-folder-view',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: ArchiveFolderViewComponent
   },
 ];
 

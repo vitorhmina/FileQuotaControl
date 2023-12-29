@@ -59,7 +59,7 @@ export class ListFolderDeletedDocumentsComponent implements OnInit {
     // Check if a company is selected
     if (this.selectedFolderId) {
       this.documentService
-          .listFolderDeletedDocuments(this.selectedFolderId)
+          .listDeletedDocumentsByFolder(this.selectedFolderId)
           .pipe(first())
           .subscribe((result: DocumentData[]) => {
             this.documentList = result;

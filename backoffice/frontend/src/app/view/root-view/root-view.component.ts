@@ -25,7 +25,7 @@ export class RootViewComponent {
   // Properties related to companies
   selectedCompanyId: number;
   companyList: CompanyData[];
-  showCompanyList: boolean = false;
+  showCompanyList: boolean = true;
 
   // Properties related to folders
   selectedFolderId: number;
@@ -33,6 +33,7 @@ export class RootViewComponent {
   folderTagsMap: { [key: number]: TagData[] } = {};
 
   // Properties related to documents
+  selectedDocumentId: number;
   documentList: DocumentData[] = [];
   documentTagsMap: { [key: number]: TagData[] } = {};
 
@@ -69,6 +70,9 @@ export class RootViewComponent {
         this.selectedItem = params['selectedItem'];
         this.selectedTopBarOption = params['selectedTopBarOption'];
     });
+
+    this.selectedItem = 'Overview';
+    this.selectedTopBarOption = 'Documents';
 
     this.refreshFoldersAndTags();
     this.refreshLoggedInUser();
@@ -110,11 +114,45 @@ export class RootViewComponent {
     }
 
     onItemSelected(item: string): void {
-        if (item === 'Overview' || item === 'Trash' || item === 'Shared') {
-        }
-
         this.selectedItem = item;
-        // Add additional logic if needed when an item is selected
+
+        switch (item) {
+            case 'Overview':
+                if (this.selectedCompanyId) {
+                    this.refreshFoldersAndTags();
+                } else {
+                    alert('Please select a company before navigating to Documents.');
+                }
+                break;
+            case 'Recycling':
+                if (this.selectedCompanyId) {
+                    this.router.navigate(['app', 'recycling-view'], {
+                        queryParams: {
+                            companyId: this.selectedCompanyId,
+                            selectedItem: this.selectedItem,
+                            selectedTopBarOption: this.selectedTopBarOption,
+                        },
+                    }).then(() => noop());
+                } else {
+                    alert('Please select a company before navigating to Recycling.');
+                }
+                break;
+            case 'Archive':
+                if (this.selectedCompanyId) {
+                    this.router.navigate(['app', 'archive-view'], {
+                        queryParams: {
+                            companyId: this.selectedCompanyId,
+                            selectedItem: this.selectedItem,
+                            selectedTopBarOption: this.selectedTopBarOption,
+                        },
+                    }).then(() => noop());
+                } else {
+                    alert('Please select a company before navigating to Archive.');
+                }
+                break;
+            default:
+                break;
+        }
     }
 
     onTopBarItemSelected(item: string): void {
@@ -182,115 +220,74 @@ export class RootViewComponent {
         this.refreshFoldersAndTags();
     }
 
-    private refreshFoldersAndTags(): void {
-        if (this.selectedCompanyId) {
-            this.folderService
-                .listFoldersInsideRootFolder(this.selectedCompanyId)
+  private refreshFoldersAndTags(): void {
+    if (this.selectedCompanyId) {
+      // Fetch folders inside the root folder
+      this.folderService
+        .listFoldersInsideRootFolder(this.selectedCompanyId)
+        .pipe(first())
+        .subscribe((foldersResult: FolderData[]) => {
+          this.folderList = foldersResult;
+
+          // Check if there are folders
+          if (this.folderList && this.folderList.length > 0) {
+            // Iterate through each folder
+            this.folderList.forEach(folder => {
+              // Fetch tags for the current folder
+              this.tagService
+                .listFolderTags(folder.folderId)
                 .pipe(first())
-                .subscribe((foldersResult: FolderData[]) => {
-                    this.folderList = foldersResult;
+                .subscribe((folderTags: TagData[]) => {
+                  // Assign the tags to the folder in the map
+                  this.folderTagsMap[folder.folderId] = folderTags;
 
-                    // Check if there are folders
-                    if (this.folderList && this.folderList.length > 0) {
-                        // Iterate through each folder
-                        this.folderList.forEach(folder => {
-                            // Fetch tags for the current folder
-                            this.tagService
-                                .listFolderTags(folder.folderId)
-                                .pipe(first())
-                                .subscribe((folderTags: TagData[]) => {
-                                    // Assign the tags to the folder in the map
-                                    this.folderTagsMap[folder.folderId] = folderTags;
-
-                                    folder.creationDate = new Date(folder.creationDate).toLocaleDateString();
-                                });
-
-            // Fetch documents for the current folder
-            this.documentService
-                .listRootFolderDocuments(this.selectedCompanyId)
-                .pipe(first())
-                .subscribe((documentsResult: DocumentData[]) => {
-                    this.documentList = documentsResult;
-
-                    // Check if there are documents
-                    if (this.documentList && this.documentList.length > 0) {
-                        // Iterate through each document
-                        this.documentList.forEach(document => {
-                            // Fetch tags for the current document
-                            this.tagService
-                                .listDocumentTags(document.documentId)
-                                .pipe(first())
-                                .subscribe((documentTags: TagData[]) => {
-                                    // Assign the tags to the document in the map
-                                    this.documentTagsMap[document.documentId] = documentTags;
-
-                                    document.creationDate = new Date(document.creationDate).toLocaleDateString();
-                                });
-                        });
-                    }
+                  folder.creationDate = new Date(folder.creationDate).toLocaleDateString();
                 });
-                        });
-                    }
+            });
+          }
+
+          // Fetch documents outside the folder loop
+          this.documentService
+            .listRootFolderDocuments(this.selectedCompanyId)
+            .pipe(first())
+            .subscribe((documentsResult: DocumentData[]) => {
+              this.documentList = documentsResult;
+
+              // Check if there are documents
+              if (this.documentList && this.documentList.length > 0) {
+                // Iterate through each document
+                this.documentList.forEach(document => {
+                  // Fetch tags for the current document
+                  this.tagService
+                    .listDocumentTags(document.documentId)
+                    .pipe(first())
+                    .subscribe((documentTags: TagData[]) => {
+                      // Assign the tags to the document in the map
+                      this.documentTagsMap[document.documentId] = documentTags;
+
+                      document.creationDate = new Date(document.creationDate).toLocaleDateString();
+                    });
                 });
-        } else {
-            this.folderList = [];
-            this.folderTagsMap = {};
-            this.documentList = [];
-            this.documentTagsMap = {};
-        }
+              }
+            });
+        });
+    } else {
+      this.folderList = [];
+      this.folderTagsMap = {};
+      this.documentList = [];
+      this.documentTagsMap = {};
     }
+  }
 
-
-    onFolderClick(folderId: number): void {
-        // Fetch folders inside the clicked folder
-        this.folderService
-            .listFoldersInsideFolder(folderId)
-            .pipe(first())
-            .subscribe((folderResult: FolderData[]) => {
-                this.folderList = folderResult;
-
-                // Check if there are subfolders
-                if (this.folderList && this.folderList.length > 0) {
-                    // Iterate through each subfolder
-                    this.folderList.forEach(subfolder => {
-                        // Fetch tags for the current subfolder
-                        this.tagService
-                            .listFolderTags(subfolder.folderId)
-                            .pipe(first())
-                            .subscribe((tags: TagData[]) => {
-                                // Assign the tags to the subfolder in the map
-                                this.folderTagsMap[subfolder.folderId] = tags;
-
-                                subfolder.creationDate = new Date(subfolder.creationDate).toLocaleDateString();
-                            });
-                    });
-                }
-            });
-
-        // Fetch documents inside the clicked folder
-        this.documentService
-            .listFolderDocuments(folderId)
-            .pipe(first())
-            .subscribe((documentResult: DocumentData[]) => {
-                this.documentList = documentResult;
-
-                // Check if there are documents
-                if (this.documentList && this.documentList.length > 0) {
-                    // Iterate through each document
-                    this.documentList.forEach(document => {
-                        // Fetch tags for the current document
-                        this.tagService
-                            .listDocumentTags(document.documentId)
-                            .pipe(first())
-                            .subscribe((tags: TagData[]) => {
-                                // Assign the tags to the document in the map
-                                this.documentTagsMap[document.documentId] = tags;
-
-                                document.creationDate = new Date(document.creationDate).toLocaleDateString();
-                            });
-                    });
-                }
-            });
+  onFolderClick(folderId: number): void {
+        this.router.navigate(['app', 'root-folder-view'], {
+            queryParams: {
+                companyId: this.selectedCompanyId,
+                folderId: folderId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+            },
+        }).then(() => noop());
     }
 
     onFolderDelete(folderId: number): void {
@@ -375,55 +372,38 @@ export class RootViewComponent {
             .pipe(first())
             .subscribe(
                 (result: DocumentData) => {
-                    // Refresh documents and tags after the update is successful
-                    this.onFolderClick(this.selectedFolderId);
-
-                    // Optionally, you can perform any additional actions after successful update
+                this.refreshFoldersAndTags()
                 },
                 (error) => {
-                    // Handle error (show a message, log it, etc.)
                     console.error('Error updating document name:', error);
                 }
             );
-
-        // Disable edit mode after confirming
         this.disableEditMode();
     }
 
     onDocumentEditCancel(): void {
-        // Handle cancel logic here
-        // For example, you can reset the name input or perform any other actions needed
-
-        // Disable edit mode after canceling
         this.disableEditMode();
     }
 
     onDocumentDelete(documentId: number): void {
-        // Confirm deletion with the user (you can use a modal or a confirmation dialog)
         const confirmDelete = confirm('Are you sure you want to delete this document?');
 
         if (confirmDelete) {
-            // Call the document deletion service method
             this.documentService
                 .deleteDocument(documentId)
                 .pipe(first())
                 .subscribe(
                     () => {
-                        // Optionally, you can perform any additional actions after successful deletion
                         console.log('Document deleted successfully.');
-
-                        // Refresh documents and tags after deletion
-                        this.onFolderClick(this.selectedFolderId);
+                        this.refreshFoldersAndTags()
                     },
                     (error) => {
-                        // Handle error (show a message, log it, etc.)
                         console.error('Error deleting document:', error);
                     }
                 );
         }
     }
 
-    // Method to disable document edit mode
     disableEditModeDocument(): void {
         this.editModeDocument = null;
         this.editModeDocumentName = null;
@@ -434,25 +414,20 @@ export class RootViewComponent {
             .unassignTagFromFolder(tagId, folderId)
             .pipe(first())
             .subscribe(() => {
-                    // Optionally, you can perform additional actions after successful removal
                     console.log(`Tag with ID ${tagId} removed from folder with ID ${folderId}.`);
 
-                    // Refresh the folder tags after removal
                     this.refreshFolderTags(folderId);
                 },
                 (error) => {
-                    // Handle error (show a message, log it, etc.)
                     console.error('Error removing tag from folder:', error);
                 });
     }
 
     refreshFolderTags(folderId: number): void {
-        // Fetch tags for the current folder
         this.tagService
             .listFolderTags(folderId)
             .pipe(first())
             .subscribe((folderTags: TagData[]) => {
-                // Update the tags in the folderTagsMap
                 this.folderTagsMap[folderId] = folderTags;
             });
     }
@@ -462,25 +437,19 @@ export class RootViewComponent {
             .unassignTagFromDocument(tagId, documentId)
             .pipe(first())
             .subscribe(() => {
-                    // Optionally, you can perform additional actions after successful removal
                     console.log(`Tag with ID ${tagId} removed from document with ID ${documentId}.`);
-
-                    // Refresh the document tags after removal
                     this.refreshDocumentTags(documentId);
                 },
                 (error) => {
-                    // Handle error (show a message, log it, etc.)
                     console.error('Error removing tag from document:', error);
                 });
     }
 
     refreshDocumentTags(documentId: number): void {
-        // Fetch tags for the current document
         this.tagService
             .listDocumentTags(documentId)
             .pipe(first())
             .subscribe((documentTags: TagData[]) => {
-                // Update the tags in the documentTagsMap
                 this.documentTagsMap[documentId] = documentTags;
             });
     }
@@ -488,4 +457,42 @@ export class RootViewComponent {
     onSettings() {
       this.router.navigate(['app', 'User', 'details']).then(() => noop());
     }
+
+  onDocumentArchive(documentId: number): void {
+    const confirmArchive = confirm('Are you sure you want to archive this document?');
+
+    if (confirmArchive) {
+      this.documentService
+        .archiveDocument(documentId)
+        .pipe(first())
+        .subscribe(
+          () => {
+            console.log('Document archived successfully.');
+            this.refreshFoldersAndTags()
+          },
+          (error) => {
+            console.error('Error archiving document:', error);
+          }
+        );
+    }
+  }
+
+  onFolderArchive(folderId: number): void {
+    const confirmArchive = confirm('Are you sure you want to archive this folder?');
+
+    if (confirmArchive) {
+      this.folderService
+        .archiveFolder(folderId)
+        .pipe(first())
+        .subscribe(
+          () => {
+            console.log('Folder archived successfully.');
+            this.refreshFoldersAndTags()
+          },
+          (error) => {
+            console.error('Error archiving folder:', error);
+          }
+        );
+    }
+  }
 }

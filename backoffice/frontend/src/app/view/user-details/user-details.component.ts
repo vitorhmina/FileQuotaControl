@@ -91,11 +91,51 @@ export class UserDetailsComponent {
   }
 
   onItemSelected(item: string): void {
-    if (item === 'Overview' || item === 'Trash' || item === 'Shared') {
-    }
-
     this.selectedItem = item;
-    // Add additional logic if needed when an item is selected
+
+    switch (item) {
+      case 'Overview':
+        if (this.selectedCompanyId) {
+          this.router.navigate(['app', 'root-view'], {
+            queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+            },
+          }).then(() => noop());
+        } else {
+          alert('Please select a company before navigating to Overview.');
+        }
+        break;
+      case 'Recycling':
+        if (this.selectedCompanyId) {
+          this.router.navigate(['app', 'recycling-view'], {
+            queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+            },
+          }).then(() => noop());
+        } else {
+          alert('Please select a company before navigating to Recycling.');
+        }
+        break;
+      case 'Archive':
+        if (this.selectedCompanyId) {
+          this.router.navigate(['app', 'archive-view'], {
+            queryParams: {
+              companyId: this.selectedCompanyId,
+              selectedItem: this.selectedItem,
+              selectedTopBarOption: this.selectedTopBarOption,
+            },
+          }).then(() => noop());
+        } else {
+          alert('Please select a company before navigating to Archive.');
+        }
+        break;
+      default:
+        break;
+    }
   }
 
   onTopBarItemSelected(item: string): void {
@@ -143,7 +183,6 @@ export class UserDetailsComponent {
       case 'Logout':
         this.router.navigate(['logout']).then(() => noop());
         break;
-
       default:
         break;
     }
@@ -151,6 +190,8 @@ export class UserDetailsComponent {
 
   onCompanySelect(selectedCompanyId: number) {
     this.selectedCompanyId = selectedCompanyId;
+    this.selectedTopBarOption = 'Documents';
+    this.selectedItem = 'Overview';
 
       this.router.navigate(['app', 'root-view'], {
           queryParams: {
