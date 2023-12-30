@@ -87,6 +87,8 @@ import {FolderTagComponent} from "./folder-tag/folder-tag.component";
 import {DocumentTagComponent} from "./document-tag/document-tag.component";
 import {FolderLinkListComponent} from "./folder-link-list/folder-link-list.component";
 import {DocumentLinkListComponent} from "./document-link-list/document-link-list.component";
+import {AddFolderComponent} from "./add-folder/add-folder.component";
+import {AddDocumentComponent} from "./add-document/add-document.component";
 
 @NgModule({
   imports: [
@@ -170,6 +172,8 @@ import {DocumentLinkListComponent} from "./document-link-list/document-link-list
     DocumentTagComponent,
     FolderLinkListComponent,
     DocumentLinkListComponent,
+    AddFolderComponent,
+    AddDocumentComponent,
     LogoutComponent
   ]
 })

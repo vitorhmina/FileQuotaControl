@@ -83,6 +83,8 @@ import {FolderTagComponent} from "./view/folder-tag/folder-tag.component";
 import {DocumentTagComponent} from "./view/document-tag/document-tag.component";
 import {FolderLinkListComponent} from "./view/folder-link-list/folder-link-list.component";
 import {DocumentLinkListComponent} from "./view/document-link-list/document-link-list.component";
+import {AddFolderComponent} from "./view/add-folder/add-folder.component";
+import {AddDocumentComponent} from "./view/add-document/add-document.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -503,6 +505,18 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: CompanyListComponent
+  },
+  {
+    path: 'add-folder',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: AddFolderComponent
+  },
+  {
+    path: 'add-document',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: AddDocumentComponent
   },
 ];
 

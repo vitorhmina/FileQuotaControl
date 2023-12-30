@@ -28,7 +28,7 @@ export class CompanyEmployeesComponent {
   showCompanyList: boolean = false;
 
   // Properties related to folders
-  selectedUserCompanyId: number;
+  selectedFolderId: number;
   userCompanyList: UserCompanyData[] = [];
 
   // User data and UI state
@@ -45,6 +45,7 @@ export class CompanyEmployeesComponent {
   constructor(
     private readonly companyService: CompanyService,
     private readonly userCompanyService: UserCompanyService,
+    private readonly folderService : FolderService,
     private readonly authenticationService: AuthenticationService,
     private readonly router: Router,
     private readonly route: ActivatedRoute
@@ -304,5 +305,28 @@ export class CompanyEmployeesComponent {
                 selectedTopBarOption: this.selectedTopBarOption,
             },
         }).then(() => noop());
+    }
+
+    onDocumentAdd(): void {
+        this.folderService.getRootFolderById(this.selectedCompanyId)
+            .pipe(first())
+            .subscribe(
+                (folder: FolderData) => {
+                    this.selectedFolderId = folder.folderId;
+
+                    // Now that you have the selectedFolderId, navigate to the 'add-document' route
+                    this.router.navigate(['app', 'add-document'], {
+                        queryParams: {
+                            companyId: this.selectedCompanyId,
+                            folderId: this.selectedFolderId,
+                            selectedItem: this.selectedItem,
+                            selectedTopBarOption: this.selectedTopBarOption,
+                        },
+                    }).then(() => noop());
+                },
+                (error) => {
+                    console.error('Error fetching user details:', error);
+                }
+            );
     }
 }

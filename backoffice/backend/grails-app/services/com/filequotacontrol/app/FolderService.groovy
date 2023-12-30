@@ -98,6 +98,32 @@ class FolderService {
         return buildFolderData(folder);
     }
 
+    // Service method to get the root folder by companyId
+    FolderData getRootFolderByCompany(Long companyId) {
+        log.info("[getRootFolderByCompany] Service To Get Root Folder for Company ID: ${companyId}")
+
+        // Retrieve the company by ID
+        Company company = Company.get(companyId)
+
+        // Check if the company exists
+        if (company == null) {
+            log.error("Company with ID $companyId not found")
+            throw new RuntimeException("Company not found: $companyId")
+        }
+
+        // Retrieve the root folder for the specified company from the database
+        Folder rootFolder = Folder.findByCompanyAndFolderIsNullAndStatus(company, 'ACTIVE')
+
+        // Check if the root folder exists
+        if (rootFolder == null) {
+            log.error("Root folder not found for Company ID $companyId")
+            throw new RuntimeException("Root folder not found for Company ID: $companyId")
+        }
+
+        // Build and return FolderData for the root folder
+        return buildFolderData(rootFolder)
+    }
+
     // Service method to list active Folders by Company
     List<FolderData> listFoldersByCompany(Long companyId) {
         // Log a message indicating the service operation

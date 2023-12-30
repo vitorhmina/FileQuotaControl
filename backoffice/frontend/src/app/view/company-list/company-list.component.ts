@@ -43,11 +43,13 @@ export class CompanyListComponent {
   editedTitle: string;
   editedQuota: string;
 
+  selectedFolderId;
+
 
     constructor(
     private readonly companyService: CompanyService,
     private readonly userCompanyService: UserCompanyService,
-    private readonly userService: UserService,
+    private readonly folderService: FolderService,
     private readonly authenticationService: AuthenticationService,
     private readonly router: Router,
     private readonly route: ActivatedRoute

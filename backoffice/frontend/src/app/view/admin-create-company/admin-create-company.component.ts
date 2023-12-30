@@ -35,12 +35,13 @@ export class AdminCreateCompanyComponent {
   selectedItem: string;
   selectedTopBarOption: string;
 
+  selectedFolderId: number;
   title: string;
   quota: string;
 
   constructor(
     private readonly companyService: CompanyService,
-    private readonly userService : UserService,
+    private readonly folderService : FolderService,
     private readonly userTypeService: UserTypeService,
     private readonly authenticationService: AuthenticationService,
     private readonly router: Router,
@@ -218,4 +219,26 @@ export class AdminCreateCompanyComponent {
         });
   }
 
+  onDocumentAdd(): void {
+    this.folderService.getRootFolderById(this.selectedCompanyId)
+        .pipe(first())
+        .subscribe(
+            (folder: FolderData) => {
+              this.selectedFolderId = folder.folderId;
+
+              // Now that you have the selectedFolderId, navigate to the 'add-document' route
+              this.router.navigate(['app', 'add-document'], {
+                queryParams: {
+                  companyId: this.selectedCompanyId,
+                  folderId: this.selectedFolderId,
+                  selectedItem: this.selectedItem,
+                  selectedTopBarOption: this.selectedTopBarOption,
+                },
+              }).then(() => noop());
+            },
+            (error) => {
+              console.error('Error fetching user details:', error);
+            }
+        );
+  }
 }

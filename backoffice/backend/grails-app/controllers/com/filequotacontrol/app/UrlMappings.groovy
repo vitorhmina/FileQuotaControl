@@ -53,6 +53,7 @@ class UrlMappings {
 
 		post "/folder/create"(controller: 'folder', action: 'createFolder')
 		get "/folder/get/$folderId"(controller: 'folder', action: 'getFolderById')
+		get "/folder/getRoot/$companyId"(controller: 'folder', action: 'getRootFolderById')
 		get "/folder/list/$companyId"(controller: 'folder', action: 'listCompanyFolders')
 		get "/folder/listFolders/$folderId"(controller: 'folder', action: 'listFoldersInsideFolder')
 		get "/folder/listRootFolders/$companyId"(controller: 'folder', action: 'listFoldersInsideRootFolder')

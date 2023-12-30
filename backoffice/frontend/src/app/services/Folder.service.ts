@@ -17,7 +17,11 @@ export class FolderService {
     });
   }
   getFolderById(folderId: number): Observable<FolderData> {
-  return this.http.get<FolderData>(`${Settings.API_URL}/folder/get/${folderId}`);
+    return this.http.get<FolderData>(`${Settings.API_URL}/folder/get/${folderId}`);
+  }
+
+  getRootFolderById(companyId: number): Observable<FolderData> {
+     return this.http.get<FolderData>(`${Settings.API_URL}/folder/getRoot/${companyId}`);
   }
   listCompanyFolders(companyId: number): Observable<FolderData[]> {
     return this.http.get<FolderData[]>(`${Settings.API_URL}/folder/list/${companyId}`);

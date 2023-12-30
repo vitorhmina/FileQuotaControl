@@ -49,6 +49,23 @@ class FolderController {
     }
 
     /**
+     * Controller method to retrieve FolderData by ID.
+     * Path parameter: 'companyId'.
+     * Returns FolderData as JSON.
+     */
+    def getRootFolderById() {
+        Long companyId = params.companyId as Long
+
+        log.info("[getRootFolderById] Controller method called with folderId: $companyId")
+
+        // Call the FolderService to get FolderData by ID
+        FolderData folderData = folderService.getRootFolderByCompany(companyId)
+
+        // Render the FolderData as JSON
+        render(folderData as JSON)
+    }
+
+    /**
      * Controller method to retrieve a list of Folders for a specified company.
      * Path parameter: 'companyId'.
      * Returns a list of Folders as JSON.

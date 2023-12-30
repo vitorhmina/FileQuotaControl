@@ -557,4 +557,50 @@ export class RootViewComponent {
             },
         }).then(() => noop());
     }
+
+    onFolderAdd(): void {
+        this.folderService.getRootFolderById(this.selectedCompanyId)
+            .pipe(first())
+            .subscribe(
+                (folder: FolderData) => {
+                    this.selectedFolderId = folder.folderId;
+
+                     // Now that you have the selectedFolderId, navigate to the 'add-folder' route
+                     this.router.navigate(['app', 'add-folder'], {
+                         queryParams: {
+                             companyId: this.selectedCompanyId,
+                             folderId: this.selectedFolderId,
+                             selectedItem: this.selectedItem,
+                             selectedTopBarOption: this.selectedTopBarOption,
+                         },
+                     }).then(() => noop());
+                },
+                (error) => {
+                    console.error('Error fetching user details:', error);
+                }
+            );
+    }
+
+    onDocumentAdd(): void {
+        this.folderService.getRootFolderById(this.selectedCompanyId)
+            .pipe(first())
+            .subscribe(
+                (folder: FolderData) => {
+                    this.selectedFolderId = folder.folderId;
+
+                    // Now that you have the selectedFolderId, navigate to the 'add-document' route
+                    this.router.navigate(['app', 'add-document'], {
+                        queryParams: {
+                            companyId: this.selectedCompanyId,
+                            folderId: this.selectedFolderId,
+                            selectedItem: this.selectedItem,
+                            selectedTopBarOption: this.selectedTopBarOption,
+                        },
+                    }).then(() => noop());
+                },
+                (error) => {
+                    console.error('Error fetching user details:', error);
+                }
+            );
+    }
 }

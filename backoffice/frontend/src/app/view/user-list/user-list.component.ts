@@ -45,7 +45,7 @@ export class UserListComponent {
   editedFirstName: string;
   editedLastName: string;
   editedEmail: string;
-  editedPassword: string;
+  selectedFolderId: number;
 
 
     constructor(
@@ -54,6 +54,7 @@ export class UserListComponent {
     private readonly userService: UserService,
     private readonly authenticationService: AuthenticationService,
     private readonly router: Router,
+    private readonly folderService : FolderService,
     private readonly route: ActivatedRoute
   ) { }
 
@@ -308,4 +309,6 @@ export class UserListComponent {
             },
         }).then(() => noop());
     }
+
+
 }

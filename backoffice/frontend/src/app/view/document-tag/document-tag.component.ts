@@ -44,6 +44,8 @@ export class DocumentTagComponent {
   label: string;
   color: string;
 
+  selectedFolderId: number;
+
   constructor(
     private readonly companyService: CompanyService,
     private readonly tagService : TagService,
@@ -51,6 +53,7 @@ export class DocumentTagComponent {
     private readonly userCompanyService: UserCompanyService,
     private readonly documentService: DocumentService,
     private readonly authenticationService: AuthenticationService,
+    private readonly folderService : FolderService,
     private readonly router: Router,
     private readonly route: ActivatedRoute
   ) { }
@@ -303,5 +306,28 @@ export class DocumentTagComponent {
             }
           });
     }
+  }
+
+  onDocumentAdd(): void {
+    this.folderService.getRootFolderById(this.selectedCompanyId)
+        .pipe(first())
+        .subscribe(
+            (folder: FolderData) => {
+              this.selectedFolderId = folder.folderId;
+
+              // Now that you have the selectedFolderId, navigate to the 'add-document' route
+              this.router.navigate(['app', 'add-document'], {
+                queryParams: {
+                  companyId: this.selectedCompanyId,
+                  folderId: this.selectedFolderId,
+                  selectedItem: this.selectedItem,
+                  selectedTopBarOption: this.selectedTopBarOption,
+                },
+              }).then(() => noop());
+            },
+            (error) => {
+              console.error('Error fetching user details:', error);
+            }
+        );
   }
 }

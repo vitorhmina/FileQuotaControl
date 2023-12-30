@@ -555,4 +555,47 @@ export class RootFolderViewComponent {
             },
         }).then(() => noop());
     }
+
+    onFolderAdd(): void {
+        this.folderService.getRootFolderById(this.selectedCompanyId )
+            .pipe(first())
+            .subscribe(
+                (folder: FolderData) => {
+                    this.selectedFolderId = folder.folderId;
+                },
+                (error) => {
+                    console.error('Error fetching user details:', error);
+                }
+            );
+        this.router.navigate(['app', 'add-folder'], {
+            queryParams: {
+                companyId: this.selectedCompanyId,
+                folderId: this.selectedFolderId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+            },
+        }).then(() => noop());
+    }
+
+    onDocumentAdd(): void {
+
+        this.folderService.getRootFolderById(this.selectedCompanyId )
+            .pipe(first())
+            .subscribe(
+                (folder: FolderData) => {
+                    this.selectedFolderId = folder.folderId;
+                },
+                (error) => {
+                    console.error('Error fetching user details:', error);
+                }
+            );
+        this.router.navigate(['app', 'add-document'], {
+            queryParams: {
+                companyId: this.selectedCompanyId,
+                folderId: this.selectedFolderId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+            },
+        }).then(() => noop());
+    }
 }

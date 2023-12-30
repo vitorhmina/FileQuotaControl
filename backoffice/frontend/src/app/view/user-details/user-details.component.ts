@@ -38,11 +38,12 @@ export class UserDetailsComponent {
   lastName: string;
   email: string;
   password: string;
+  selectedFolderId: number;
 
   constructor(
     private readonly companyService: CompanyService,
     private readonly userService : UserService,
-    private readonly userCompanyService: UserCompanyService,
+    private readonly folderService: FolderService,
     private readonly authenticationService: AuthenticationService,
     private readonly router: Router,
     private readonly route: ActivatedRoute
