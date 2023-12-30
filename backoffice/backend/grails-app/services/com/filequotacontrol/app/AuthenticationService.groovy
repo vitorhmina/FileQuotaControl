@@ -61,11 +61,11 @@ class AuthenticationService {
 			user.tokenLimit = null
 			user.save(flush: true, failOnError: true)
 
-			// Set loggedInUser to null
-			loggedInUser = null
 		} else {
 			log.warn("[login] User With Token [$token] Was Not Found")
 		}
+
+		loggedInUser = null
 	}
 
 	public static User getLoggedInUser() {

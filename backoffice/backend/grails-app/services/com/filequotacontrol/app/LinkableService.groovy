@@ -128,18 +128,6 @@ class LinkableService {
         return linkableDataList
     }
 
-    // Service method to delete a Linkable
-    void deleteLinkable(Long linkableId) {
-        // Check if the tag exists
-        Linkable linkable = Linkable.get(linkableId)
-        if (linkable == null) {
-            throw new IllegalArgumentException("Linkable with id $linkableId does not exist")
-        }
-
-        // Delete the linkable
-        linkable.delete()
-    }
-
     // Service method to delete a Linkable by ID
     void deleteLinkableById(Long linkableId) {
         // Log a message indicating the service operation
