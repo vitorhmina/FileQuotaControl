@@ -2,6 +2,7 @@ package com.filequotacontrol.app
 
 import grails.io.IOUtils
 import groovy.util.logging.Slf4j
+import grails.gorm.transactions.Transactional
 import groovy.time.TimeCategory
 
 import java.nio.file.FileVisitResult
@@ -19,10 +20,9 @@ import java.nio.file.FileVisitOption
 import java.util.EnumSet
 
 @Slf4j("log")
+@Transactional
 class LinkableService {
 
-    FolderService folderService;
-    DocumentService documentService;
     LinkableService linkableService;
 
     LinkableData generateDocumentLink(Integer interval, Long documentId) {
@@ -134,6 +134,22 @@ class LinkableService {
         Linkable linkable = Linkable.get(linkableId)
         if (linkable == null) {
             throw new IllegalArgumentException("Linkable with id $linkableId does not exist")
+        }
+
+        // Delete the linkable
+        linkable.delete()
+    }
+
+    // Service method to delete a Linkable by ID
+    void deleteLinkableById(Long linkableId) {
+        // Log a message indicating the service operation
+        log.info("[deleteLinkableById] Service To Delete Linkable with ID: ${linkableId}")
+
+        // Check if the linkable with the specified ID exists
+        Linkable linkable = Linkable.get(linkableId)
+        if (linkable == null) {
+            log.error("Linkable with ID $linkableId not found")
+            throw new IllegalArgumentException("Linkable not found for ID: $linkableId")
         }
 
         // Delete the linkable

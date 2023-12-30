@@ -31,6 +31,10 @@ export class LinkableService {
     return this.http.get<LinkableData[]>(`${Settings.API_URL}/linkable/list/${documentId}`);
   }
 
+  deleteLink(linkableId: number): Observable<LinkableData[]> {
+    return this.http.get<LinkableData[]>(`${Settings.API_URL}/linkable/delete/${linkableId}`);
+  }
+
   downloadLinkable(publicLink: string): Observable<Blob> {
 
     return this.http.get(`${Settings.API_URL}/linkable/download/${publicLink}`, {

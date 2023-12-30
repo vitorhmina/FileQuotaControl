@@ -278,6 +278,8 @@ export class DocumentTagComponent {
         .deleteTag(tagId)
         .pipe(first())
         .subscribe(() => {
+              this.refreshTagList();
+
             },
             (error) => {
               console.error('Error deleting tag:', error);
@@ -297,8 +299,7 @@ export class DocumentTagComponent {
           .pipe(first())
           .subscribe((result: TagData) => {
             if (result) {
-              // Tag creation was successful; navigate to a success page or home page
-              this.router.navigate(['app', 'root-view']).then(() => noop());
+              this.refreshTagList();
             }
           });
     }

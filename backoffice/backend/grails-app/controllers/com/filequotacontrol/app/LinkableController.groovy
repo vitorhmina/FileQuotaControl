@@ -50,6 +50,19 @@ class LinkableController {
         render(links as JSON)
     }
 
+    // Controller method to delete a linkable by ID
+    def deleteLinkableById() {
+        Long linkableId = params.linkableId as Long
+
+        try {
+            linkableService.deleteLinkableById(linkableId)
+            render(status: 200, text: "Linkable with ID ${linkableId} deleted successfully")
+        } catch (Exception e) {
+            log.error("Error deleting linkable with ID ${linkableId}", e)
+            render(status: 500, text: "Error deleting linkable with ID ${linkableId}")
+        }
+    }
+
     // Controller method to download a folder or document based on the public link
     def downloadLinkable() {
         String publicLink = params.publicLink
@@ -58,6 +71,5 @@ class LinkableController {
 
         response.setHeader('Content-Disposition', "attachment; filename=${downloadedFile.name}")
         response.outputStream << downloadedFile.bytes
-
     }
 }

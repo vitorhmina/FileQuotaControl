@@ -452,4 +452,26 @@ export class RecyclingViewComponent {
     onSettings() {
         this.router.navigate(['app', 'User', 'details']).then(() => noop());
     }
+
+    onDocumentLinkClick(documentId: number): void {
+        this.router.navigate(['app', 'document-link-list'], {
+            queryParams: {
+                companyId: this.selectedCompanyId,
+                documentId: documentId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+            },
+        }).then(() => noop());
+    }
+
+    onFolderLinkClick(folderId: number): void {
+        this.router.navigate(['app', 'folder-link-list'], {
+            queryParams: {
+                companyId: this.selectedCompanyId,
+                folderId: folderId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+            },
+        }).then(() => noop());
+    }
 }

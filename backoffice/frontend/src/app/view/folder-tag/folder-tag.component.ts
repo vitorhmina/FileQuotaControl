@@ -297,8 +297,7 @@ export class FolderTagComponent {
           .pipe(first())
           .subscribe((result: TagData) => {
             if (result) {
-              // Tag creation was successful; navigate to a success page or home page
-              this.router.navigate(['app', 'root-view']).then(() => noop());
+              this.refreshTagList();
             }
           });
     }

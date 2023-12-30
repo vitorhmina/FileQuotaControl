@@ -13,7 +13,7 @@
     <option *ngFor="let document of documentList" [value]="document.documentId">{{ document.name }}</option>
   </select>
   <span>Link</span>
-  <select [(ngModel)]="selectedLinkableId" name="linkable">
+  <select [(ngModel)]="selectedPublicLink" name="linkable">
     <option *ngFor="let linkable of linkableList" [value]="linkable.publicLink">{{ linkable.publicLink }}</option>
   </select>
   <button (click)="onButtonClick()">Download</button>

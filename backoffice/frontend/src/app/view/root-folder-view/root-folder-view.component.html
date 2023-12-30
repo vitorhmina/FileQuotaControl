@@ -122,7 +122,7 @@
           <div class="icon-container">
           <div *ngIf="!editMode || editModeFolder !== folder; else confirmCancelIcons">
             <img class="edit-icon" src="https://c.animaapp.com/qYLqqDG2/img/edit.svg" (click)="enableEditMode(folder)" />
-            <img class="link-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg" />
+            <img class="link-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg" (click)="onFolderLinkClick(folder.folderId)" />
             <img class="archive-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/5872c94c18fd123810074d7218e47189eb8a1ca0a5f7c2bd4958061dbaf54661?" (click)="onFolderArchive(folder.folderId)" />
             <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onFolderDelete(folder.folderId)" />
           </div>
@@ -167,7 +167,7 @@
           <div class="icon-container">
             <div *ngIf="!editMode || editModeDocument !== document; else confirmCancelIcons">
               <img class="edit-icon" src="https://c.animaapp.com/qYLqqDG2/img/edit.svg" (click)="enableEditModeDocument(document)" />
-              <img class="link-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg"/>
+              <img class="link-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg" (click)="onDocumentLinkClick(document.documentId)"/>
               <img class="archive-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/5872c94c18fd123810074d7218e47189eb8a1ca0a5f7c2bd4958061dbaf54661?" (click)="onDocumentArchive(document.documentId)" />
               <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onDocumentDelete(document.documentId)" />
             </div>

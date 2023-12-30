@@ -22,7 +22,7 @@ export class DownloadDocumentComponent implements OnInit {
   folderId: number;
   selectedDocumentId: number;
   documentId: number;
-  selectedLinkableId: string;
+  selectedPublicLink: string;
   linkableList: LinkableData[] = [];
   companyList: CompanyData[] = [];
   folderList: FolderData[] = [];
@@ -92,14 +92,14 @@ export class DownloadDocumentComponent implements OnInit {
   }
 
   onButtonClick(): void {
-    if (!this.selectedLinkableId) {
+    if (!this.selectedPublicLink) {
       // Handle the case where no Linkable is selected
       console.error('Please select a Linkable before downloading.');
       return;
     }
 
     // Call the service method to download the document based on the selected linkable
-    this.linkableService.downloadLinkable(this.selectedLinkableId).subscribe(
+    this.linkableService.downloadLinkable(this.selectedPublicLink).subscribe(
       (data: Blob) => {
         // Assuming the server returns a Blob
         const blob = new Blob([data], {type: 'application/octet-stream'});
