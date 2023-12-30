@@ -513,4 +513,26 @@ export class RootViewComponent {
         );
     }
   }
+
+    onFolderAddTag(folderId: number): void {
+        this.router.navigate(['app', 'folder-tag'], {
+            queryParams: {
+                companyId: this.selectedCompanyId,
+                folderId: folderId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+            },
+        }).then(() => noop());
+    }
+
+    onDocumentAddTag(documentId: number): void {
+        this.router.navigate(['app', 'document-tag'], {
+            queryParams: {
+                companyId: this.selectedCompanyId,
+                documentId: documentId,
+                selectedItem: this.selectedItem,
+                selectedTopBarOption: this.selectedTopBarOption,
+            },
+        }).then(() => noop());
+    }
 }

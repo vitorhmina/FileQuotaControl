@@ -79,6 +79,8 @@ import {UserListComponent} from "./view/user-list/user-list.component";
 import {AdminCreateUserComponent} from "./view/admin-create-user/admin-create-user.component";
 import {CompanyListComponent} from "./view/company-list/company-list.component";
 import {AdminCreateCompanyComponent} from "./view/admin-create-company/admin-create-company.component";
+import {FolderTagComponent} from "./view/folder-tag/folder-tag.component";
+import {DocumentTagComponent} from "./view/document-tag/document-tag.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -469,6 +471,18 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: AdminCreateCompanyComponent
+  },
+  {
+    path: 'folder-tag',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: FolderTagComponent
+  },
+  {
+    path: 'document-tag',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: DocumentTagComponent
   },
   {
     path: 'company-list',

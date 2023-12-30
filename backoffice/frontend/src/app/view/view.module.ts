@@ -83,6 +83,8 @@ import {UserListComponent} from "./user-list/user-list.component";
 import {AdminCreateUserComponent} from "./admin-create-user/admin-create-user.component";
 import {CompanyListComponent} from "./company-list/company-list.component";
 import {AdminCreateCompanyComponent} from "./admin-create-company/admin-create-company.component";
+import {FolderTagComponent} from "./folder-tag/folder-tag.component";
+import {DocumentTagComponent} from "./document-tag/document-tag.component";
 
 @NgModule({
   imports: [
@@ -162,6 +164,8 @@ import {AdminCreateCompanyComponent} from "./admin-create-company/admin-create-c
     AdminCreateUserComponent,
     AdminCreateCompanyComponent,
     CompanyListComponent,
+    FolderTagComponent,
+    DocumentTagComponent,
     LogoutComponent
   ]
 })
