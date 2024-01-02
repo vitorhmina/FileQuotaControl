@@ -7,9 +7,10 @@ import grails.gorm.transactions.Transactional
 @Transactional
 class CompanyService {
 
-    UserCompanyService userCompanyService;
-    CompanyService companyService;
-    FolderService folderService;
+    UserCompanyService userCompanyService
+    CompanyService companyService
+    FolderService folderService
+    DocumentService documentService
 
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
@@ -242,5 +243,29 @@ class CompanyService {
 
         // Build CompanyData and return it
         return new CompanyData(company);
+    }
+
+    // Service method to calculate the remaining quota for a company
+    long calculateRemainingQuota(Long companyId) {
+        // Log a message indicating the service operation
+        log.info("[calculateRemainingQuota] Service To Calculate Remaining Quota for Company ID: ${companyId}")
+
+        // Retrieve the company by ID
+        Company company = Company.get(companyId)
+
+        // Check if the company exists
+        if (company == null) {
+            throw new IllegalArgumentException("Company with id $companyId does not exist")
+        }
+
+        // Call the FolderService to get Root Folder
+        FolderData rootFolder = folderService.getRootFolderByCompany(companyId)
+        int folderId = rootFolder.folderId
+
+        // Call the DocumentService to get the total quota used by documents for the company
+        long usedQuota = folderService.calculateTotalQuotaUsed(folderId)
+
+        // Calculate the remaining quota
+        return company.quota - usedQuota
     }
 }

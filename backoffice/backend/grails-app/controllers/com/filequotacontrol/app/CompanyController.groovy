@@ -157,4 +157,27 @@ class CompanyController {
         // Respond with success
         render([message: "Company deleted successfully"] as JSON)
     }
+
+/**
+ * Controller method to calculate the remaining quota for a company.
+ * Path parameter: 'companyId'.
+ * Returns the remaining quota as JSON.
+ */
+    def calculateRemainingQuota() {
+        // Log a message indicating the controller method called
+        Long companyId = params.companyId as Long
+        log.info("[calculateRemainingQuota] Controller method called with companyId: $companyId")
+
+        try {
+            // Call the CompanyService to calculate the remaining quota
+            int remainingQuota = companyService.calculateRemainingQuota(companyId)
+
+            // Render the remaining quota as JSON
+            render([remainingQuota: remainingQuota] as JSON)
+        } catch (Exception e) {
+            // Handle exceptions appropriately based on your application's needs
+            log.error("Error calculating remaining quota", e)
+            render(status: 500, [error: "Error calculating remaining quota"] as JSON)
+        }
+    }
 }

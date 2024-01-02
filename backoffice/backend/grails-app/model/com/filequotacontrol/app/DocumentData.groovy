@@ -7,9 +7,7 @@ class DocumentData {
     Date creationDate
     String status
 
-    DocumentData() {
-
-    }
+    DocumentData() {}
 
     DocumentData(Document document) {
         this.name = document.name

@@ -1,8 +1,11 @@
 package com.filequotacontrol.app
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.nio.file.FileVisitOption
+import java.nio.file.FileVisitResult
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.Paths
+import java.nio.file.attribute.BasicFileAttributes
 
 import groovy.util.logging.Slf4j
 import grails.gorm.transactions.Transactional
@@ -324,5 +327,55 @@ class FolderService {
 
         // Build FolderData and return it
         return new FolderData(folder);
+    }
+
+    // Method to get folder size
+    public long calculateTotalQuotaUsed(int folderId) {
+        Folder folder = Folder.get(folderId);
+
+        if (folder == null) {
+            throw new IllegalArgumentException("Folder with id " + folderId + " does not exist");
+        }
+        // Get folder path
+        Path folderPath = Paths.get("C:/filequotacontrol/server").resolve(folder.uuid);
+
+        // Calculate total size
+        long totalSize = calculateFolderSize(folderPath);
+
+        double totalSizeInGB = (double) totalSize / (1024 * 1024 * 1024);
+
+        return totalSizeInGB;
+    }
+
+    // Recursive method to calculate folder size
+    private long calculateFolderSize(Path folderPath) {
+        long totalSize = 0;
+
+        try {
+            Files.walkFileTree(folderPath, EnumSet.noneOf(FileVisitOption.class), Integer.MAX_VALUE, new java.nio.file.SimpleFileVisitor<Path>() {
+                @Override
+                FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
+                    totalSize += attrs.size();
+                    return FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                FileVisitResult visitFileFailed(Path file, IOException exc) {
+                    // Handle the error, if necessary
+                    return FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                FileVisitResult postVisitDirectory(Path dir, IOException exc) {
+                    // Continue visiting
+                    return FileVisitResult.CONTINUE;
+                }
+            });
+        } catch (IOException e) {
+            log.error("Error calculating folder size", e);
+            // Handle the exception according to your application's requirements
+        }
+
+        return totalSize;
     }
 }
