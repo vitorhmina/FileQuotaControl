@@ -78,7 +78,7 @@ class UrlMappings {
 		post "/linkable/folderLink"(controller: 'linkable', action: 'generateFolderLink')
 		get "/linkable/listFolder/$folderId"(controller: 'linkable', action: 'listFolderLinks')
 		get "/linkable/list/$documentId"(controller: 'linkable', action: 'listDocumentLinks')
-		get "/linkable/download/$publicLink"(controller: 'linkable', actions: 'downloadLinkable')
+		get "/linkable/download/$publicLink"(controller: 'linkable', action: 'downloadLinkable')
 		delete "/linkable/delete/$linkableId"(controller: 'linkable', action: 'deleteLinkable')
 
 		get "/deletedItem/listDeletedFolders/$companyId"(controller: 'deletedItem', action: 'listDeletedFoldersWithActiveFolder')
