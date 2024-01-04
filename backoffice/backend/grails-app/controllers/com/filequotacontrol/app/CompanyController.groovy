@@ -180,4 +180,26 @@ class CompanyController {
             render(status: 500, [error: "Error calculating remaining quota"] as JSON)
         }
     }
+
+    /**
+     * Controller method to return the total quota for a company.
+     * Path parameter: 'companyId'.
+     * Returns the total quota as JSON.
+     */
+    def getTotalQuota(Long companyId) {
+        // Log a message indicating the controller method called
+        log.info("[getQuota] Controller method called with companyId: $companyId")
+
+        try {
+            // Call the CompanyService to get the total quota
+            def totalQuota = companyService.getTotalQuota(companyId)
+
+            // Render the total quota as JSON
+            render([quota: totalQuota] as JSON)
+        } catch (Exception e) {
+            // Handle exceptions appropriately based on your application's needs
+            log.error("Error fetching total quota", e)
+            render(status: 500, [error: "Error fetching total quota"] as JSON)
+        }
+    }
 }

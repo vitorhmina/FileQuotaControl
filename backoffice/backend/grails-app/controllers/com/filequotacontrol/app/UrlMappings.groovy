@@ -29,6 +29,7 @@ class UrlMappings {
 		put "/company/update/$companyId"(controller: 'company', action: 'updateCompany')
 		delete "/company/delete/$companyId"(controller: 'company', action: 'deleteCompany')
 		get "/company/calculateRemainingQuota/$companyId"(controller: 'company', action: 'calculateRemainingQuota')
+		get "/company/getTotalQuota/$companyId"(controller: 'company', action: 'getTotalQuota')
 
 		post "/userCompany/create"(controller: 'userCompany', action: 'assignUserRole')
 		get "/userCompany/get/$userCompanyId"(controller: 'userCompany', action: 'getUserCompanyById')

@@ -26,6 +26,8 @@ export class RootViewComponent {
   selectedCompanyId: number;
   companyList: CompanyData[];
   showCompanyList: boolean = true;
+  totalQuota: number;
+  remainingQuota: number;
 
   // Properties related to folders
   selectedFolderId: number;
@@ -79,6 +81,8 @@ export class RootViewComponent {
     if (this.selectedCompanyId) {
       this.fetchUserRoleInCompany();
     }
+
+    this.getRemainingQuota();
   }
 
   private refreshCompaniesList(): void {
@@ -231,12 +235,15 @@ export class RootViewComponent {
         this.selectedItem = 'Overview';
         this.selectedTopBarOption = 'Documents';
 
+        this.getRemainingQuota();
 
         this.fetchUserRoleInCompany();
 
         // Refresh folders and tags when the company is selected
         this.refreshFoldersAndTags();
     }
+
+
 
   private refreshFoldersAndTags(): void {
     if (this.selectedCompanyId) {
@@ -603,4 +610,42 @@ export class RootViewComponent {
                 }
             );
     }
+
+  getRemainingQuota(): void {
+    this.companyService.getTotalQuota(this.selectedCompanyId).subscribe(
+      (totalResponse) => {
+        if ('quota' in totalResponse) {
+          // @ts-ignore
+          const totalQuota: number = totalResponse.quota;
+          this.totalQuota = totalQuota;
+          
+          this.companyService.calculateRemainingQuota(this.selectedCompanyId).subscribe(
+            (remainingResponse) => {
+              if ('remainingQuota' in remainingResponse) {
+                const remainingQuota: number = remainingResponse.remainingQuota;
+
+                if (typeof totalQuota === 'number' && typeof remainingQuota === 'number') {
+                  this.remainingQuota = totalQuota - remainingQuota;
+
+                } else {
+                  console.error('Invalid quota or remainingQuota type:', totalQuota, remainingQuota);
+                }
+              } else {
+                console.error('QUOTA NOT FOUND:', remainingResponse);
+              }
+            },
+            (remainingError) => {
+              console.error('Error searching for remaining quota:', remainingError);
+            }
+          );
+        } else {
+          console.error('QUOTA NOT FOUND:', totalResponse);
+        }
+      },
+      (totalError) => {
+        console.error('Error searching for total quota:', totalError);
+      }
+    );
+  }
+
 }

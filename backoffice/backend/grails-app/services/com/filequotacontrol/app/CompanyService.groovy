@@ -269,5 +269,20 @@ class CompanyService {
         return company.quota - usedQuota
     }
 
+    // Service method to calculate and return the total quota for a company
+    long getTotalQuota(Long companyId) {
+        // Log a message indicating the service operation
+        log.info("[getTotalQuota] Service To Get Total Quota for Company ID: ${companyId}")
 
+        // Retrieve the company by ID
+        Company company = Company.get(companyId)
+
+        // Check if the company exists
+        if (company == null) {
+            throw new IllegalArgumentException("Company with id $companyId does not exist")
+        }
+
+        // Return the total quota for the company
+        return company.quota;
+    }
 }

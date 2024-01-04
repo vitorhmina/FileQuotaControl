@@ -55,4 +55,8 @@ export class CompanyService {
   calculateRemainingQuota(companyId: number): Observable<{ remainingQuota: number }> {
     return this.http.get<{ remainingQuota: number }>(`${Settings.API_URL}/company/calculateRemainingQuota/${companyId}`);
   }
+
+  getTotalQuota(companyId: number): Observable<{ totalQuota: number }> {
+    return this.http.get<{ totalQuota: number }>(`${Settings.API_URL}/company/getTotalQuota/${companyId}`);
+  }
 }
