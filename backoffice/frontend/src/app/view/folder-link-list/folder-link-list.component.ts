@@ -27,6 +27,8 @@ import {LinkableService} from "../../services/Linkable.service";
 export class FolderLinkListComponent {
   // Properties related to companies
   selectedCompanyId: number;
+  totalQuota: number;
+  remainingQuota: number;
   companyList: CompanyData[];
   showCompanyList: boolean = false;
 

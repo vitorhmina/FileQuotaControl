@@ -24,10 +24,10 @@ import {UserCompanyService} from "../../services/UserCompany.service";
 export class RootViewComponent {
   // Properties related to companies
   selectedCompanyId: number;
-  companyList: CompanyData[];
-  showCompanyList: boolean = true;
   totalQuota: number;
   remainingQuota: number;
+  companyList: CompanyData[];
+  showCompanyList: boolean = true;
 
   // Properties related to folders
   selectedFolderId: number;
@@ -618,7 +618,7 @@ export class RootViewComponent {
           // @ts-ignore
           const totalQuota: number = totalResponse.quota;
           this.totalQuota = totalQuota;
-          
+
           this.companyService.calculateRemainingQuota(this.selectedCompanyId).subscribe(
             (remainingResponse) => {
               if ('remainingQuota' in remainingResponse) {

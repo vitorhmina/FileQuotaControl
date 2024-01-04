@@ -45,6 +45,16 @@
         <img class="arrow-drop-down" src="https://c.animaapp.com/QvgX1ppq/img/arrow-drop-down.svg" />
       </div>
 
+      <div class="quota">
+        <div class="icon">
+          <img src="https://c.animaapp.com/QvgX1ppq/img/cloud-alt.svg" alt="Cloud Icon">
+        </div>
+        <div class="label">Storage ({{ remainingQuota }} GB of {{ totalQuota }} GB Used)</div>
+        <div class="progress-bar">
+          <div class="progress" [style.width.%]="(remainingQuota / 100) * 100"></div>
+        </div>
+      </div>
+
       <div class="profile">
         <img class="avatar" src="https://cdn.builder.io/api/v1/image/assets/TEMP/384ef0b64832034cbb5cbefdffd4c013404fa473d567a5b37e0ca6b9943cc828?"/>
         <div class="user-info">

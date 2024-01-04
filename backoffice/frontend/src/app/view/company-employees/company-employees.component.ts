@@ -24,6 +24,8 @@ import {UserCompanyService} from "../../services/UserCompany.service";
 export class CompanyEmployeesComponent {
   // Properties related to companies
   selectedCompanyId: number;
+  totalQuota: number;
+  remainingQuota: number;
   companyList: CompanyData[];
   showCompanyList: boolean = false;
 

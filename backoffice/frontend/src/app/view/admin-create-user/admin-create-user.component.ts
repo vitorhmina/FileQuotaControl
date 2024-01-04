@@ -26,6 +26,8 @@ import {UserTypeService} from "../../services/UserType.service";
 export class AdminCreateUserComponent {
   // Properties related to companies
   selectedCompanyId: number;
+  totalQuota: number;
+  remainingQuota: number;
   companyList: CompanyData[];
   showCompanyList: boolean = false;
 
@@ -245,26 +247,63 @@ export class AdminCreateUserComponent {
 
   }
 
-  onDocumentAdd(): void {
-    this.folderService.getRootFolderById(this.selectedCompanyId)
-        .pipe(first())
-        .subscribe(
-            (folder: FolderData) => {
-              this.selectedFolderId = folder.folderId;
+onDocumentAdd(): void {
+        this.folderService.getRootFolderById(this.selectedCompanyId)
+            .pipe(first())
+            .subscribe(
+                (folder: FolderData) => {
+                    this.selectedFolderId = folder.folderId;
 
-              // Now that you have the selectedFolderId, navigate to the 'add-document' route
-              this.router.navigate(['app', 'add-document'], {
-                queryParams: {
-                  companyId: this.selectedCompanyId,
-                  folderId: this.selectedFolderId,
-                  selectedItem: this.selectedItem,
-                  selectedTopBarOption: this.selectedTopBarOption,
+                    // Now that you have the selectedFolderId, navigate to the 'add-document' route
+                    this.router.navigate(['app', 'add-document'], {
+                        queryParams: {
+                            companyId: this.selectedCompanyId,
+                            folderId: this.selectedFolderId,
+                            selectedItem: this.selectedItem,
+                            selectedTopBarOption: this.selectedTopBarOption,
+                        },
+                    }).then(() => noop());
                 },
-              }).then(() => noop());
+                (error) => {
+                    console.error('Error fetching user details:', error);
+                }
+            );
+    }
+
+  getRemainingQuota(): void {
+    this.companyService.getTotalQuota(this.selectedCompanyId).subscribe(
+      (totalResponse) => {
+        if ('quota' in totalResponse) {
+          // @ts-ignore
+          const totalQuota: number = totalResponse.quota;
+          this.totalQuota = totalQuota;
+
+          this.companyService.calculateRemainingQuota(this.selectedCompanyId).subscribe(
+            (remainingResponse) => {
+              if ('remainingQuota' in remainingResponse) {
+                const remainingQuota: number = remainingResponse.remainingQuota;
+
+                if (typeof totalQuota === 'number' && typeof remainingQuota === 'number') {
+                  this.remainingQuota = totalQuota - remainingQuota;
+
+                } else {
+                  console.error('Invalid quota or remainingQuota type:', totalQuota, remainingQuota);
+                }
+              } else {
+                console.error('QUOTA NOT FOUND:', remainingResponse);
+              }
             },
-            (error) => {
-              console.error('Error fetching user details:', error);
+            (remainingError) => {
+              console.error('Error searching for remaining quota:', remainingError);
             }
-        );
+          );
+        } else {
+          console.error('QUOTA NOT FOUND:', totalResponse);
+        }
+      },
+      (totalError) => {
+        console.error('Error searching for total quota:', totalError);
+      }
+    );
   }
 }
