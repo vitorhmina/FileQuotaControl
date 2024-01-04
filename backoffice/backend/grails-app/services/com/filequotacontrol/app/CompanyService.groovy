@@ -268,4 +268,6 @@ class CompanyService {
         // Calculate the remaining quota
         return company.quota - usedQuota
     }
+
+
 }

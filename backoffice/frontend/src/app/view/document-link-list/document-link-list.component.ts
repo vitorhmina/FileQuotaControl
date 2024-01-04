@@ -257,6 +257,7 @@ export class DocumentLinkListComponent {
                     },
                     (error) => {
                         console.error('Error disabling link:', error);
+                      this.refreshLinkableList();
                     }
                 );
         }

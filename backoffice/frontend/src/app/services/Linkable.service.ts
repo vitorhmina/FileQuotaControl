@@ -32,7 +32,7 @@ export class LinkableService {
   }
 
   deleteLink(linkableId: number): Observable<LinkableData[]> {
-    return this.http.get<LinkableData[]>(`${Settings.API_URL}/linkable/delete/${linkableId}`);
+    return this.http.delete<LinkableData[]>(`${Settings.API_URL}/linkable/delete/${linkableId}`);
   }
 
   downloadLinkable(publicLink: string): Observable<Blob> {
