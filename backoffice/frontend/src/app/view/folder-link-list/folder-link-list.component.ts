@@ -255,6 +255,8 @@ export class FolderLinkListComponent {
                     },
                     (error) => {
                         console.error('Error disabling link:', error);
+
+                      this.refreshLinkableList();
                     }
                 );
         }
