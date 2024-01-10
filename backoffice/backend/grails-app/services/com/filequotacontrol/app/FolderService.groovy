@@ -64,7 +64,7 @@ class FolderService {
     private void createFolderOnFileSystem(Folder folder) {
         try {
             // Define the base path (C:/filequotacontrol/server)
-            Path basePath = Paths.get("C:/filequotacontrol/server");
+            Path basePath = Paths.get(FileLocationUtil.rootPath());
 
             // Use the name property of the folder to create a corresponding folder on the local file system
             Path folderPath = basePath.resolve(folder.getUuid());
@@ -337,7 +337,7 @@ class FolderService {
             throw new IllegalArgumentException("Folder with id " + folderId + " does not exist");
         }
         // Get folder path
-        Path folderPath = Paths.get("C:/filequotacontrol/server").resolve(folder.uuid);
+        Path folderPath = Paths.get(FileLocationUtil.rootPath()).resolve(folder.uuid);
 
         // Calculate total size
         long totalSize = calculateFolderSize(folderPath);

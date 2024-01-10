@@ -187,7 +187,7 @@ class LinkableService {
 
         try {
             // Define the base path (C:/filequotacontrol/server)
-            Path basePath = Paths.get("C:/filequotacontrol/server");
+            Path basePath = Paths.get(FileLocationUtil.rootPath());
 
             // Use the folder name and document name to locate the file on the server
             Path folderPath = basePath.resolve(document.getFolder().getUuid());
@@ -246,7 +246,7 @@ class LinkableService {
 
         try {
             // Define the base directory (C:/filequotacontrol/server)
-            Path basePath = Paths.get("C:/filequotacontrol/server");
+            Path basePath = Paths.get(FileLocationUtil.rootPath());
 
             // Use the folder name and UUID to locate the directory on the server
             Path folderPath = basePath.resolve(folder.getUuid());

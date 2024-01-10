@@ -13,4 +13,8 @@ class FileLocationUtil {
 		}
 		return home
 	}
+
+	static String rootPath() {
+		return "C:/filequotacontrol/server"
+	}
 }

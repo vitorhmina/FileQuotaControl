@@ -61,7 +61,7 @@ class DocumentService {
     private void createDocumentFileOnFileSystem(Document document, byte[] fileContent, String fileExtension) {
         try {
             // Define the base path (C:/filequotacontrol/server)
-            Path basePath = Paths.get("C:/filequotacontrol/server");
+            Path basePath = Paths.get(FileLocationUtil.rootPath());
 
             // Use the folder name and document name to create corresponding folder and file on the local file system
             Path folderPath = basePath.resolve(document.folder.getUuid());
