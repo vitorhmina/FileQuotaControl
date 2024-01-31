@@ -67,7 +67,10 @@
         <img class="avatar" src="https://cdn.builder.io/api/v1/image/assets/TEMP/384ef0b64832034cbb5cbefdffd4c013404fa473d567a5b37e0ca6b9943cc828?"/>
         <div class="user-info">
           <div class="name">{{ loggedInUserData.firstName }} {{ loggedInUserData.lastName }}</div>
-          <div class="title">{{ loggedInUserCompanyData?.role }}</div>
+          <div class="title">
+            {{ loggedInUserCompanyData?.role }}
+            <span *ngIf="loggedInUserCompanyData?.role && companyName"> ({{ companyName }})</span>
+          </div>
         </div>
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" />
       </div>

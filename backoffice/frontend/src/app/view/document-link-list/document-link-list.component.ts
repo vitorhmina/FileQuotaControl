@@ -38,6 +38,7 @@ export class DocumentLinkListComponent {
   // User data and UI state
   loggedInUserData: UserData;
   loggedInUserCompanyData: UserCompanyData;
+  companyName: string;
   selectedItem: string;
   selectedTopBarOption: string;
 
@@ -108,6 +109,19 @@ export class DocumentLinkListComponent {
                     console.error('Error fetching user role:', error);
                 }
             );
+
+      this.companyService
+        .getCompanyById(this.selectedCompanyId)
+        .pipe(first())
+        .subscribe(
+          (companyData: CompanyData) => {
+            this.companyName = companyData.title;
+          },
+          (error) => {
+            console.error('Error fetching user role:', error);
+          }
+        );
+
     }
 
     toggleCompanyList(): void {

@@ -34,6 +34,7 @@ export class AddFolderComponent {
   // User data and UI state
   loggedInUserData: UserData;
   loggedInUserCompanyData: UserCompanyData;
+  companyName: string;
   selectedItem: string;
   selectedTopBarOption: string;
 

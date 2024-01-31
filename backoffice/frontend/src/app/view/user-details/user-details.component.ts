@@ -32,6 +32,7 @@ export class UserDetailsComponent {
   // User data and UI state
   loggedInUserData: UserData;
   loggedInUserCompanyData: UserCompanyData;
+  companyName: string;
   selectedItem: string;
   selectedTopBarOption: string;
 
