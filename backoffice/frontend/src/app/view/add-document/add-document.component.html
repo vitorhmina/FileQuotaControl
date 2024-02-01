@@ -68,8 +68,8 @@
         <div class="user-info">
           <div class="name">{{ loggedInUserData.firstName }} {{ loggedInUserData.lastName }}</div>
           <div class="title">
-            {{ loggedInUserCompanyData?.role }}
-            <span *ngIf="loggedInUserCompanyData?.role && companyName"> ({{ companyName }})</span>
+            {{ companyName }}
+            <span *ngIf="loggedInUserCompanyData?.role && companyName"> ({{ loggedInUserCompanyData?.role }})</span>
           </div>
         </div>
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" />
