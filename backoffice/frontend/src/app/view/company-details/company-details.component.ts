@@ -71,6 +71,7 @@ export class CompanyDetailsComponent {
           console.error('Error fetching company details:', error);
         }
       );
+    this.getRemainingQuota();
   }
 
   private refreshCompaniesList(): void {
@@ -101,7 +102,6 @@ export class CompanyDetailsComponent {
         }
       );
   }
-
 
   toggleCompanyList(): void {
     this.showCompanyList = !this.showCompanyList;

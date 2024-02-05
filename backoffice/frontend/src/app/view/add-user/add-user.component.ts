@@ -64,6 +64,7 @@ export class AddUserComponent {
     this.refreshLoggedInUser();
     this.fetchUserRoleInCompany();
     this.refreshUserList();
+    this.getRemainingQuota();
 
 
   }
@@ -259,6 +260,8 @@ export class AddUserComponent {
           }
         });
   }
+
+
 
 onDocumentAdd(): void {
         this.folderService.getRootFolderById(this.selectedCompanyId)
