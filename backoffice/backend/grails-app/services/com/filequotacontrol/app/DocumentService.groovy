@@ -1,101 +1,49 @@
 package com.filequotacontrol.app
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
-import groovy.util.logging.Slf4j
-import grails.gorm.transactions.Transactional
-
-@Slf4j("log")
-@Transactional
 class DocumentService {
+
+    FolderService  folderService;
 
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
-    DocumentData createDocument(DocumentData documentData, Long folderId, byte[] fileContent, String fileName) {
+    // Service method to create a Document
+    DocumentData createDocument(DocumentData documentData, Long folderId) {
         log.info("[createDocument] Service To Create a Document for folder ID: ${folderId}")
 
-        // Check if folderId is valid
-        if (folderId == null || folderId < 1) {
-            log.error("Invalid folder ID: $folderId")
-            throw new RuntimeException("Invalid folder ID: $folderId")
-        }
-
-        // Retrieve the folder by ID
-        Folder folder = Folder.get(folderId)
+        Folder folder = folderService.getFolderById(folderId)
 
         if (folder == null) {
             log.error("Folder with ID $folderId not found")
             throw new RuntimeException("Folder not found: $folderId")
         }
 
-        // Generate a random unique link using UUID
-        String uuid = UUID.randomUUID().toString()
-
-        // Determine file extension based on the document name
-        log.info("fileName: ", fileName)
-        String fileExtension = fileName.substring(fileName.lastIndexOf('.') + 1)
-
         // Create a new Document instance and save it
         Document newDocument = new Document([
-                uuid: uuid,
-                name: documentData.name,
+                title: documentData.title,
                 description: documentData.description,
                 creationDate: new Date(),
                 status: 'ACTIVE',
                 user: loggedInUser,
                 company: folder.company,
-                folder: folder,
-                fileContent: fileContent,
-                fileExtension: fileExtension
-        ]).save()
-
-        // Create corresponding document file on the local file system
-        createDocumentFileOnFileSystem(newDocument, fileContent, fileExtension)
+                folder: folder
+        ]).save();
 
         return buildDocumentData(newDocument)
     }
 
-// Method to create document file on the local file system
-    private void createDocumentFileOnFileSystem(Document document, byte[] fileContent, String fileExtension) {
-        try {
-            // Define the base path (C:/filequotacontrol/server)
-            Path basePath = Paths.get(FileLocationUtil.rootPath());
-
-            // Use the folder name and document name to create corresponding folder and file on the local file system
-            Path folderPath = basePath.resolve(document.folder.getUuid());
-            Path documentPath = folderPath.resolve(document.getUuid() + "." + fileExtension); // Add file extension to the document file name
-
-            // Create the folder if it doesn't exist
-            if (!Files.exists(folderPath)) {
-                Files.createDirectories(folderPath);
-            }
-
-            // Create the document file if it doesn't exist
-            Files.write(documentPath, fileContent);
-
-        } catch (Exception e) {
-            log.error("Error creating document file on the file system", e);
-            // Handle the exception according to your application's requirements
-            throw new RuntimeException("Error creating document file on the file system", e);
-        }
-    }
-
-
     // Service method to get Document by ID
-    DocumentData getDocumentById(Long documentId) {
+    Document getDocumentById(Long id) {
         // Log a message indicating the service operation
-        log.info("[getDocumentById] Service To Get Document with ID: ${documentId}");
+        log.info("[getDocumentById] Service To Get Document By ID");
 
 
         // Check if the input 'id' is null or less than 1 and throw an exception if it is
-        if (documentId == null || documentId < 1) {
+        if (id == null || id < 1) {
             throw new IllegalArgumentException("Invalid ID");
         }
 
         // Retrieve the Document instance with the given ID from the database
-        Document document = Document.get(documentId);
+        Document document = Document.get(id);
 
         // Check if the retrieved Document instance is null and throw an exception if it is
         if (document == null) {
@@ -103,56 +51,23 @@ class DocumentService {
         }
 
         // Return the document object
-        return buildDocumentData(document);
-    }
-
-    // Service method to list ACTIVE documents in the root folder of a company
-    List<DocumentData> listDocumentsInRootFolder(Long companyId) {
-        // Log a message indicating the service operation
-        log.info("[listDocumentsInRootFolder] Service To List ACTIVE Documents in the Root Folder of Company ID: ${companyId}")
-
-        // Retrieve the company by ID
-        Company company = Company.get(companyId)
-
-        // Check if the company exists
-        if (company == null) {
-            throw new IllegalArgumentException("Company with id $companyId does not exist")
-        }
-
-        // Retrieve the root folder for the specified company from the database
-        Folder rootFolder = Folder.findByCompanyAndFolderIsNullAndStatus(company, 'ACTIVE')
-
-        // Check if the root folder exists
-        if (rootFolder == null) {
-            throw new RuntimeException("Root folder not found for company: $companyId")
-        }
-
-        // Retrieve a list of ACTIVE documents in the root folder from the database
-        List<Document> documents = Document.findAllByFolderAndStatus(rootFolder, 'ACTIVE')
-
-        // Sort the documents list by id
-        documents.sort { it.id }
-
-        // Build DocumentData for each document and store them in a list
-        List<DocumentData> documentDataList = documents.collect { buildDocumentData(it) }
-
-        return documentDataList
+        return document;
     }
 
     List<DocumentData> listDocumentsByFolder(Long folderId) {
         // Log a message indicating the service operation
-        log.info("[listDocumentsByFolder] Service To List ACTIVE Documents for Folder ID: ${folderId}")
+        log.info("[listDocumentsByFolder] Service To List Documents for Folder ID: ${folderId}")
 
         // Retrieve the folder by ID
-        Folder folder = Folder.get(folderId)
+        Folder folder = folderService.getFolderById(folderId)
 
-        // Retrieve a list of ACTIVE documents for the specified folder from the database
-        List<Document> documents = Document.findAllByFolderAndStatus(folder, 'ACTIVE')
+        // Retrieve a list of documents for the specified folder from the database
+        List<Document> documents = Document.findAllByFolder(folder)
 
-        // Sort the documents list by id
+        // Sort the folders list by id
         documents.sort { it.id }
 
-        // Build DocumentData for each document and store them in a list
+        // Build DocumentData for each Folder and store them in a list
         List<DocumentData> documentDataList = documents.collect { buildDocumentData(it) }
 
         return documentDataList
@@ -235,6 +150,7 @@ class DocumentService {
 
         // Update the status of the document to "DELETED"
         document.status = 'DELETED'
+        document.deletedDate = new Date()
         document.save()
     }
 

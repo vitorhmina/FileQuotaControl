@@ -15,7 +15,6 @@ import java.time.LocalDate
 @Transactional
 class DocumentJob extends DocumentService {
 
-    @Scheduled(cron = "*/30 * * * * ?")
     void execute() {
         List<Document> documentsToDelete = findDocumentsToDelete()
 

@@ -1,19 +1,22 @@
 package com.filequotacontrol.app
 
 class DocumentData {
-    Long documentId
-    String name
+    String title
     String description
     Date creationDate
     String status
+    Date deletedDate
 
-    DocumentData() {}
+    DocumentData() {
+
+    }
 
     DocumentData(Document document) {
-        this.name = document.name
+        this.title = document.title
         this.description = document.description
         this.creationDate = document.creationDate
         this.status = document.status
         this.documentId = document.id
+        this.deletedDate = document.deletedDate
     }
 }
