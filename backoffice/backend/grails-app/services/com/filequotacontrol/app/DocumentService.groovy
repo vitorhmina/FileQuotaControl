@@ -235,6 +235,7 @@ class DocumentService {
 
         // Update the status of the document to "DELETED"
         document.status = 'DELETED'
+        document.deletionDate = new Date()
         document.save()
     }
 

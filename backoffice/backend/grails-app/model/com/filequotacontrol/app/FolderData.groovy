@@ -6,6 +6,7 @@ class FolderData {
     Date creationDate
     String status
     Long companyId
+    Date deletionDate
 
     FolderData() {
 
@@ -17,5 +18,6 @@ class FolderData {
         this.status = folder.status
         this.companyId = folder.companyId
         this.folderId = folder.id
+        this.deletionDate = folder.deletionDate
     }
 }

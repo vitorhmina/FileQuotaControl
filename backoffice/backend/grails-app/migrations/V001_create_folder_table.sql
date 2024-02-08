@@ -3,6 +3,7 @@ CREATE TABLE FOLDER (
     uuid           VARCHAR(255)        NOT NULL,
     name           VARCHAR(255)        NOT NULL,
     creation_date  DATETIME(6)         NOT NULL,
+    deletion_date  DATETIME(6),
     status         VARCHAR(255)        NOT NULL,
     user_id        BIGINT              NOT NULL,
     company_id     BIGINT              NOT NULL,

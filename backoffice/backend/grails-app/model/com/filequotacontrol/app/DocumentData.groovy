@@ -6,6 +6,7 @@ class DocumentData {
     String description
     Date creationDate
     String status
+    Date deletionDate
 
     DocumentData() {}
 
@@ -15,5 +16,6 @@ class DocumentData {
         this.creationDate = document.creationDate
         this.status = document.status
         this.documentId = document.id
+        this.deletionDate = document.deletionDate
     }
 }

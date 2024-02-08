@@ -267,6 +267,7 @@ class FolderService {
         // Update the status of each document to "DELETED"
         documents.each { document ->
             document.status = 'DELETED'
+            document.deletionDate = new Date()
             document.save()
         }
 

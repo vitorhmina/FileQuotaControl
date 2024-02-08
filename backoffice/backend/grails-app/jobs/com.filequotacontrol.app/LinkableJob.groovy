@@ -9,7 +9,7 @@ import java.util.List
 
 @Slf4j("log")
 @Transactional
-class LinkableCleanupJob extends LinkableService {
+class LinkableJob extends LinkableService {
 
     @Scheduled(cron = "*/30 * * * * ?")
     void execute() {

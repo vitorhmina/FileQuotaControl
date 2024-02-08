@@ -10,6 +10,7 @@ class Document {
     User user
     Company company
     Folder folder
+    Date deletionDate
 
     static constraints = {
         uuid blank: false, nullable: false
@@ -20,6 +21,7 @@ class Document {
         user blank: false, nullable: false
         company blank: false, nullable: false
         folder nullable: true
+        deletionDate blank: true, nullable: true
     }
 
     static mapping = {
@@ -31,6 +33,7 @@ class Document {
         userId column: 'user_id'
         companyId column: 'company_id'
         folderId column: 'folder_id'
+        deletionDate column: 'deletion_date'
         version false
     }
 }

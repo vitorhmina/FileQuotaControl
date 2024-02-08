@@ -4,6 +4,7 @@ CREATE TABLE DOCUMENT (
     name           VARCHAR(255)        NOT NULL,
     description    VARCHAR(255),
     creation_date  DATETIME(6)         NOT NULL,
+    deletion_date  DATETIME(6),
     status         VARCHAR(255)        NOT NULL,
     user_id        BIGINT              NOT NULL,
     company_id     BIGINT              NOT NULL,
