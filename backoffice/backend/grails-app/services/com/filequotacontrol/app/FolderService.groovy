@@ -281,6 +281,7 @@ class FolderService {
 
         // Update the status of the folder to "DELETED"
         folder.status = 'DELETED'
+        folder.deletionDate = new Date()
         folder.save()
     }
 
