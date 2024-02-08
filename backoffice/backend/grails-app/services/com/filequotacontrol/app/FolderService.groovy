@@ -1,50 +1,96 @@
 package com.filequotacontrol.app
 
+import java.nio.file.FileVisitOption
+import java.nio.file.FileVisitResult
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.Paths
+import java.nio.file.attribute.BasicFileAttributes
+
 import groovy.util.logging.Slf4j
+import grails.gorm.transactions.Transactional
 
 @Slf4j("log")
+@Transactional
 class FolderService {
-
-    CompanyService companyService;
 
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
     // Service method to create a Folder
-    FolderData createFolder(FolderData folderData, Long companyId) {
-        log.info("[createFolder] Service To Create a Folder for Company ID: ${companyId}")
+    FolderData createFolder(FolderData folderData, Long companyId, Long folderId) {
+        log.info("[createFolder] Service To Create a Folder for Company ID: ${companyId} in Folder ID: ${folderId}")
 
-        Company company = companyService.getCompanyById(companyId)
+        // Retrieve the company by ID
+        Company company = Company.get(companyId)
 
+        // Check if the company exists
         if (company == null) {
             log.error("Company with ID $companyId not found")
             throw new RuntimeException("Company not found: $companyId")
         }
 
+        Folder folder = null
+        if (folderId) {
+            folder = Folder.get(folderId)
+
+            if (folder == null || folder.company.id != companyId) {
+                log.error("Parent folder with ID $folderId not found in the specified company")
+                throw new RuntimeException("Invalid parent folder: $folderId")
+            }
+        }
+
+        // Generate a random unique link using UUID
+        String uuid = UUID.randomUUID().toString()
+
         // Create a new Folder instance and save it
         Folder newFolder = new Folder([
+                uuid: uuid,
                 name: folderData.name,
                 creationDate: new Date(),
                 status: 'ACTIVE',
                 user: loggedInUser,
-                company: company
-        ]).save();
+                company: company,
+                folder: folder,
+        ]).save()
 
+        // Create corresponding folder on the local file system
+        createFolderOnFileSystem(newFolder)
+
+        // Return the folder object
         return buildFolderData(newFolder)
     }
 
+    // Method to create folder on the local file system
+    private void createFolderOnFileSystem(Folder folder) {
+        try {
+            // Define the base path (C:/filequotacontrol/server)
+            Path basePath = Paths.get(FileLocationUtil.rootPath());
+
+            // Use the name property of the folder to create a corresponding folder on the local file system
+            Path folderPath = basePath.resolve(folder.getUuid());
+
+            // Create the folder if it doesn't exist
+            if (!Files.exists(folderPath)) {
+                Files.createDirectories(folderPath);
+            }
+        } catch (Exception e) {
+            log.error("Error creating folder on the file system", e);
+            // Handle the exception according to your application's requirements
+        }
+    }
+
     // Service method to get Folder by ID
-    Folder getFolderById(Long id) {
+    FolderData getFolderById(Long folderId) {
         // Log a message indicating the service operation
-        log.info("[getFolderById] Service To Get Folder By ID");
+        log.info("[getFolderById] Service To Get Folder with ID: ${folderId}");
 
-
-        // Check if the input 'id' is null or less than 1 and throw an exception if it is
-        if (id == null || id < 1) {
+        // Check if the input 'folderId' is null or less than 1 and throw an exception if it is
+        if (folderId == null || folderId < 1) {
             throw new IllegalArgumentException("Invalid ID");
         }
 
         // Retrieve the Folder instance with the given ID from the database
-        Folder folder = Folder.get(id);
+        Folder folder = Folder.get(folderId);
 
         // Check if the retrieved Folder instance is null and throw an exception if it is
         if (folder == null) {
@@ -52,30 +98,118 @@ class FolderService {
         }
 
         // Return the folder object
-        return folder;
+        return buildFolderData(folder);
     }
 
-    List<FolderData> listFoldersByCompany(Long companyId) {
-        // Log a message indicating the service operation
-        log.info("[listFoldersByCompany] Service To List Folders for Company ID: ${companyId}")
+    // Service method to get the root folder by companyId
+    FolderData getRootFolderByCompany(Long companyId) {
+        log.info("[getRootFolderByCompany] Service To Get Root Folder for Company ID: ${companyId}")
 
         // Retrieve the company by ID
-        Company company = companyService.getCompanyById(companyId)
+        Company company = Company.get(companyId)
 
-        // Retrieve a list of folders for the specified company from the database
-        List<Folder> folders = Folder.findAllByCompany(company)
+        // Check if the company exists
+        if (company == null) {
+            log.error("Company with ID $companyId not found")
+            throw new RuntimeException("Company not found: $companyId")
+        }
+
+        // Retrieve the root folder for the specified company from the database
+        Folder rootFolder = Folder.findByCompanyAndFolderIsNullAndStatus(company, 'ACTIVE')
+
+        // Check if the root folder exists
+        if (rootFolder == null) {
+            log.error("Root folder not found for Company ID $companyId")
+            throw new RuntimeException("Root folder not found for Company ID: $companyId")
+        }
+
+        // Build and return FolderData for the root folder
+        return buildFolderData(rootFolder)
+    }
+
+    // Service method to list active Folders by Company
+    List<FolderData> listFoldersByCompany(Long companyId) {
+        // Log a message indicating the service operation
+        log.info("[listFoldersByCompany] Service To List ACTIVE Folders for Company ID: ${companyId}")
+
+        // Retrieve the company by ID
+        Company company = Company.get(companyId)
+
+        // Retrieve a list of active folders for the specified company from the database
+        List<Folder> activeFolders = Folder.findAllByCompanyAndStatus(company, 'ACTIVE')
 
         // Sort the folders list by id
-        folders.sort { it.id }
+        activeFolders.sort { it.id }
 
         // Build FolderData for each Folder and store them in a list
-        List<FolderData> folderDataList = folders.collect { buildFolderData(it) }
+        List<FolderData> folderDataList = activeFolders.collect { buildFolderData(it) }
 
         return folderDataList
     }
 
-    // Service method to update a Folder
-    FolderData updateFolder(Long folderId, String name) {
+    // Service method to list folders inside a folder
+    List<FolderData> listFoldersInsideFolder(Long folderId) {
+        log.info("[listFoldersInsideFolder] Service To List Folders Inside Folder with ID: ${folderId}")
+
+        // Retrieve the folder by ID
+        Folder folder = Folder.get(folderId)
+
+        // Check if the folder exists
+        if (folder == null) {
+            log.error("Folder with ID $folderId not found")
+            throw new RuntimeException("Folder not found: $folderId")
+        }
+
+        // Retrieve a list of active folders inside the specified folder from the database
+        List<Folder> subFolders = Folder.findAllByFolderAndStatus(folder, 'ACTIVE')
+
+        // Sort the subfolders list by id
+        subFolders.sort { it.id }
+
+        // Build FolderData for each subfolder and store them in a list
+        List<FolderData> folderDataList = subFolders.collect { buildFolderData(it) }
+
+        return folderDataList
+    }
+
+    // Service method to list folders inside the root of a company
+    List<FolderData> listFoldersInsideRootFolder(Long companyId) {
+        log.info("[listFoldersInsideRootFolder] Service To List Folders Inside Root Folder for Company ID: ${companyId}")
+
+        // Retrieve the company by ID
+        Company company = Company.get(companyId)
+
+        // Check if the company exists
+        if (company == null) {
+            log.error("Company with ID $companyId not found")
+            throw new RuntimeException("Company not found: $companyId")
+        }
+
+        // Retrieve the root folder for the specified company from the database
+        Folder rootFolder = Folder.findByCompanyAndFolderIsNullAndStatus(company, 'ACTIVE')
+
+        // Check if the root folder exists
+        if (rootFolder == null) {
+            log.error("Root folder not found for Company ID $companyId")
+            throw new RuntimeException("Root folder not found for Company ID: $companyId")
+        }
+
+        // Retrieve a list of active child folders under the root folder
+        List<Folder> childFolders = Folder.findAllByFolderAndStatus(rootFolder, 'ACTIVE')
+
+        // Sort the child folders list by id
+        childFolders.sort { it.id }
+
+        // Build FolderData for each child folder and store them in a list
+        List<FolderData> folderDataList = childFolders.collect { buildFolderData(it) }
+
+        return folderDataList
+    }
+
+    // Service method to update a Folder's name
+    FolderData updateFolderName(Long folderId, String name) {
+        log.info("[updateFolderName] Service To Update Folder Name with ID: ${folderId}")
+
         // Check if the folder exists
         Folder folder = Folder.get(folderId)
         if (folder == null) {
@@ -90,23 +224,49 @@ class FolderService {
         return buildFolderData(folder)
     }
 
-    // Service method to delete a Folder
-    void deleteFolder(Long folderId) {
+    // Service method to move a Folder to a new parent Folder
+    FolderData moveFolder(Long folderId, Long newFolderId) {
+        log.info("[moveFolder] Service To Move Folder with ID: ${folderId} to New Parent Folder ID: ${newFolderId}")
+
         // Check if the folder exists
-        Folder folder = Tag.get(folderId)
+        Folder folder = Folder.get(folderId)
         if (folder == null) {
-            throw new IllegalArgumentException("Tag with id $folderId does not exist")
+            throw new IllegalArgumentException("Folder with id $folderId does not exist")
         }
 
-        // Delete the folder
-        folder.delete()
+        // Check if the newFolder exists
+        Folder newfolder = Folder.get(newFolderId)
+        if (folder == null) {
+            throw new IllegalArgumentException("Folder with id $folderId does not exist")
+        }
+
+        // Update the folder
+        folder.folder = newfolder
+        folder.save(flush: true)
+
+        // Return the updated FolderData
+        return buildFolderData(folder)
+    }
+
+    // Service method to delete a Folder by updating its status and recursively delete nested folders and documents
+    void deleteFolder(Long folderId) {
+        // Log a message indicating the service operation
+        log.info("[deleteFolder] Service To Delete Folder with ID: ${folderId}")
+
+        // Retrieve the Folder instance with the given ID from the database
+        Folder folder = Folder.get(folderId)
+
+        // Check if the retrieved Folder instance is null and throw an exception if it is
+        if (folder == null) {
+            throw new RuntimeException("Folder not found");
+        }
+
         // Retrieve the list of documents contained in the folder
         List<Document> documents = Document.findAllByFolder(folder)
 
         // Update the status of each document to "DELETED"
         documents.each { document ->
             document.status = 'DELETED'
-            document.deletedDate = new Date()
             document.save()
         }
 
@@ -120,7 +280,6 @@ class FolderService {
 
         // Update the status of the folder to "DELETED"
         folder.status = 'DELETED'
-        folder.deletedDate = new Date()
         folder.save()
     }
 
@@ -168,5 +327,55 @@ class FolderService {
 
         // Build FolderData and return it
         return new FolderData(folder);
+    }
+
+    // Method to get folder size
+    public long calculateTotalQuotaUsed(int folderId) {
+        Folder folder = Folder.get(folderId);
+
+        if (folder == null) {
+            throw new IllegalArgumentException("Folder with id " + folderId + " does not exist");
+        }
+        // Get folder path
+        Path folderPath = Paths.get(FileLocationUtil.rootPath()).resolve(folder.uuid);
+
+        // Calculate total size
+        long totalSize = calculateFolderSize(folderPath);
+
+        double totalSizeInGB = (double) totalSize / (1024 * 1024 * 1024);
+
+        return totalSizeInGB;
+    }
+
+    // Recursive method to calculate folder size
+    private long calculateFolderSize(Path folderPath) {
+        long totalSize = 0;
+
+        try {
+            Files.walkFileTree(folderPath, EnumSet.noneOf(FileVisitOption.class), Integer.MAX_VALUE, new java.nio.file.SimpleFileVisitor<Path>() {
+                @Override
+                FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
+                    totalSize += attrs.size();
+                    return FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                FileVisitResult visitFileFailed(Path file, IOException exc) {
+                    // Handle the error, if necessary
+                    return FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                FileVisitResult postVisitDirectory(Path dir, IOException exc) {
+                    // Continue visiting
+                    return FileVisitResult.CONTINUE;
+                }
+            });
+        } catch (IOException e) {
+            log.error("Error calculating folder size", e);
+            // Handle the exception according to your application's requirements
+        }
+
+        return totalSize;
     }
 }

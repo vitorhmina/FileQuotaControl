@@ -13,6 +13,7 @@ import java.time.LocalDate
 @Transactional
 class FolderJob extends FolderService {
 
+    @Scheduled(cron = "*/30 * * * * ?")
     void execute() {
         List<Folder> foldersToDelete = findFoldersToDelete()
 

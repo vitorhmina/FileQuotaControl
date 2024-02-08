@@ -116,7 +116,6 @@ class DeletedItemService {
 
         // Update the folder status to ACTIVE
         folder.setStatus("ACTIVE");
-        folder.setDeletedDate()
         folder.save(flush: true);
 
         // Restore folders inside the folder
@@ -148,7 +147,6 @@ class DeletedItemService {
 
         // Update the document status to ACTIVE
         document.status = 'ACTIVE'
-        document.deletedDate = null
         document.save(flush: true)
 
         log.info("Document with ID $documentId restored to ACTIVE state")

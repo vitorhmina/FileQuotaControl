@@ -2,24 +2,24 @@ package com.filequotacontrol.app
 
 class Document {
     Long id
-    String title
+    String uuid
+    String name
     String description
     Date creationDate
     String status
     User user
     Company company
     Folder folder
-    Date deletedDate
 
     static constraints = {
-        title blank: false, nullable: false
+        uuid blank: false, nullable: false
+        name blank: false, nullable: false
         description nullable: true
         creationDate blank: false, nullable: false
         status blank: false, nullable: false
         user blank: false, nullable: false
         company blank: false, nullable: false
         folder nullable: true
-        deletedDate nullable: true
     }
 
     static mapping = {

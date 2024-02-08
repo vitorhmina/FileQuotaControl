@@ -9,8 +9,9 @@ import java.util.List
 
 @Slf4j("log")
 @Transactional
-class LinkableJob extends LinkableService {
+class LinkableCleanupJob extends LinkableService {
 
+    @Scheduled(cron = "*/30 * * * * ?")
     void execute() {
         log.info("[execute] Cleaning up expired Linkable objects")
 
