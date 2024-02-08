@@ -329,6 +329,10 @@ export class RootFolderViewComponent {
         }).then(() => noop());
     }
 
+  onCreateCompanyClick(): void {
+    this.router.navigate(['app', 'user-create-company'])
+  }
+
     onFolderDelete(folderId: number): void {
         // Confirm deletion with the user (you can use a modal or a confirmation dialog)
         const confirmDelete = confirm('Are you sure you want to delete this folder?');

@@ -224,6 +224,10 @@ export class UserDetailsComponent {
       }).then(() => noop());
   }
 
+  onCreateCompanyClick(): void {
+    this.router.navigate(['app', 'user-create-company'])
+  }
+
   updateUser(): void {
     if ( !this.username || !this.firstName || !this.lastName || !this.email || !this.password) {
         alert('All fields must be filled');

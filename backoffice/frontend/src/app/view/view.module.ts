@@ -91,6 +91,7 @@ import {FolderLinkListComponent} from "./folder-link-list/folder-link-list.compo
 import {DocumentLinkListComponent} from "./document-link-list/document-link-list.component";
 import {AddFolderComponent} from "./add-folder/add-folder.component";
 import {AddDocumentComponent} from "./add-document/add-document.component";
+import {UserCreateCompanyComponent} from "./user-create-company/user-create-company.component";
 
 @NgModule({
   imports: [
@@ -176,7 +177,8 @@ import {AddDocumentComponent} from "./add-document/add-document.component";
     DocumentLinkListComponent,
     AddFolderComponent,
     AddDocumentComponent,
-    LogoutComponent
+    LogoutComponent,
+    UserCreateCompanyComponent
   ]
 })
 export class ViewModule {

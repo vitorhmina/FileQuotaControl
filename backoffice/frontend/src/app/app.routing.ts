@@ -85,6 +85,7 @@ import {FolderLinkListComponent} from "./view/folder-link-list/folder-link-list.
 import {DocumentLinkListComponent} from "./view/document-link-list/document-link-list.component";
 import {AddFolderComponent} from "./view/add-folder/add-folder.component";
 import {AddDocumentComponent} from "./view/add-document/add-document.component";
+import { UserCreateCompanyComponent } from "./view/user-create-company/user-create-company.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -505,6 +506,12 @@ export const viewsRoutes: Route[] = [{
     canActivate: [AuthenticationGuard],
     data: {permissions: {only: []}},
     component: CompanyListComponent
+  },
+  {
+    path: 'user-create-company',
+    canActivate: [AuthenticationGuard],
+    data: {permissions: {only: []}},
+    component: UserCreateCompanyComponent
   },
   {
     path: 'add-folder',

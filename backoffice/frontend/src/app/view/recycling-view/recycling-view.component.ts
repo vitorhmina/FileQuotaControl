@@ -326,6 +326,9 @@ export class RecyclingViewComponent {
         }).then(() => noop());
     }
 
+  onCreateCompanyClick(): void {
+    this.router.navigate(['app', 'user-create-company'])
+  }
     onFolderRestore(folderId: number): void {
         const confirmRestore = confirm('Are you sure you want to restore this folder?');
         if (confirmRestore) {

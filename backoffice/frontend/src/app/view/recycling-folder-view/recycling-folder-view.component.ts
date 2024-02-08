@@ -595,4 +595,8 @@ export class RecyclingFolderViewComponent {
       }
     );
   }
+
+  onCreateCompanyClick(): void {
+    this.router.navigate(['app', 'user-create-company'])
+  }
 }

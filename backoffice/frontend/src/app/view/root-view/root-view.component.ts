@@ -662,4 +662,8 @@ export class RootViewComponent {
     );
   }
 
+  onCreateCompanyClick(): void {
+    this.router.navigate(['app', 'user-create-company'])
+  }
+
 }

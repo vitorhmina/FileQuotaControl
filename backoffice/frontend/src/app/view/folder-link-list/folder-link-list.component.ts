@@ -333,4 +333,8 @@ export class FolderLinkListComponent {
                 }
             );
     }
+
+  onCreateCompanyClick(): void {
+    this.router.navigate(['app', 'user-create-company'])
+  }
 }

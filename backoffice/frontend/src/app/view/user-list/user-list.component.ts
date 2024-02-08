@@ -82,6 +82,10 @@ export class UserListComponent {
     });
   }
 
+  onCreateCompanyClick(): void {
+    this.router.navigate(['app', 'user-create-company'])
+  }
+
     private refreshLoggedInUser(): void {
         this.loggedInUserData = this.authenticationService.getUserData();
     }
