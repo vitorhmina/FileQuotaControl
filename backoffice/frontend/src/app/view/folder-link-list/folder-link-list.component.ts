@@ -298,19 +298,6 @@ export class FolderLinkListComponent {
             );
     }
 
-    onDownload() {
-        this.linkableService.downloadLinkable(this.publicLink).subscribe(
-            (data: Blob) => {
-                // Assuming the server returns a Blob
-                const blob = new Blob([data], {type: 'application/octet-stream'});
-            },
-            (error) => {
-                // Handle the download error
-                console.error('Error downloading document:', error);
-            }
-        );
-    }
-
     onDocumentAdd(): void {
         this.folderService.getRootFolderById(this.selectedCompanyId)
             .pipe(first())

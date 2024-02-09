@@ -65,6 +65,7 @@ class LinkableController {
 
     // Controller method to download a folder or document based on the public link
     def downloadLinkable() {
+
         String publicLink = params.publicLink
 
         File downloadedFile = linkableService.downloadLinkable(publicLink)

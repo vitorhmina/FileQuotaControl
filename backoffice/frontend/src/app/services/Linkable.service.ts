@@ -35,7 +35,7 @@ export class LinkableService {
     return this.http.delete<LinkableData[]>(`${Settings.API_URL}/linkable/delete/${linkableId}`);
   }
 
-  downloadLinkable(publicLink: string): Observable<Blob> {
+  downloadPublicLinkable(publicLink: string): Observable<Blob> {
 
     return this.http.get(`${Settings.API_URL}/linkable/download/${publicLink}`, {
       responseType: 'blob',
@@ -44,6 +44,18 @@ export class LinkableService {
         console.error('Error during document download:', error);
         throw error;
       })
+    );
+  }
+
+  downloadPrivateLinkable(publicLink: string, user): Observable<Blob> {
+
+    return this.http.get(`${Settings.API_URL}/linkable/download/${publicLink}`, {
+      responseType: 'blob',
+    }).pipe(
+        catchError((error: any) => {
+          console.error('Error during document download:', error);
+          throw error;
+        })
     );
   }
 }

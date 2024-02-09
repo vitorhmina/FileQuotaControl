@@ -44,7 +44,6 @@ export class DocumentLinkListComponent {
 
   selectedDocumentId: number;
   interval: number;
-  publicLink: string;
 
   selectedFolderId: number;
 
@@ -297,19 +296,6 @@ export class DocumentLinkListComponent {
                     console.error('Error fetching user role:', error);
                 }
             );
-    }
-
-    onDownload() {
-        this.linkableService.downloadLinkable(this.publicLink).subscribe(
-            (data: Blob) => {
-                // Assuming the server returns a Blob
-                const blob = new Blob([data], {type: 'application/octet-stream'});
-            },
-            (error) => {
-                // Handle the download error
-                console.error('Error downloading document:', error);
-            }
-        );
     }
 
     onDocumentAdd(): void {
