@@ -109,7 +109,8 @@
 
     <div class="details-container">
       <img class="user-icon" src="https://c.animaapp.com/QvgX1ppq/img/folder-2.svg"/>
-      <input class="input" type="text" placeholder=" Name" [(ngModel)]="name"/>
+      <input class="input" id="folder-input" type="file" webkitdirectory (change)="onFolderSelected($event)">
+      <input class="input" id="name" type="text" placeholder=" Folder Name" [(ngModel)]="name"/>
       <button class="update-button" (click)="createFolder()">
         Create Folder
       </button>

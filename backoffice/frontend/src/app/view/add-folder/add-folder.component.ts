@@ -17,6 +17,7 @@ import {UserCompanyService} from "../../services/UserCompany.service";
 import {UserService} from "../../services/User.service";
 import {UserTypeData} from "../../model/UserTypeData";
 import {UserTypeService} from "../../services/UserType.service";
+import { switchMap } from 'rxjs/operators';
 
 @Component({
     selector: 'fqc-home',
@@ -41,9 +42,13 @@ export class AddFolderComponent {
   name: string;
   selectedFolderId: number;
 
+  file: File;
+  selectedFiles: FileList | null = null;
+
   constructor(
     private readonly companyService: CompanyService,
     private readonly folderService : FolderService,
+    private readonly documentService : DocumentService,
     private readonly authenticationService: AuthenticationService,
     private readonly router: Router,
     private readonly route: ActivatedRoute
@@ -212,27 +217,51 @@ export class AddFolderComponent {
   }
 
   createFolder(): void {
-    if ( !this.name) {
-        alert('All fields must be filled');
-    }else {
-      this.folderService.createFolder(this.name, this.selectedCompanyId, this.selectedFolderId)
-          .pipe(first())
-          .subscribe((result: FolderData) => {
-              if (result) {
-                this.router.navigate(['app', 'root-folder-view'], {
-                  queryParams: {
-                    companyId: this.selectedCompanyId,
-                    folderId: this.selectedFolderId,
-                    selectedItem: this.selectedItem,
-                    selectedTopBarOption: this.selectedTopBarOption,
-                  },
-                }).then(() => noop());
-              }
-          });
+    if (!this.name) {
+      alert('Folder name is required');
+      return;
     }
+
+    if (!this.selectedFiles || this.selectedFiles.length === 0) {
+      alert('Please select a folder');
+      return;
+    }
+
+    // Criar a pasta
+    this.folderService.createFolder(this.name, this.selectedCompanyId, this.selectedFolderId)
+      .pipe(
+        first(),
+        switchMap((result: FolderData) => {
+          if (result) {
+            // Se a pasta foi criada com sucesso, criar documentos para cada arquivo na pasta
+            const filePromises = [];
+            for (let i = 0; i < this.selectedFiles.length; i++) {
+              const file = this.selectedFiles[i];
+              if (file.type !== 'application/x-directory') {
+                // Criar documento para cada arquivo na pasta
+                filePromises.push(this.documentService.createDocument(file.name, '', result.folderId, file).toPromise());
+              }
+            }
+            return Promise.all(filePromises);
+          } else {
+            return Promise.resolve([]);
+          }
+        })
+      )
+      .subscribe(() => {
+        // Depois que os documentos forem criados, navegue para a visualização da pasta raiz
+        this.router.navigate(['app', 'root-folder-view'], {
+          queryParams: {
+            companyId: this.selectedCompanyId,
+            folderId: this.selectedFolderId,
+            selectedItem: this.selectedItem,
+            selectedTopBarOption: this.selectedTopBarOption,
+          },
+        });
+      });
   }
 
-onDocumentAdd(): void {
+  onDocumentAdd(): void {
         this.folderService.getRootFolderById(this.selectedCompanyId)
             .pipe(first())
             .subscribe(
@@ -253,7 +282,7 @@ onDocumentAdd(): void {
                     console.error('Error fetching user details:', error);
                 }
             );
-    }
+  }
 
   getRemainingQuota(): void {
     this.companyService.getTotalQuota(this.selectedCompanyId).subscribe(
@@ -294,5 +323,9 @@ onDocumentAdd(): void {
 
   onCreateCompanyClick(): void {
     this.router.navigate(['app', 'user-create-company'])
+  }
+
+  onFolderSelected(event: any): void {
+    this.selectedFiles = event.target.files;
   }
 }
