@@ -36,7 +36,7 @@
 
     </div>
     <div class="lower-menu">
-      <div class="company-list" *ngIf="showCompanyList && companyList && companyList.length > 0">
+      <div class="company-list" *ngIf="showCompanyList && companyList">
         <div class="list-company" (click)="onCreateCompanyClick()">
           <div class="label">Create Company</div>
           <img class="add-company" src="https://cdn.builder.io/api/v1/image/assets/TEMP/393c7ad7b0961556ffae835b91f0c9590819e16fcbcfc59ee9c40ab782915cf9?">
@@ -48,6 +48,7 @@
           </div>
         </ng-container>
       </div>
+
 
       <div class="list-item" (click)="toggleCompanyList()">
         <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />

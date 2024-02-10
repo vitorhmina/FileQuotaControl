@@ -9,11 +9,11 @@ import java.util.List
 
 @Slf4j("log")
 @Transactional
-class LinkableJob extends LinkableService {
+class LinkableJob {
 
-    @Scheduled(cron = "*/30 * * * * ?")
+    @Scheduled(cron = "*/15 * * * * ?")
     void execute() {
-        log.info("[execute] Cleaning up expired Linkable objects")
+        log.info("ChronJob to delete expired outdated linkable objects")
 
         List<Linkable> linkablesToDelete = findExpiredLinkables()
 

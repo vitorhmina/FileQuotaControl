@@ -13,10 +13,11 @@ import java.time.LocalDate
 
 @Slf4j("log")
 @Transactional
-class DocumentJob extends DocumentService {
+class DocumentJob {
 
     @Scheduled(cron = "*/30 * * * * ?")
     void execute() {
+        log.info("ChronJob to delete documents in recycling for more than 30 days")
         List<Document> documentsToDelete = findDocumentsToDelete()
 
         // Delete documents from the database and the server folder
