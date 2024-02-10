@@ -202,7 +202,7 @@ export class UserCreateCompanyComponent implements OnInit {
       .pipe(first())
       .subscribe((result: CompanyData) => {
         if (result) {
-          this.router.navigate(['app', 'company-list']).then(() => noop());
+          this.router.navigate(['app', 'root-view']).then(() => noop());
         }
       });
   }

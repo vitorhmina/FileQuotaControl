@@ -216,7 +216,7 @@ export class AddFolderComponent {
       }).then(() => noop());
   }
 
-  createFolder(): void {
+  async createFolder(): Promise<void> {
     if (!this.name) {
       alert('Folder name is required');
       return;
@@ -227,39 +227,44 @@ export class AddFolderComponent {
       return;
     }
 
-    // Criar a pasta
-    this.folderService.createFolder(this.name, this.selectedCompanyId, this.selectedFolderId)
-      .pipe(
-        first(),
-        switchMap((result: FolderData) => {
-          if (result) {
-            // Se a pasta foi criada com sucesso, criar documentos para cada arquivo na pasta
-            const filePromises = [];
-            for (let i = 0; i < this.selectedFiles.length; i++) {
-              const file = this.selectedFiles[i];
-              if (file.type !== 'application/x-directory') {
-                // Criar documento para cada arquivo na pasta
-                filePromises.push(this.documentService.createDocument(file.name, '', result.folderId, file).toPromise());
-              }
-            }
-            return Promise.all(filePromises);
-          } else {
-            return Promise.resolve([]);
-          }
-        })
-      )
-      .subscribe(() => {
-        // Depois que os documentos forem criados, navegue para a visualização da pasta raiz
-        this.router.navigate(['app', 'root-folder-view'], {
-          queryParams: {
-            companyId: this.selectedCompanyId,
-            folderId: this.selectedFolderId,
-            selectedItem: this.selectedItem,
-            selectedTopBarOption: this.selectedTopBarOption,
-          },
-        });
-      });
+    const folderData = await this.folderService.createFolder(this.name, this.selectedCompanyId, this.selectedFolderId).toPromise();
+    const rootFolderId = folderData.folderId;
+
+    for (let i = 0; i < this.selectedFiles.length; i++) {
+      const file = this.selectedFiles[i];
+      const path = file.webkitRelativePath; // Obter o caminho do arquivo
+
+      if (path && path.includes('/')) {
+        const folders = path.split('/');
+
+        let currentFolderId = rootFolderId;
+
+        for (let j = 0; j < folders.length - 1; j++) {
+          const folderName = folders[j];
+          const subFolderData = await this.folderService.createFolder(folderName, this.selectedCompanyId, currentFolderId).toPromise();
+          currentFolderId = subFolderData.folderId;
+        }
+
+        const fileName = folders[folders.length - 1];
+        await this.documentService.createDocument(fileName, '', currentFolderId, file).toPromise();
+      } else {
+        await this.documentService.createDocument(file.name, '', rootFolderId, file).toPromise();
+      }
+    }
+
+    // Navegar para a visualização da pasta raiz
+    this.router.navigate(['app', 'root-folder-view'], {
+      queryParams: {
+        companyId: this.selectedCompanyId,
+        folderId: this.selectedFolderId,
+        selectedItem: this.selectedItem,
+        selectedTopBarOption: this.selectedTopBarOption,
+      },
+    });
   }
+
+
+
 
   onDocumentAdd(): void {
         this.folderService.getRootFolderById(this.selectedCompanyId)
@@ -326,6 +331,24 @@ export class AddFolderComponent {
   }
 
   onFolderSelected(event: any): void {
+    // Obtém os arquivos selecionados
     this.selectedFiles = event.target.files;
+
+    // Verifica se há arquivos selecionados
+    if (this.selectedFiles && this.selectedFiles.length > 0) {
+      console.log("Arquivos selecionados:");
+
+      // Itera sobre cada arquivo selecionado para registrar suas informações
+      for (let i = 0; i < this.selectedFiles.length; i++) {
+        const file = this.selectedFiles[i];
+        console.log("Nome do arquivo:", file.name);
+        console.log("Tipo do arquivo:", file.type);
+        console.log("Tamanho do arquivo:", file.size, "bytes");
+        console.log("Caminho do arquivo:", file.webkitRelativePath); // Verifica se o navegador suporta webkitRelativePath
+        console.log("---------------------------------------------");
+      }
+    } else {
+      console.log("Nenhum arquivo selecionado.");
+    }
   }
 }
