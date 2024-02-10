@@ -6,10 +6,10 @@ import {LinkableService} from "../../services/Linkable.service";
 
 @Component({
   selector: 'fqc-login1',
-  templateUrl: './download.component.html',
-  styleUrls: ['./download.component.less']
+  templateUrl: './download-company.component.html',
+  styleUrls: ['./download-company.component.less']
 })
-export class DownloadComponent {
+export class DownloadCompanyComponent {
   private redirectRoute = ['app', 'root-view'];
 
   username: string;
@@ -17,17 +17,17 @@ export class DownloadComponent {
 
   constructor(private readonly authenticationService: AuthenticationService, private linkableService: LinkableService, private readonly router: Router, private route: ActivatedRoute) {
     if (this.authenticationService.getUserData()) {
-      //this.router.navigate(this.redirectRoute).then(() => noop());
-      alert("Is logged in")
-      this.onDownload(this.route.snapshot.paramMap.get("id"))
+      const companyId = +this.route.snapshot.paramMap.get("companyId");
+
+      this.onDownload(this.route.snapshot.paramMap.get("id"), companyId)
     }
     else {
-      alert("Ask login and process download")
+      alert("To process this download you must log in.")
     }
   }
 
-  onDownload(id: string) {
-    this.linkableService.downloadPublicLinkable(id,).subscribe(
+  onDownload(id: string, companyId: number) {
+    this.linkableService.downloadCompanyLinkable(id, companyId).subscribe(
       (data: Blob) => {
         // Assuming the server returns a Blob
         const blob = new Blob([data], {type: 'application/octet-stream'});
@@ -39,9 +39,18 @@ export class DownloadComponent {
     );
   }
 
+
   onLogin(): void {
     this.authenticationService.login(this.username, this.password, this.redirectRoute);
+    console.log(this.route.snapshot.paramMap.get("companyId"))
+    const companyId = +this.route.snapshot.paramMap.get("companyId");
+    console.log(companyId)
+
+    // Assuming login is synchronous and you want to proceed with download after login
+    this.onDownload(this.route.snapshot.paramMap.get("id"), companyId);
   }
+
+
 
   onRegister() {
     this.router.navigate(['register']).then(() => noop());

@@ -7,10 +7,3 @@ CREATE TABLE TAG_ASSOCIATION (
     FOREIGN KEY (folder_id) REFERENCES FOLDER(id),
     FOREIGN KEY (document_id) REFERENCES DOCUMENT(id)
 );
-/*
-INSERT INTO TAG_ASSOCIATION (tag_id, folder_id, document_id)
-VALUES (1, null, 1);
-
-INSERT INTO TAG_ASSOCIATION (tag_id, folder_id, document_id)
-VALUES (1, 1, null);
-*/

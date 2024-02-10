@@ -6,7 +6,7 @@ import {NgxPermissionsModule} from 'ngx-permissions';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {ModalModule} from 'ngx-bootstrap';
 import {HomeComponent} from './home/home.component';
-import {DownloadComponent} from './download/download.component';
+import {DownloadPublicComponent} from './download-public/download-public.component';
 import {LoginComponent} from './login/login.component';
 import {LogoutComponent} from './logout/logout.component';
 
@@ -91,6 +91,7 @@ import {DocumentLinkListComponent} from "./document-link-list/document-link-list
 import {AddFolderComponent} from "./add-folder/add-folder.component";
 import {AddDocumentComponent} from "./add-document/add-document.component";
 import {UserCreateCompanyComponent} from "./user-create-company/user-create-company.component";
+import {DownloadCompanyComponent} from "./download-company/download-company.component";
 
 @NgModule({
   imports: [
@@ -156,7 +157,8 @@ import {UserCreateCompanyComponent} from "./user-create-company/user-create-comp
     ListFolderLinksComponent,
     ListDocumentLinksComponent,
     LoginComponent,
-    DownloadComponent,
+    DownloadPublicComponent,
+    DownloadCompanyComponent,
     RegisterComponent,
     CompanyEmployeesComponent,
     AddUserComponent,

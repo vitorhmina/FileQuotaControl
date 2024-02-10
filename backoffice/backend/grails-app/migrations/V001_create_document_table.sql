@@ -13,8 +13,3 @@ CREATE TABLE DOCUMENT (
     FOREIGN KEY (company_id)   REFERENCES COMPANY(id),
     FOREIGN KEY (folder_id)    REFERENCES FOLDER(id)
 );
-/*
-INSERT INTO DOCUMENT (name, description, creation_date, status, user_id, company_id, folder_id)
-VALUES ('First Document', 'description', NOW(), 'ACTIVE', 1, 1, 1);
-
-*/

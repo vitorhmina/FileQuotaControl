@@ -6,6 +6,3 @@ CREATE TABLE USER_COMPANY (
     FOREIGN KEY (user_id)    REFERENCES USER(id),
     FOREIGN KEY (company_id) REFERENCES COMPANY(id)
 );
-
-INSERT INTO USER_COMPANY (role, user_id, company_id)
-VALUES ('owner', 1, 1);

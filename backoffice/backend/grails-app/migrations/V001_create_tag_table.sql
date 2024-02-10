@@ -5,6 +5,3 @@ CREATE TABLE TAG (
     company_id   BIGINT              NOT NULL,
     FOREIGN KEY (company_id) REFERENCES COMPANY(id)
 );
-
-INSERT INTO TAG (label, color, company_id)
-VALUES ('Important', '#F00000', 1);

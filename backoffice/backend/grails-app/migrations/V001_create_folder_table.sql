@@ -12,7 +12,3 @@ CREATE TABLE FOLDER (
     FOREIGN KEY (company_id)  REFERENCES COMPANY(id),
     FOREIGN KEY (folder_id)  REFERENCES Folder(id)
 );
-/*
-INSERT INTO FOLDER(name, creation_date, status, user_id, company_id, folder_id)
-VALUES ('Company Root', NOW(), 'ACTIVE', 1, 1, null);
-*/

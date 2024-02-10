@@ -9,17 +9,33 @@ import { LinkableData } from '../model/LinkableData';
 export class LinkableService {
   constructor(private readonly http: HttpClient) {}
 
-  generateDocumentLink(interval: number, documentId: number): Observable<LinkableData> {
-    return this.http.post<LinkableData>(`${Settings.API_URL}/linkable/documentLink`, {
+  generatePublicDocumentLink(interval: number, documentId: number): Observable<LinkableData> {
+    return this.http.post<LinkableData>(`${Settings.API_URL}/linkable/public/documentLink`, {
       interval: interval,
       documentId: documentId
     });
   }
 
-  generateFolderLink(interval: number, folderId: number): Observable<LinkableData> {
-    return this.http.post<LinkableData>(`${Settings.API_URL}/linkable/folderLink`, {
+  generatePublicFolderLink(interval: number, folderId: number): Observable<LinkableData> {
+    return this.http.post<LinkableData>(`${Settings.API_URL}/linkable/public/folderLink`, {
       interval: interval,
       folderId: folderId
+    });
+  }
+
+  generateCompanyDocumentLink(interval: number, documentId: number, companyId: number): Observable<LinkableData> {
+    return this.http.post<LinkableData>(`${Settings.API_URL}/linkable/company/documentLink`, {
+      interval: interval,
+      documentId: documentId,
+      companyId: companyId
+    });
+  }
+
+  generateCompanyFolderLink(interval: number, folderId: number, companyId: number): Observable<LinkableData> {
+    return this.http.post<LinkableData>(`${Settings.API_URL}/linkable/company/folderLink`, {
+      interval: interval,
+      folderId: folderId,
+      companyId: companyId
     });
   }
 
@@ -37,7 +53,7 @@ export class LinkableService {
 
   downloadPublicLinkable(publicLink: string): Observable<Blob> {
 
-    return this.http.get(`${Settings.API_URL}/linkable/download/${publicLink}`, {
+    return this.http.get(`${Settings.API_URL}/download/public/${publicLink}`, {
       responseType: 'blob',
     }).pipe(
       catchError((error: any) => {
@@ -47,9 +63,8 @@ export class LinkableService {
     );
   }
 
-  downloadPrivateLinkable(publicLink: string, user): Observable<Blob> {
-
-    return this.http.get(`${Settings.API_URL}/linkable/download/${publicLink}`, {
+  downloadCompanyLinkable(publicLink: string, companyId: number): Observable<Blob> {
+    return this.http.get(`${Settings.API_URL}/download/company/${companyId}/${publicLink}`, {
       responseType: 'blob',
     }).pipe(
         catchError((error: any) => {

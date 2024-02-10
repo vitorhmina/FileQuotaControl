@@ -66,7 +66,7 @@ export class GenerateFolderLinkComponent {
       folderId: folderIdNumber;
 
       this.linkableService
-          .generateFolderLink(interval, folderIdNumber)
+          .generatePublicFolderLink(interval, folderIdNumber)
           .pipe(first())
           .subscribe((result: LinkableData) => {
             if (result) {

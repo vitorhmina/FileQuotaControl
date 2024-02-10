@@ -76,6 +76,7 @@ export class RootViewComponent {
 
     this.selectedItem = 'Overview';
     this.selectedTopBarOption = 'Documents';
+    this.showCompanyList = true;
 
     this.refreshFoldersAndTags();
     this.refreshLoggedInUser();

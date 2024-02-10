@@ -46,7 +46,9 @@ export class FolderLinkListComponent {
   interval: number;
   publicLink: string;
 
-    constructor(
+  selectedRadioButtonValue: string;
+
+  constructor(
     private readonly companyService: CompanyService,
     private readonly userCompanyService: UserCompanyService,
     private readonly linkableService: LinkableService,
@@ -285,17 +287,34 @@ export class FolderLinkListComponent {
     onGenerate() {
         const interval: number = +this.interval;
 
-        this.linkableService
-            .generateFolderLink( interval, this.selectedFolderId)
-            .pipe(first())
-            .subscribe(
-                (linkableData: LinkableData) => {
-                    this.refreshLinkableList();
-                },
-                (error) => {
-                    console.error('Error fetching user role:', error);
-                }
-            );
+        if (this.selectedRadioButtonValue === 'public') {
+            // Logic for public link generation
+            this.linkableService
+                .generatePublicFolderLink(interval, this.selectedFolderId)
+                .pipe(first())
+                .subscribe(
+                    (linkableData: LinkableData) => {
+                        this.refreshLinkableList();
+                    },
+                    (error) => {
+                        console.error('Error generating public link:', error);
+                    }
+                );
+        } else if (this.selectedRadioButtonValue === 'company') {
+            // Logic for company-specific link generation
+            const selectedCompanyId: number = this.selectedCompanyId;
+            this.linkableService
+                .generateCompanyFolderLink(interval, this.selectedFolderId, selectedCompanyId)
+                .pipe(first())
+                .subscribe(
+                    (linkableData: LinkableData) => {
+                        this.refreshLinkableList();
+                    },
+                    (error) => {
+                        console.error('Error generating company-specific link:', error);
+                    }
+                );
+        }
     }
 
     onDocumentAdd(): void {

@@ -8,25 +8,49 @@ class LinkableController {
 
     LinkableService linkableService;
 
-    // Controller method to generate a link for a document
-    def generateDocumentLink() {
+    // Controller method to generate a public link for a document
+    def generatePublicDocumentLink() {
         def requestData = request.getJSON() as Map
 
         Integer interval = requestData.interval
         Long documentId = requestData.documentId
 
-        LinkableData result = linkableService.generateDocumentLink(interval, documentId)
+        LinkableData result = linkableService.generatePublicDocumentLink(interval, documentId)
         render(result as JSON)
     }
 
-    // Controller method to generate a link for a folder
-    def generateFolderLink() {
+    // Controller method to generate a public link for a folder
+    def generatePublicFolderLink() {
         def requestData = request.getJSON() as Map
 
         Integer interval = requestData.interval
         Long folderId = requestData.folderId
 
-        LinkableData result = linkableService.generateFolderLink(interval, folderId)
+        LinkableData result = linkableService.generatePublicFolderLink(interval, folderId)
+        render(result as JSON)
+    }
+
+    // Controller method to generate a company link for a document
+    def generateCompanyDocumentLink() {
+        def requestData = request.getJSON() as Map
+
+        Integer interval = requestData.interval
+        Long documentId = requestData.documentId
+        Long companyId = requestData.companyId
+
+        LinkableData result = linkableService.generateCompanyDocumentLink(interval, documentId, companyId)
+        render(result as JSON)
+    }
+
+    // Controller method to generate a company link for a folder
+    def generateCompanyFolderLink() {
+        def requestData = request.getJSON() as Map
+
+        Integer interval = requestData.interval
+        Long folderId = requestData.folderId
+        Long companyId = requestData.companyId
+
+        LinkableData result = linkableService.generateCompanyFolderLink(interval, folderId, companyId)
         render(result as JSON)
     }
 
@@ -64,11 +88,26 @@ class LinkableController {
     }
 
     // Controller method to download a folder or document based on the public link
-    def downloadLinkable() {
+    def downloadPublicLinkable() {
 
         String publicLink = params.publicLink
 
-        File downloadedFile = linkableService.downloadLinkable(publicLink)
+        File downloadedFile = linkableService.downloadPublicLinkable(publicLink)
+
+        response.setHeader('Content-Disposition', "attachment; filename=${downloadedFile.name}")
+        response.outputStream << downloadedFile.bytes
+    }
+
+    // Controller method to download a folder or document based on the company link
+    def downloadCompanyLinkable() {
+
+        String publicLink = params.publicLink
+        Long companyId = params.companyId
+
+        log.info("[downloadCompanyLinkable] Controller method called with companyId: ${companyId}")
+
+
+        File downloadedFile = linkableService.downloadCompanyLinkable(publicLink, companyId)
 
         response.setHeader('Content-Disposition', "attachment; filename=${downloadedFile.name}")
         response.outputStream << downloadedFile.bytes

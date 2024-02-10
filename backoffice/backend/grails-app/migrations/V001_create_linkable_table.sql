@@ -4,7 +4,9 @@ CREATE TABLE LINKABLE (
     public_link_expiration  DATETIME(6)         NOT NULL,
     document_id             BIGINT,
     folder_id               BIGINT,
+    company_id               BIGINT,
     FOREIGN KEY (document_id) REFERENCES DOCUMENT(id),
-    FOREIGN KEY (folder_id) REFERENCES FOLDER(id)
+    FOREIGN KEY (folder_id) REFERENCES FOLDER(id),
+    FOREIGN KEY (company_id) REFERENCES COMPANY(id)
 );
 

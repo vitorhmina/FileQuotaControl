@@ -86,7 +86,7 @@ export class GenerateDocumentLinkComponent {
       documentId: documentIdNumber;
 
       this.linkableService
-          .generateDocumentLink(interval, documentIdNumber)
+          .generatePublicDocumentLink(interval, documentIdNumber)
           .pipe(first())
           .subscribe((result: LinkableData) => {
             if (result) {

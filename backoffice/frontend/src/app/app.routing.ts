@@ -32,7 +32,7 @@ import {GenerateDocumentLinkComponent} from "./view/api-index/generate-document-
 
 import {CommonComponent} from './components/common/common.component';
 import {LoginComponent} from './view/login/login.component';
-import {DownloadComponent} from './view/download/download.component';
+import {DownloadPublicComponent} from './view/download-public/download-public.component';
 
 import {LogoutComponent} from './view/logout/logout.component';
 import {AuthenticationGuard} from './guards/authentication.guard';
@@ -86,6 +86,7 @@ import {DocumentLinkListComponent} from "./view/document-link-list/document-link
 import {AddFolderComponent} from "./view/add-folder/add-folder.component";
 import {AddDocumentComponent} from "./view/add-document/add-document.component";
 import { UserCreateCompanyComponent } from "./view/user-create-company/user-create-company.component";
+import {DownloadCompanyComponent} from "./view/download-company/download-company.component";
 
 export const viewsRoutes: Route[] = [{
   path: 'home',
@@ -517,7 +518,13 @@ export const viewsRoutes: Route[] = [{
     path: 'download/:id',
     canActivate: [],
     data: {permissions: {only: []}},
-    component: DownloadComponent
+    component: DownloadPublicComponent
+  },
+  {
+    path: 'download/:companyId/:id',
+    canActivate: [],
+    data: {permissions: {only: []}},
+    component: DownloadCompanyComponent
   },
 ];
 
