@@ -222,14 +222,27 @@ export class AddFolderComponent {
       return;
     }
 
+    // Se não há arquivos selecionados, criar apenas a pasta principal
     if (!this.selectedFiles || this.selectedFiles.length === 0) {
-      alert('Please select a folder');
+      await this.folderService.createFolder(this.name, this.selectedCompanyId, this.selectedFolderId).toPromise();
+
+      // Navegar para a visualização da pasta raiz
+      this.router.navigate(['app', 'root-folder-view'], {
+        queryParams: {
+          companyId: this.selectedCompanyId,
+          folderId: this.selectedFolderId,
+          selectedItem: this.selectedItem,
+          selectedTopBarOption: this.selectedTopBarOption,
+        },
+      });
+
       return;
     }
 
+    // Se há arquivos selecionados, criar a pasta principal e os subdocumentos
     const folderData = await this.folderService.createFolder(this.name, this.selectedCompanyId, this.selectedFolderId).toPromise();
     const rootFolderId = folderData.folderId;
-    const folderMap = new Map<string, number>(); // Alteração: Definindo o tipo do valor como number
+    const folderMap = new Map<string, number>(); // Mapa para armazenar IDs de pastas já criadas
 
     for (let i = 0; i < this.selectedFiles.length; i++) {
       const file = this.selectedFiles[i];
@@ -268,6 +281,7 @@ export class AddFolderComponent {
       },
     });
   }
+
 
 
   onDocumentAdd(): void {
