@@ -137,7 +137,8 @@
             <img class="user-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg" />
 
             <div class="company-title">{{ linkable.publicLink }}</div>
-            <div class="company-quota">{{ linkable.publicExpiration}}</div>
+            <div class="company-type">{{ linkable.linkType }}</div>
+            <div class="company-date">Expiration Date: {{ linkable.publicLinkExpiration }}</div>
 
             <div class="icon-container">
                 <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onLinkableDelete(linkable.linkableId)" />

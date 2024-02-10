@@ -39,6 +39,7 @@ class LinkableService {
         Linkable newLinkable = linkableService.createLink(interval)
 
         newLinkable.document = document;
+        newLinkable.linkType = "public";
 
         // Save the newLinkable
         newLinkable.save();
@@ -58,6 +59,7 @@ class LinkableService {
         Linkable newLinkable = linkableService.createLink(interval)
 
         newLinkable.folder = folder;
+        newLinkable.linkType = "public";
 
         // Save the newLinkable
         newLinkable.save();
@@ -84,6 +86,7 @@ class LinkableService {
 
         newLinkable.document = document;
         newLinkable.company = company;
+        newLinkable.linkType = "shared with company ${company.title}";
 
         // Save the newLinkable
         newLinkable.save();
@@ -110,13 +113,13 @@ class LinkableService {
 
         newLinkable.folder = folder;
         newLinkable.company = company;
+        newLinkable.linkType = "shared with company ${company.title}";
 
         // Save the newLinkable
         newLinkable.save();
 
         return buildLinkableData(newLinkable)
     }
-
 
     Linkable createLink(Integer interval) {
         log.info("[createTag] Service To Create Linkable")
@@ -128,6 +131,7 @@ class LinkableService {
         Linkable newLinkable = new Linkable(
                 publicLink: randomLink,
                 publicLinkExpiration: null,
+                linkType: null,
                 folder: null,
                 document: null,
                 company: null

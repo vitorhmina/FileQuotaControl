@@ -2,6 +2,7 @@ CREATE TABLE LINKABLE (
     id                      BIGINT AUTO_INCREMENT PRIMARY KEY,
     public_link             VARCHAR(255)        NOT NULL,
     public_link_expiration  DATETIME(6)         NOT NULL,
+    link_type             VARCHAR(255)        NOT NULL,
     document_id             BIGINT,
     folder_id               BIGINT,
     company_id               BIGINT,

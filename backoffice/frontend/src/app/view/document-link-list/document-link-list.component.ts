@@ -74,6 +74,8 @@ export class DocumentLinkListComponent {
     if (this.selectedCompanyId) {
       this.fetchUserRoleInCompany();
     }
+
+    this.getRemainingQuota();
   }
 
   private refreshCompaniesList(): void {
@@ -91,7 +93,18 @@ export class DocumentLinkListComponent {
             .pipe(first())
             .subscribe((result: LinkableData[]) => {
                 this.linkableList = result;
+
+                // Assuming 'publicLinkExpiration' is a property in LinkableData
+                this.linkableList.forEach((linkable: LinkableData) => {
+                    linkable.publicLinkExpiration = this.formatDate(linkable.publicLinkExpiration);
+                });
             });
+    }
+
+    private formatDate(isoDate: string): string {
+        const date = new Date(isoDate);
+        const formattedDate = date.toLocaleString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+        return formattedDate;
     }
 
     private refreshLoggedInUser(): void {
@@ -282,6 +295,43 @@ export class DocumentLinkListComponent {
 
     onSettings() {
       this.router.navigate(['app', 'User', 'details']).then(() => noop());
+    }
+
+    getRemainingQuota(): void {
+        this.companyService.getTotalQuota(this.selectedCompanyId).subscribe(
+            (totalResponse) => {
+                if ('quota' in totalResponse) {
+                    // @ts-ignore
+                    const totalQuota: number = totalResponse.quota;
+                    this.totalQuota = totalQuota;
+
+                    this.companyService.calculateRemainingQuota(this.selectedCompanyId).subscribe(
+                        (remainingResponse) => {
+                            if ('remainingQuota' in remainingResponse) {
+                                const remainingQuota: number = remainingResponse.remainingQuota;
+
+                                if (typeof totalQuota === 'number' && typeof remainingQuota === 'number') {
+                                    this.remainingQuota = totalQuota - remainingQuota;
+
+                                } else {
+                                    console.error('Invalid quota or remainingQuota type:', totalQuota, remainingQuota);
+                                }
+                            } else {
+                                console.error('QUOTA NOT FOUND:', remainingResponse);
+                            }
+                        },
+                        (remainingError) => {
+                            console.error('Error searching for remaining quota:', remainingError);
+                        }
+                    );
+                } else {
+                    console.error('QUOTA NOT FOUND:', totalResponse);
+                }
+            },
+            (totalError) => {
+                console.error('Error searching for total quota:', totalError);
+            }
+        );
     }
 
     onGenerate() {

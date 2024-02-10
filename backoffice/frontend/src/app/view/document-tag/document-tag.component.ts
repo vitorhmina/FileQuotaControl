@@ -74,6 +74,7 @@ export class DocumentTagComponent {
     this.refreshLoggedInUser();
     this.fetchUserRoleInCompany();
     this.refreshTagList();
+    this.getRemainingQuota();
 
     this.documentService.getDocumentById(this.selectedDocumentId )
         .pipe(first())

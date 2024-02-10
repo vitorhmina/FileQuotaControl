@@ -12,7 +12,7 @@
   <ng-container *ngFor="let linkable of linkableList">
     <div class="tag-wrapper">
       <div>Link: {{linkable.publicLink}}</div>
-      <div>Expiration Date: {{linkable.publicExpiration}}</div>
+      <div>Expiration Date: {{linkable.publicLinkExpiration}}</div>
     </div>
   </ng-container>
   <ng-container *ngIf="!linkableList || linkableList.length === 0">Empty</ng-container>

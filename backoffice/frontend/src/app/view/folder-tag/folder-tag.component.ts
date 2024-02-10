@@ -48,15 +48,16 @@ export class FolderTagComponent {
   color: string;
 
   constructor(
-    private readonly companyService: CompanyService,
-    private readonly tagService : TagService,
-    private readonly tagAssociationService : TagAssociationService,
-    private readonly userCompanyService: UserCompanyService,
-    private readonly folderService: FolderService,
-    private readonly authenticationService: AuthenticationService,
-    private readonly router: Router,
-    private readonly route: ActivatedRoute
-  ) { }
+      private readonly companyService: CompanyService,
+      private readonly tagService: TagService,
+      private readonly tagAssociationService: TagAssociationService,
+      private readonly userCompanyService: UserCompanyService,
+      private readonly folderService: FolderService,
+      private readonly authenticationService: AuthenticationService,
+      private readonly router: Router,
+      private readonly route: ActivatedRoute
+  ) {
+  }
 
   ngOnInit(): void {
     this.refreshCompaniesList();
@@ -71,8 +72,9 @@ export class FolderTagComponent {
     this.refreshLoggedInUser();
     this.fetchUserRoleInCompany();
     this.refreshTagList();
+    this.getRemainingQuota();
 
-    this.folderService.getFolderById(this.selectedFolderId )
+    this.folderService.getFolderById(this.selectedFolderId)
         .pipe(first())
         .subscribe(
             (folder: FolderData) => {
@@ -86,11 +88,11 @@ export class FolderTagComponent {
 
   private refreshCompaniesList(): void {
     this.companyService
-      .listUserEnrolledCompanies()
-      .pipe(first())
-      .subscribe((result: CompanyData[]) => {
-        this.companyList = result;
-      });
+        .listUserEnrolledCompanies()
+        .pipe(first())
+        .subscribe((result: CompanyData[]) => {
+          this.companyList = result;
+        });
   }
 
   private refreshTagList(): void {
@@ -122,6 +124,43 @@ export class FolderTagComponent {
 
   toggleCompanyList(): void {
     this.showCompanyList = !this.showCompanyList;
+  }
+
+  getRemainingQuota(): void {
+    this.companyService.getTotalQuota(this.selectedCompanyId).subscribe(
+        (totalResponse) => {
+          if ('quota' in totalResponse) {
+            // @ts-ignore
+            const totalQuota: number = totalResponse.quota;
+            this.totalQuota = totalQuota;
+
+            this.companyService.calculateRemainingQuota(this.selectedCompanyId).subscribe(
+                (remainingResponse) => {
+                  if ('remainingQuota' in remainingResponse) {
+                    const remainingQuota: number = remainingResponse.remainingQuota;
+
+                    if (typeof totalQuota === 'number' && typeof remainingQuota === 'number') {
+                      this.remainingQuota = totalQuota - remainingQuota;
+
+                    } else {
+                      console.error('Invalid quota or remainingQuota type:', totalQuota, remainingQuota);
+                    }
+                  } else {
+                    console.error('QUOTA NOT FOUND:', remainingResponse);
+                  }
+                },
+                (remainingError) => {
+                  console.error('Error searching for remaining quota:', remainingError);
+                }
+            );
+          } else {
+            console.error('QUOTA NOT FOUND:', totalResponse);
+          }
+        },
+        (totalError) => {
+          console.error('Error searching for total quota:', totalError);
+        }
+    );
   }
 
   onItemSelected(item: string): void {
@@ -168,22 +207,22 @@ export class FolderTagComponent {
         }
         break;
       case 'AdminOption':
-          this.router.navigate(['app', 'company-list'], {
-            queryParams: {
-              companyId: this.selectedCompanyId,
-              selectedItem: this.selectedItem,
-              selectedTopBarOption: this.selectedTopBarOption,
-            },
-          }).then(() => noop());
+        this.router.navigate(['app', 'company-list'], {
+          queryParams: {
+            companyId: this.selectedCompanyId,
+            selectedItem: this.selectedItem,
+            selectedTopBarOption: this.selectedTopBarOption,
+          },
+        }).then(() => noop());
         break;
       case 'ManagerOption':
-          this.router.navigate(['app', 'user-list'], {
-            queryParams: {
-              companyId: this.selectedCompanyId,
-              selectedItem: this.selectedItem,
-              selectedTopBarOption: this.selectedTopBarOption,
-            },
-          }).then(() => noop());
+        this.router.navigate(['app', 'user-list'], {
+          queryParams: {
+            companyId: this.selectedCompanyId,
+            selectedItem: this.selectedItem,
+            selectedTopBarOption: this.selectedTopBarOption,
+          },
+        }).then(() => noop());
         break;
       default:
         break;
@@ -244,13 +283,13 @@ export class FolderTagComponent {
   onCompanySelect(selectedCompanyId: number) {
     this.selectedCompanyId = selectedCompanyId;
 
-      this.router.navigate(['app', 'root-view'], {
-          queryParams: {
-              companyId: this.selectedCompanyId,
-              selectedItem: this.selectedItem,
-              selectedTopBarOption: this.selectedTopBarOption,
-          },
-      }).then(() => noop());
+    this.router.navigate(['app', 'root-view'], {
+      queryParams: {
+        companyId: this.selectedCompanyId,
+        selectedItem: this.selectedItem,
+        selectedTopBarOption: this.selectedTopBarOption,
+      },
+    }).then(() => noop());
   }
 
   onTagSelected(selectedTagId: number) {
@@ -288,7 +327,7 @@ export class FolderTagComponent {
   }
 
   onButtonClick(): void {
-    if (!this.label || !this.color ) {
+    if (!this.label || !this.color) {
       // Show an error message to the user, indicating that all fields must be filled
       alert('All fields must be filled');
     } else {
@@ -306,64 +345,27 @@ export class FolderTagComponent {
     }
   }
 
-onDocumentAdd(): void {
-        this.folderService.getRootFolderById(this.selectedCompanyId)
-            .pipe(first())
-            .subscribe(
-                (folder: FolderData) => {
-                    this.selectedFolderId = folder.folderId;
+  onDocumentAdd(): void {
+    this.folderService.getRootFolderById(this.selectedCompanyId)
+        .pipe(first())
+        .subscribe(
+            (folder: FolderData) => {
+              this.selectedFolderId = folder.folderId;
 
-                    // Now that you have the selectedFolderId, navigate to the 'add-document' route
-                    this.router.navigate(['app', 'add-document'], {
-                        queryParams: {
-                            companyId: this.selectedCompanyId,
-                            folderId: this.selectedFolderId,
-                            selectedItem: this.selectedItem,
-                            selectedTopBarOption: this.selectedTopBarOption,
-                        },
-                    }).then(() => noop());
+              // Now that you have the selectedFolderId, navigate to the 'add-document' route
+              this.router.navigate(['app', 'add-document'], {
+                queryParams: {
+                  companyId: this.selectedCompanyId,
+                  folderId: this.selectedFolderId,
+                  selectedItem: this.selectedItem,
+                  selectedTopBarOption: this.selectedTopBarOption,
                 },
-                (error) => {
-                    console.error('Error fetching user details:', error);
-                }
-            );
-    }
-
-  getRemainingQuota(): void {
-    this.companyService.getTotalQuota(this.selectedCompanyId).subscribe(
-      (totalResponse) => {
-        if ('quota' in totalResponse) {
-          // @ts-ignore
-          const totalQuota: number = totalResponse.quota;
-          this.totalQuota = totalQuota;
-
-          this.companyService.calculateRemainingQuota(this.selectedCompanyId).subscribe(
-            (remainingResponse) => {
-              if ('remainingQuota' in remainingResponse) {
-                const remainingQuota: number = remainingResponse.remainingQuota;
-
-                if (typeof totalQuota === 'number' && typeof remainingQuota === 'number') {
-                  this.remainingQuota = totalQuota - remainingQuota;
-
-                } else {
-                  console.error('Invalid quota or remainingQuota type:', totalQuota, remainingQuota);
-                }
-              } else {
-                console.error('QUOTA NOT FOUND:', remainingResponse);
-              }
+              }).then(() => noop());
             },
-            (remainingError) => {
-              console.error('Error searching for remaining quota:', remainingError);
+            (error) => {
+              console.error('Error fetching user details:', error);
             }
-          );
-        } else {
-          console.error('QUOTA NOT FOUND:', totalResponse);
-        }
-      },
-      (totalError) => {
-        console.error('Error searching for total quota:', totalError);
-      }
-    );
+        );
   }
 
   onCreateCompanyClick(): void {
