@@ -229,6 +229,7 @@ export class AddFolderComponent {
 
     const folderData = await this.folderService.createFolder(this.name, this.selectedCompanyId, this.selectedFolderId).toPromise();
     const rootFolderId = folderData.folderId;
+    const folderMap = new Map<string, number>(); // Alteração: Definindo o tipo do valor como number
 
     for (let i = 0; i < this.selectedFiles.length; i++) {
       const file = this.selectedFiles[i];
@@ -241,8 +242,13 @@ export class AddFolderComponent {
 
         for (let j = 0; j < folders.length - 1; j++) {
           const folderName = folders[j];
-          const subFolderData = await this.folderService.createFolder(folderName, this.selectedCompanyId, currentFolderId).toPromise();
-          currentFolderId = subFolderData.folderId;
+
+          if (!folderMap.has(folderName)) {
+            const subFolderData = await this.folderService.createFolder(folderName, this.selectedCompanyId, currentFolderId).toPromise();
+            folderMap.set(folderName, subFolderData.folderId);
+          }
+
+          currentFolderId = folderMap.get(folderName)!;
         }
 
         const fileName = folders[folders.length - 1];
@@ -262,8 +268,6 @@ export class AddFolderComponent {
       },
     });
   }
-
-
 
 
   onDocumentAdd(): void {
