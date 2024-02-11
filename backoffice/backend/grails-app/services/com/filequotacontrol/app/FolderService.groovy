@@ -32,11 +32,6 @@ class FolderService {
         Folder folder = null
         if (folderId) {
             folder = Folder.get(folderId)
-
-            if (folder == null || folder.company.id != companyId) {
-                log.error("Parent folder with ID $folderId not found in the specified company")
-                throw new RuntimeException("Invalid parent folder: $folderId")
-            }
         }
 
         // Generate a random unique link using UUID
@@ -94,7 +89,6 @@ class FolderService {
         // Append the current folder's UUID to the parent folder's path
         return parentFolderPath.resolve(folder.getUuid());
     }
-
 
 
     // Service method to get Folder by ID

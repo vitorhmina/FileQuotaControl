@@ -63,9 +63,6 @@ class DocumentService {
             // Define the base path (C:/filequotacontrol/server)
             Path basePath = Paths.get(FileLocationUtil.rootPath());
 
-            // Recursively create the folder structure for the document
-            createFolderStructure(basePath, document.getFolder());
-
             // Get the folder path for the document
             Path folderPath = getFolderPath(basePath, document.getFolder());
 
@@ -82,23 +79,6 @@ class DocumentService {
         }
     }
 
-// Method to recursively create folder structure
-    private void createFolderStructure(Path basePath, Folder folder) {
-        if (folder != null) {
-            createFolderStructure(basePath, folder.getFolder());
-            Path folderPath = basePath.resolve(folder.getUuid());
-            try {
-                if (!Files.exists(folderPath)) {
-                    Files.createDirectories(folderPath);
-                }
-            } catch (IOException e) {
-                log.error("Error creating folder on the file system", e);
-                // Handle the exception according to your application's requirements
-                throw new RuntimeException("Error creating folder on the file system", e);
-            }
-        }
-    }
-
 // Method to get folder path recursively
     private Path getFolderPath(Path basePath, Folder folder) {
         if (folder != null) {
@@ -108,9 +88,6 @@ class DocumentService {
             return basePath;
         }
     }
-
-
-
 
     // Service method to get Document by ID
     DocumentData getDocumentById(Long documentId) {
