@@ -61,32 +61,40 @@ class FolderService {
         return buildFolderData(newFolder)
     }
 
+// Method to create folder on the local file system
     private void createFolderOnFileSystem(Folder folder) {
         try {
             // Get the base path
             Path basePath = Paths.get(FileLocationUtil.rootPath());
 
-            // Get the parent folder's path
-            String parentFolderUuid = folder.getFolder() != null ? folder.getFolder().getUuid() : "";
-            Path parentFolderPath = basePath.resolve(parentFolderUuid);
-
-            // Use the parent folder's path to create the folder for the current folder
-            Path folderPath = parentFolderPath.resolve(folder.getUuid());
+            // Create the full path for the folder
+            Path folderPath = getFolderPath(folder, basePath);
 
             // Create the folder if it doesn't exist
             if (!Files.exists(folderPath)) {
                 Files.createDirectories(folderPath);
-            }
-
-            // Recursively create subfolders
-            for (Folder subFolder : folder.getSubFolders()) {
-                createFolderOnFileSystem(subFolder);
             }
         } catch (Exception e) {
             log.error("Error creating folder on the file system", e);
             // Handle the exception according to your application's requirements
         }
     }
+
+// Recursive method to get the full path for the folder
+    private Path getFolderPath(Folder folder, Path basePath) {
+        // Get the parent folder's path
+        String parentFolderUuid = folder.getFolder() != null ? folder.getFolder().getUuid() : "";
+        Path parentFolderPath = basePath.resolve(parentFolderUuid);
+
+        // Use recursion to get the full path for the parent folder if it exists
+        if (parentFolderUuid != null && !parentFolderUuid.isEmpty()) {
+            parentFolderPath = getFolderPath(folder.getFolder(), basePath);
+        }
+
+        // Append the current folder's UUID to the parent folder's path
+        return parentFolderPath.resolve(folder.getUuid());
+    }
+
 
 
     // Service method to get Folder by ID
