@@ -222,11 +222,9 @@ export class AddFolderComponent {
       return;
     }
 
-    // Se não há arquivos selecionados, criar apenas a pasta principal
     if (!this.selectedFiles || this.selectedFiles.length === 0) {
       await this.folderService.createFolder(this.name, this.selectedCompanyId, this.selectedFolderId).toPromise();
 
-      // Navegar para a visualização da pasta raiz
       this.router.navigate(['app', 'root-folder-view'], {
         queryParams: {
           companyId: this.selectedCompanyId,
@@ -239,14 +237,13 @@ export class AddFolderComponent {
       return;
     }
 
-    // Se há arquivos selecionados, criar a pasta principal e os subdocumentos
     const folderData = await this.folderService.createFolder(this.name, this.selectedCompanyId, this.selectedFolderId).toPromise();
     const rootFolderId = folderData.folderId;
-    const folderMap = new Map<string, number>(); // Mapa para armazenar IDs de pastas já criadas
+    const folderMap = new Map<string, number>();
 
     for (let i = 0; i < this.selectedFiles.length; i++) {
       const file = this.selectedFiles[i];
-      const path = file.webkitRelativePath; // Obter o caminho do arquivo
+      const path = file.webkitRelativePath;
 
       if (path && path.includes('/')) {
         const folders = path.split('/');
@@ -271,7 +268,6 @@ export class AddFolderComponent {
       }
     }
 
-    // Navegar para a visualização da pasta raiz
     this.router.navigate(['app', 'root-folder-view'], {
       queryParams: {
         companyId: this.selectedCompanyId,
@@ -281,8 +277,6 @@ export class AddFolderComponent {
       },
     });
   }
-
-
 
   onDocumentAdd(): void {
         this.folderService.getRootFolderById(this.selectedCompanyId)
@@ -349,24 +343,6 @@ export class AddFolderComponent {
   }
 
   onFolderSelected(event: any): void {
-    // Obtém os arquivos selecionados
     this.selectedFiles = event.target.files;
-
-    // Verifica se há arquivos selecionados
-    if (this.selectedFiles && this.selectedFiles.length > 0) {
-      console.log("Arquivos selecionados:");
-
-      // Itera sobre cada arquivo selecionado para registrar suas informações
-      for (let i = 0; i < this.selectedFiles.length; i++) {
-        const file = this.selectedFiles[i];
-        console.log("Nome do arquivo:", file.name);
-        console.log("Tipo do arquivo:", file.type);
-        console.log("Tamanho do arquivo:", file.size, "bytes");
-        console.log("Caminho do arquivo:", file.webkitRelativePath); // Verifica se o navegador suporta webkitRelativePath
-        console.log("---------------------------------------------");
-      }
-    } else {
-      console.log("Nenhum arquivo selecionado.");
-    }
   }
 }
