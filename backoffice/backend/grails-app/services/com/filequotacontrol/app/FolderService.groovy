@@ -16,7 +16,7 @@ class FolderService {
 
     User loggedInUser = AuthenticationService.getLoggedInUser();
 
-    // Service method to create a Folder
+// Service method to create a Folder
     FolderData createFolder(FolderData folderData, Long companyId, Long folderId) {
         log.info("[createFolder] Service To Create a Folder for Company ID: ${companyId} in Folder ID: ${folderId}")
 
@@ -53,31 +53,41 @@ class FolderService {
                 folder: folder,
         ]).save()
 
-        // Create corresponding folder on the local file system
-        createFolderOnFileSystem(newFolder)
+
+            // Create corresponding folder on the local file system
+            createFolderOnFileSystem(newFolder)
 
         // Return the folder object
         return buildFolderData(newFolder)
     }
 
-    // Method to create folder on the local file system
     private void createFolderOnFileSystem(Folder folder) {
         try {
-            // Define the base path (C:/filequotacontrol/server)
+            // Get the base path
             Path basePath = Paths.get(FileLocationUtil.rootPath());
 
-            // Use the name property of the folder to create a corresponding folder on the local file system
-            Path folderPath = basePath.resolve(folder.getUuid());
+            // Get the parent folder's path
+            String parentFolderUuid = folder.getFolder() != null ? folder.getFolder().getUuid() : "";
+            Path parentFolderPath = basePath.resolve(parentFolderUuid);
+
+            // Use the parent folder's path to create the folder for the current folder
+            Path folderPath = parentFolderPath.resolve(folder.getUuid());
 
             // Create the folder if it doesn't exist
             if (!Files.exists(folderPath)) {
                 Files.createDirectories(folderPath);
+            }
+
+            // Recursively create subfolders
+            for (Folder subFolder : folder.getSubFolders()) {
+                createFolderOnFileSystem(subFolder);
             }
         } catch (Exception e) {
             log.error("Error creating folder on the file system", e);
             // Handle the exception according to your application's requirements
         }
     }
+
 
     // Service method to get Folder by ID
     FolderData getFolderById(Long folderId) {
