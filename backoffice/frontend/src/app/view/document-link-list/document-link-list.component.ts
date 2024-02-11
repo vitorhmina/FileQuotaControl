@@ -448,9 +448,9 @@ export class DocumentLinkListComponent {
         // Append the notification to the body
         document.body.appendChild(notification);
 
-        // Set a timeout to remove the notification after 3 seconds (adjust as needed)
+        // Set a timeout to remove the notification after 2 seconds (adjust as needed)
         setTimeout(() => {
             document.body.removeChild(notification);
-        }, 3000);
+        }, 2000);
     }
 }

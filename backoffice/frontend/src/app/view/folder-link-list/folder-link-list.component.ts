@@ -394,4 +394,64 @@ export class FolderLinkListComponent {
   onCreateCompanyClick(): void {
     this.router.navigate(['app', 'user-create-company'])
   }
+
+    onLinkableCopy(linkableId: number): void {
+        this.linkableService.getLinkableById(linkableId)
+            .pipe(first())
+            .subscribe(
+                (linkable: LinkableData) => {
+                    if (linkable) {
+                        let linkToCopy: string;
+
+                        if (linkable.linkType === 'public') {
+                            linkToCopy = `http://localhost:1212/#/app/download/${linkable.publicLink}`;
+                        } else if (linkable.linkType.startsWith('shared with company')) {
+                            // Adjust the property and parameter names accordingly
+                            linkToCopy = `http://localhost:1212/#/app/download/${this.selectedCompanyId}/${linkable.publicLink}`;
+                        } else {
+                            console.error('Unsupported link type:', linkable.linkType);
+                            return;
+                        }
+
+                        this.copyToClipboard(linkToCopy);
+                    } else {
+                        console.error('Linkable object not found.');
+                    }
+                },
+                (error) => {
+                    console.error('Error fetching linkable details:', error);
+                }
+            );
+    }
+
+
+    private copyToClipboard(text: string): void {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+
+        // Create a notification element
+        const notification = document.createElement('div');
+        notification.textContent = 'Link copied to clipboard!';
+        notification.style.position = 'fixed';
+        notification.style.bottom = '20px';
+        notification.style.left = '50%';
+        notification.style.transform = 'translateX(-50%)';
+        notification.style.padding = '10px';
+        notification.style.backgroundColor = 'black';
+        notification.style.color = 'white';
+        notification.style.borderRadius = '4px';
+        notification.style.zIndex = '999';
+
+        // Append the notification to the body
+        document.body.appendChild(notification);
+
+        // Set a timeout to remove the notification after 2 seconds (adjust as needed)
+        setTimeout(() => {
+            document.body.removeChild(notification);
+        }, 2000);
+    }
 }
