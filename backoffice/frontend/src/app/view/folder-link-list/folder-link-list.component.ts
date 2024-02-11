@@ -46,7 +46,9 @@ export class FolderLinkListComponent {
   interval: number;
   publicLink: string;
 
-    constructor(
+  selectedRadioButtonValue: string;
+
+  constructor(
     private readonly companyService: CompanyService,
     private readonly userCompanyService: UserCompanyService,
     private readonly linkableService: LinkableService,
@@ -71,6 +73,8 @@ export class FolderLinkListComponent {
     if (this.selectedCompanyId) {
       this.fetchUserRoleInCompany();
     }
+
+      this.getRemainingQuota();
   }
 
   private refreshCompaniesList(): void {
@@ -88,8 +92,20 @@ export class FolderLinkListComponent {
             .pipe(first())
             .subscribe((result: LinkableData[]) => {
                 this.linkableList = result;
+
+                // Assuming 'publicLinkExpiration' is a property in LinkableData
+                this.linkableList.forEach((linkable: LinkableData) => {
+                    linkable.publicLinkExpiration = this.formatDate(linkable.publicLinkExpiration);
+                });
             });
     }
+
+    private formatDate(isoDate: string): string {
+        const date = new Date(isoDate);
+        const formattedDate = date.toLocaleString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+        return formattedDate;
+    }
+
 
     private refreshLoggedInUser(): void {
         this.loggedInUserData = this.authenticationService.getUserData();
@@ -120,6 +136,43 @@ export class FolderLinkListComponent {
           }
         );
 
+    }
+
+    getRemainingQuota(): void {
+        this.companyService.getTotalQuota(this.selectedCompanyId).subscribe(
+            (totalResponse) => {
+                if ('quota' in totalResponse) {
+                    // @ts-ignore
+                    const totalQuota: number = totalResponse.quota;
+                    this.totalQuota = totalQuota;
+
+                    this.companyService.calculateRemainingQuota(this.selectedCompanyId).subscribe(
+                        (remainingResponse) => {
+                            if ('remainingQuota' in remainingResponse) {
+                                const remainingQuota: number = remainingResponse.remainingQuota;
+
+                                if (typeof totalQuota === 'number' && typeof remainingQuota === 'number') {
+                                    this.remainingQuota = totalQuota - remainingQuota;
+
+                                } else {
+                                    console.error('Invalid quota or remainingQuota type:', totalQuota, remainingQuota);
+                                }
+                            } else {
+                                console.error('QUOTA NOT FOUND:', remainingResponse);
+                            }
+                        },
+                        (remainingError) => {
+                            console.error('Error searching for remaining quota:', remainingError);
+                        }
+                    );
+                } else {
+                    console.error('QUOTA NOT FOUND:', totalResponse);
+                }
+            },
+            (totalError) => {
+                console.error('Error searching for total quota:', totalError);
+            }
+        );
     }
 
     toggleCompanyList(): void {
@@ -285,30 +338,34 @@ export class FolderLinkListComponent {
     onGenerate() {
         const interval: number = +this.interval;
 
-        this.linkableService
-            .generateFolderLink( interval, this.selectedFolderId)
-            .pipe(first())
-            .subscribe(
-                (linkableData: LinkableData) => {
-                    this.refreshLinkableList();
-                },
-                (error) => {
-                    console.error('Error fetching user role:', error);
-                }
-            );
-    }
-
-    onDownload() {
-        this.linkableService.downloadLinkable(this.publicLink).subscribe(
-            (data: Blob) => {
-                // Assuming the server returns a Blob
-                const blob = new Blob([data], {type: 'application/octet-stream'});
-            },
-            (error) => {
-                // Handle the download error
-                console.error('Error downloading document:', error);
-            }
-        );
+        if (this.selectedRadioButtonValue === 'public') {
+            // Logic for public link generation
+            this.linkableService
+                .generatePublicFolderLink(interval, this.selectedFolderId)
+                .pipe(first())
+                .subscribe(
+                    (linkableData: LinkableData) => {
+                        this.refreshLinkableList();
+                    },
+                    (error) => {
+                        console.error('Error generating public link:', error);
+                    }
+                );
+        } else if (this.selectedRadioButtonValue === 'company') {
+            // Logic for company-specific link generation
+            const selectedCompanyId: number = this.selectedCompanyId;
+            this.linkableService
+                .generateCompanyFolderLink(interval, this.selectedFolderId, selectedCompanyId)
+                .pipe(first())
+                .subscribe(
+                    (linkableData: LinkableData) => {
+                        this.refreshLinkableList();
+                    },
+                    (error) => {
+                        console.error('Error generating company-specific link:', error);
+                    }
+                );
+        }
     }
 
     onDocumentAdd(): void {

@@ -1,7 +1,8 @@
 export interface LinkableData {
   linkableId: number;
   publicLink: string;
-  publicExpiration: Date;
+  publicLinkExpiration: string;
+  linkType: string;
   folder: string;
   folderId: number;
   document: string;

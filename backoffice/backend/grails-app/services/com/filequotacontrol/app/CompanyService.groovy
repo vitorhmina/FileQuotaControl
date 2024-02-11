@@ -171,6 +171,11 @@ class CompanyService {
         // Extract the companies from the UserCompany instances
         List<Company> companies = userCompanies.collect { it.company }
 
+        // Filter out companies where the user is not employed
+        companies = companies.findAll { company ->
+            UserCompany.findByUserAndCompany(loggedInUser, company)
+        }
+
         // Sort the companies list by id
         companies.sort { it.id }
 

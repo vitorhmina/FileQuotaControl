@@ -6,6 +6,7 @@ import {NgxPermissionsModule} from 'ngx-permissions';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {ModalModule} from 'ngx-bootstrap';
 import {HomeComponent} from './home/home.component';
+import {DownloadPublicComponent} from './download-public/download-public.component';
 import {LoginComponent} from './login/login.component';
 import {LogoutComponent} from './logout/logout.component';
 
@@ -67,8 +68,6 @@ import {GenerateFolderLinkComponent} from "./api-index/generate-folder-link/gene
 import {GenerateDocumentLinkComponent} from "./api-index/generate-document-link/generate-document-link.component";
 import {ListFolderLinksComponent} from "./api-index/list-folder-links/list-folder-links.component";
 import {ListDocumentLinksComponent} from "./api-index/list-document-links/list-document-links.component";
-import {DownloadDocumentComponent} from "./api-index/download-document/download-document.component";
-import {DownloadFolderComponent} from "./api-index/download-folder/download-folder.component";
 
 import {RootViewComponent} from "./root-view/root-view.component";
 import {CompanyDetailsComponent} from "./company-details/company-details.component";
@@ -92,6 +91,7 @@ import {DocumentLinkListComponent} from "./document-link-list/document-link-list
 import {AddFolderComponent} from "./add-folder/add-folder.component";
 import {AddDocumentComponent} from "./add-document/add-document.component";
 import {UserCreateCompanyComponent} from "./user-create-company/user-create-company.component";
+import {DownloadCompanyComponent} from "./download-company/download-company.component";
 
 @NgModule({
   imports: [
@@ -156,9 +156,9 @@ import {UserCreateCompanyComponent} from "./user-create-company/user-create-comp
     GenerateDocumentLinkComponent,
     ListFolderLinksComponent,
     ListDocumentLinksComponent,
-    DownloadDocumentComponent,
-    DownloadFolderComponent,
     LoginComponent,
+    DownloadPublicComponent,
+    DownloadCompanyComponent,
     RegisterComponent,
     CompanyEmployeesComponent,
     AddUserComponent,

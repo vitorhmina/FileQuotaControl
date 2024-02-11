@@ -25,7 +25,9 @@ class LinkableService {
 
     LinkableService linkableService;
 
-    LinkableData generateDocumentLink(Integer interval, Long documentId) {
+    User loggedInUser = AuthenticationService.getLoggedInUser();
+
+    LinkableData generatePublicDocumentLink(Integer interval, Long documentId) {
         log.info("[generateDocumentLink] Service To Generate a Link for Document ID: ${documentId}")
 
         Document document = Document.get(documentId)
@@ -37,6 +39,7 @@ class LinkableService {
         Linkable newLinkable = linkableService.createLink(interval)
 
         newLinkable.document = document;
+        newLinkable.linkType = "public";
 
         // Save the newLinkable
         newLinkable.save();
@@ -44,7 +47,7 @@ class LinkableService {
         return buildLinkableData(newLinkable)
     }
 
-    LinkableData generateFolderLink(Integer interval, Long folderId) {
+    LinkableData generatePublicFolderLink(Integer interval, Long folderId) {
         log.info("[generateFolderLink] Service To Generate a Link for Folder ID: ${folderId}")
 
         Folder folder = Folder.get(folderId)
@@ -56,6 +59,61 @@ class LinkableService {
         Linkable newLinkable = linkableService.createLink(interval)
 
         newLinkable.folder = folder;
+        newLinkable.linkType = "public";
+
+        // Save the newLinkable
+        newLinkable.save();
+
+        return buildLinkableData(newLinkable)
+    }
+
+    LinkableData generateCompanyDocumentLink(Integer interval, Long documentId, Long companyId) {
+        log.info("[generateCompanyDocumentLink] Service To Generate a Link for Document ID: ${documentId} and Company ID: ${companyId}")
+
+        Document document = Document.get(documentId)
+        if (document == null) {
+            log.error("Document with ID $documentId not found")
+            throw new RuntimeException("Document not found: $documentId")
+        }
+
+        Company company = Company.get(companyId)
+        if (company == null) {
+            log.error("Company with ID $companyId not found")
+            throw new RuntimeException("Company not found: $companyId")
+        }
+
+        Linkable newLinkable = linkableService.createLink(interval)
+
+        newLinkable.document = document;
+        newLinkable.company = company;
+        newLinkable.linkType = "shared with company ${company.title}";
+
+        // Save the newLinkable
+        newLinkable.save();
+
+        return buildLinkableData(newLinkable)
+    }
+
+    LinkableData generateCompanyFolderLink(Integer interval, Long folderId, Long companyId) {
+        log.info("[generateCompanyFolderLink] Service To Generate a Link for Folder ID: ${folderId} and Company ID: ${companyId}")
+
+        Folder folder = Folder.get(folderId)
+        if (folder == null) {
+            log.error("Folder with ID $folderId not found")
+            throw new RuntimeException("Folder not found: $folderId")
+        }
+
+        Company company = Company.get(companyId)
+        if (company == null) {
+            log.error("Company with ID $companyId not found")
+            throw new RuntimeException("Company not found: $companyId")
+        }
+
+        Linkable newLinkable = linkableService.createLink(interval)
+
+        newLinkable.folder = folder;
+        newLinkable.company = company;
+        newLinkable.linkType = "shared with company ${company.title}";
 
         // Save the newLinkable
         newLinkable.save();
@@ -73,8 +131,10 @@ class LinkableService {
         Linkable newLinkable = new Linkable(
                 publicLink: randomLink,
                 publicLinkExpiration: null,
+                linkType: null,
                 folder: null,
-                document: null
+                document: null,
+                company: null
         );
 
         // Generate publicLink Limit
@@ -155,9 +215,9 @@ class LinkableService {
         return new LinkableData(linkable);
     }
 
-    // Service method to download a linkable document file
-    File downloadLinkable(String publicLink) {
-        log.info("[downloadLinkable] Service To Download Linkable with Public Link: $publicLink")
+    // Service method to download a pubic linkable
+    File downloadPublicLinkable(String publicLink) {
+        log.info("[downloadPublicLinkable] Service To Download Public Linkable with Public Link: $publicLink")
 
         // Retrieve the Linkable by public link
         Linkable linkable = Linkable.findByPublicLink(publicLink)
@@ -181,7 +241,42 @@ class LinkableService {
         }
     }
 
-// Service method to download a document file
+    // Service method to download a company linkable
+    File downloadCompanyLinkable(String publicLink, Long companyId) {
+        log.info("[downloadCompanyLinkable] Service To Download Company Linkable with Public Link: $publicLink and companyId: $companyId")
+
+        Company company = Company.get(companyId)
+
+        UserCompany userCompany = UserCompany.findAllByUserAndCompany(loggedInUser, company)
+
+        if (userCompany == null) {
+            log.error("User is not associated with the specified company")
+            throw new RuntimeException("User is not associated with the specified company")
+        }
+
+        // Retrieve the Linkable by public link
+        Linkable linkable = Linkable.findByPublicLink(publicLink)
+
+        if (linkable == null) {
+            log.error("Linkable with public link $publicLink not found")
+            throw new RuntimeException("Linkable not found for public link: $publicLink")
+        }
+
+        // Determine if the Linkable is associated with a folder or document
+        if (linkable.folder != null) {
+            if(linkable.document == null){
+                return downloadFolder(linkable.folder)
+            }
+        } else if (linkable.document != null) {
+            // Download the document file
+            return downloadDocumentFile(linkable.document)
+        } else {
+            log.error("Linkable with public link $publicLink is not associated with a folder or document")
+            throw new RuntimeException("Invalid Linkable association")
+        }
+    }
+
+    // Service method to download a document file
     public File downloadDocumentFile(Document document) {
         log.info("[downloadDocumentFile] Service To Download Document File: ${document.name}");
 

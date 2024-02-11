@@ -11,10 +11,11 @@ import java.time.LocalDate
 
 @Slf4j("log")
 @Transactional
-class FolderJob extends FolderService {
+class FolderJob {
 
     @Scheduled(cron = "*/30 * * * * ?")
     void execute() {
+        log.info("ChronJob to delete folders in recycling for more than 30 days")
         List<Folder> foldersToDelete = findFoldersToDelete()
 
         // Delete folders from the database and the server folder

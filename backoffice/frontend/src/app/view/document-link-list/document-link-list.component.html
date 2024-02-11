@@ -109,16 +109,27 @@
 
     <div class="listing-container">
       <div class="input-container">
-        <input class="input" type="text" placeholder=" Insert Link" [(ngModel)]="publicLink"/>
-        <button class="update-button" (click)="onDownload()">
-          Download
-        </button>
-      </div>
-      <div class="input-container">
-        <input class="input" type="text" placeholder=" Interval in days" [(ngModel)]="interval"/>
-        <button class="update-button" (click)="onGenerate()">
-           Generate Link
-        </button>
+
+        <div class="choice-buttons">
+          <input type="radio" name="choice" value="public" [(ngModel)]="selectedRadioButtonValue"> Public Link
+          <div class="company-choice">
+            <input type="radio" name="choice" value="company" [(ngModel)]="selectedRadioButtonValue">
+            <select class="company-dropdown-container" id="companyDropdown" name="company" [disabled]="selectedRadioButtonValue !== 'company'" [(ngModel)]="selectedCompanyId">
+              <option value="" disabled selected>Share link with a company</option>
+              <ng-container *ngFor="let company of companyList">
+                <option [value]="company.companyId">{{ company.title }}</option>
+              </ng-container>
+            </select>
+          </div>
+        </div>
+
+        <div class="interval-input">
+          <input class="input" type="text" placeholder=" Interval in days" [(ngModel)]="interval"/>
+          <button class="update-button" (click)="onGenerate()">
+            Generate Link
+          </button>
+        </div>
+
       </div>
       <div class="user-list" *ngIf="linkableList && linkableList.length > 0">
         <ng-container *ngFor="let linkable of linkableList">
@@ -126,7 +137,8 @@
             <img class="user-icon" src="https://c.animaapp.com/qYLqqDG2/img/link-alt-1.svg" />
 
             <div class="company-title">{{ linkable.publicLink }}</div>
-            <div class="company-quota">{{ linkable.publicExpiration}}</div>
+            <div class="company-type">{{ linkable.linkType }}</div>
+            <div class="company-date">Expiration Date: {{ linkable.publicLinkExpiration }}</div>
 
             <div class="icon-container">
                 <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onLinkableDelete(linkable.linkableId)" />
