@@ -54,6 +54,24 @@ class LinkableController {
         render(result as JSON)
     }
 
+    /**
+     * Controller method to retrieve LinkableData by ID.
+     * Path parameter: 'linkableId'.
+     * Returns LinkableData as JSON.
+     */
+    def getLinkableById() {
+        Long linkableId = params.linkableId as Long
+
+        log.info("[getLinkableById] Controller method called with linkableId: $linkableId")
+
+        // Call the FolderService to get LinkableData by ID
+        LinkableData linkableData = linkableService.getLinkableById(linkableId)
+
+        // Render the LinkableData as JSON
+        render(linkableData as JSON)
+    }
+
+
     def listFolderLinks() {
         Long folderId = params.getLong('folderId')
 

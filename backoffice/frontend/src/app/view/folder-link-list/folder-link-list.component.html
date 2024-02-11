@@ -141,7 +141,8 @@
             <div class="company-date">Expiration Date: {{ linkable.publicLinkExpiration }}</div>
 
             <div class="icon-container">
-                <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onLinkableDelete(linkable.linkableId)" />
+              <img class="copy-icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/33fa624fb3792832c5ea776b430d7155cbf5a9ed9fccaf1bb5704110f2e39930" (click)="onLinkableCopy(linkable.linkableId)" />
+              <img class="delete-icon" src="https://c.animaapp.com/qYLqqDG2/img/icon.svg" (click)="onLinkableDelete(linkable.linkableId)" />
             </div>
           </div>
         </ng-container>

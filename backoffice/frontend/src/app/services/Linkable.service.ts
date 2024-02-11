@@ -3,6 +3,7 @@ import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {catchError, Observable, tap} from 'rxjs';
 import { Settings } from '../../configuration/settings';
 import { LinkableData } from '../model/LinkableData';
+import {FolderData} from "../model/FolderData";
 @Injectable({
   providedIn: 'root'
 })
@@ -37,6 +38,10 @@ export class LinkableService {
       folderId: folderId,
       companyId: companyId
     });
+  }
+
+  getLinkableById(linkableId: number): Observable<LinkableData> {
+    return this.http.get<LinkableData>(`${Settings.API_URL}/linkable/get/${linkableId}`);
   }
 
   listFolderLinks(folderId: number): Observable<LinkableData[]> {
