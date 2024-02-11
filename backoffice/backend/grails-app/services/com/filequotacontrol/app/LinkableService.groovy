@@ -148,6 +148,28 @@ class LinkableService {
         return newLinkable
     }
 
+    // Service method to get Linkable by ID
+    LinkableData getLinkableById(Long linkableId) {
+        // Log a message indicating the service operation
+        log.info("[getLinkableById] Service To Get Linkable with ID: ${linkableId}");
+
+        // Check if the input 'linkableId' is null or less than 1 and throw an exception if it is
+        if (linkableId == null || linkableId < 1) {
+            throw new IllegalArgumentException("Invalid ID");
+        }
+
+        // Retrieve the Linkable instance with the given ID from the database
+        Linkable linkable = Linkable.get(linkableId);
+
+        // Check if the retrieved Linkable instance is null and throw an exception if it is
+        if (linkable == null) {
+            throw new RuntimeException("Linkable not found");
+        }
+
+        // Return the linkable object
+        return buildLinkableData(linkable);
+    }
+
     // Service method to list Links for a specific folder
     List<LinkableData> listFolderLinks(Long folderId) {
         // Log a message indicating the service operation
