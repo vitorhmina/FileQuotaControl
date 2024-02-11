@@ -337,32 +337,52 @@ class LinkableService {
         log.info("[downloadFolder] Service To Download Folder: ${folder.name}")
 
         try {
-            // Define the base directory (C:/filequotacontrol/server)
+            // Get the base path
             Path basePath = Paths.get(FileLocationUtil.rootPath());
 
-            // Use the folder name and UUID to locate the directory on the server
-            Path folderPath = basePath.resolve(folder.getUuid());
+            // Create the full path for the folder
+            Path folderPath = getFolderPath2(folder, basePath);
 
             // Create a temporary zip file to store the contents of the folder
             Path zipFilePath = Files.createTempFile("folder", ".zip");
 
             try (ZipOutputStream zipOutputStream = new ZipOutputStream(Files.newOutputStream(zipFilePath))) {
-                // Create a file visitor to iterate through all files in the folder
-                FileVisitor<Path> fileVisitor = new SimpleFileVisitor<Path>() {
+                // Create a file visitor to iterate through all files and subdirectories in the folder
+                Files.walkFileTree(folderPath, new HashSet<>(), Integer.MAX_VALUE, new FileVisitor<Path>() {
+                    @Override
+                    public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
+                        // Create an entry for the directory in the zip file
+                        String relativePath = folderPath.relativize(dir).toString();
+                        if (!relativePath.isEmpty()) {
+                            zipOutputStream.putNextEntry(new ZipEntry(relativePath + "/"));
+                            zipOutputStream.closeEntry();
+                        }
+                        return FileVisitResult.CONTINUE;
+                    }
+
                     @Override
                     public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
                         // Add each file to the zip file entry
-
-                        String renamedFileName = file.getFileName().toString();
-                        zipOutputStream.putNextEntry(new ZipEntry(renamedFileName));
+                        String relativePath = folderPath.relativize(file).toString();
+                        zipOutputStream.putNextEntry(new ZipEntry(relativePath));
                         Files.copy(file, zipOutputStream);
                         zipOutputStream.closeEntry();
                         return FileVisitResult.CONTINUE;
                     }
-                };
 
-                // Recursively visit all files in the folder and add to the zip file
-                Files.walkFileTree(folderPath, EnumSet.noneOf(FileVisitOption.class), Integer.MAX_VALUE, fileVisitor);
+                    @Override
+                    public FileVisitResult visitFileFailed(Path file, IOException exc) throws IOException {
+                        // Handle failed visit
+                        log.error("Failed to visit file: {}", file.toString());
+                        return FileVisitResult.CONTINUE;
+                    }
+
+                    @Override
+                    public FileVisitResult postVisitDirectory(Path dir, IOException exc) throws IOException {
+                        // Post-visit directory
+                        return FileVisitResult.CONTINUE;
+                    }
+                });
             }
 
             // Move the zip file to the user's downloads directory
@@ -377,6 +397,7 @@ class LinkableService {
         }
     }
 
+
     // Method to get folder path recursively
     private Path getFolderPath(Path basePath, Folder folder) {
         if (folder != null) {
@@ -385,5 +406,20 @@ class LinkableService {
         } else {
             return basePath;
         }
+    }
+
+    // Recursive method to get the full path for the folder
+    private Path getFolderPath2(Folder folder, Path basePath) {
+        // Get the parent folder's path
+        String parentFolderUuid = folder.getFolder() != null ? folder.getFolder().getUuid() : "";
+        Path parentFolderPath = basePath.resolve(parentFolderUuid);
+
+        // Use recursion to get the full path for the parent folder if it exists
+        if (parentFolderUuid != null && !parentFolderUuid.isEmpty()) {
+            parentFolderPath = getFolderPath2(folder.getFolder(), basePath);
+        }
+
+        // Append the current folder's UUID to the parent folder's path
+        return parentFolderPath.resolve(folder.getUuid());
     }
 }
