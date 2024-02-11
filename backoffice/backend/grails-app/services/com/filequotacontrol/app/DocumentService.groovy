@@ -63,16 +63,16 @@ class DocumentService {
             // Define the base path (C:/filequotacontrol/server)
             Path basePath = Paths.get(FileLocationUtil.rootPath());
 
-            // Use the folder name and document name to create corresponding folder and file on the local file system
-            Path folderPath = basePath.resolve(document.folder.getUuid());
-            Path documentPath = folderPath.resolve(document.getUuid() + "." + fileExtension); // Add file extension to the document file name
+            // Recursively create the folder structure for the document
+            createFolderStructure(basePath, document.getFolder());
 
-            // Create the folder if it doesn't exist
-            if (!Files.exists(folderPath)) {
-                Files.createDirectories(folderPath);
-            }
+            // Get the folder path for the document
+            Path folderPath = getFolderPath(basePath, document.getFolder());
 
-            // Create the document file if it doesn't exist
+            // Create the document file path
+            Path documentPath = folderPath.resolve(document.getUuid() + "." + fileExtension);
+
+            // Create the document file
             Files.write(documentPath, fileContent);
 
         } catch (Exception e) {
@@ -81,6 +81,35 @@ class DocumentService {
             throw new RuntimeException("Error creating document file on the file system", e);
         }
     }
+
+// Method to recursively create folder structure
+    private void createFolderStructure(Path basePath, Folder folder) {
+        if (folder != null) {
+            createFolderStructure(basePath, folder.getFolder());
+            Path folderPath = basePath.resolve(folder.getUuid());
+            try {
+                if (!Files.exists(folderPath)) {
+                    Files.createDirectories(folderPath);
+                }
+            } catch (IOException e) {
+                log.error("Error creating folder on the file system", e);
+                // Handle the exception according to your application's requirements
+                throw new RuntimeException("Error creating folder on the file system", e);
+            }
+        }
+    }
+
+// Method to get folder path recursively
+    private Path getFolderPath(Path basePath, Folder folder) {
+        if (folder != null) {
+            Path parentPath = getFolderPath(basePath, folder.getFolder());
+            return parentPath.resolve(folder.getUuid());
+        } else {
+            return basePath;
+        }
+    }
+
+
 
 
     // Service method to get Document by ID
