@@ -284,8 +284,8 @@ class LinkableService {
             // Define the base path (C:/filequotacontrol/server)
             Path basePath = Paths.get(FileLocationUtil.rootPath());
 
-            // Use the folder name and document name to locate the file on the server
-            Path folderPath = basePath.resolve(document.getFolder().getUuid());
+            // Get the folder path for the document
+            Path folderPath = getFolderPath(basePath, document.getFolder());
 
             // Extract the extension from files in the folderPath
             File[] files = folderPath.toFile().listFiles();
@@ -306,9 +306,6 @@ class LinkableService {
             }
 
             Path documentPath = folderPath.resolve(documentUuidWithExtension);
-
-            log.info("Files in directory: {}", Arrays.toString(files));
-            log.info("info:: " + documentPath);
 
             // Read the file content from the server
             byte[] fileContent = Files.readAllBytes(documentPath);
@@ -377,6 +374,16 @@ class LinkableService {
             log.error("Error downloading folder from the server", e);
             // Handle the exception according to your application's requirements
             throw new RuntimeException("Error downloading folder from the server", e);
+        }
+    }
+
+    // Method to get folder path recursively
+    private Path getFolderPath(Path basePath, Folder folder) {
+        if (folder != null) {
+            Path parentPath = getFolderPath(basePath, folder.getFolder());
+            return parentPath.resolve(folder.getUuid());
+        } else {
+            return basePath;
         }
     }
 }
