@@ -344,7 +344,7 @@ class FolderService {
     }
 
     // Method to get folder size
-    public long calculateTotalQuotaUsed(int folderId) {
+    public double calculateTotalQuotaUsed(int folderId) {
         Folder folder = Folder.get(folderId);
 
         if (folder == null) {

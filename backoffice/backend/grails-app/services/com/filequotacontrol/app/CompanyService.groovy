@@ -251,7 +251,7 @@ class CompanyService {
     }
 
     // Service method to calculate the remaining quota for a company
-    long calculateRemainingQuota(Long companyId) {
+    double calculateRemainingQuota(Long companyId) {
         // Log a message indicating the service operation
         log.info("[calculateRemainingQuota] Service To Calculate Remaining Quota for Company ID: ${companyId}")
 
@@ -268,10 +268,11 @@ class CompanyService {
         int folderId = rootFolder.folderId
 
         // Call the DocumentService to get the total quota used by documents for the company
-        long usedQuota = folderService.calculateTotalQuotaUsed(folderId)
+        double usedQuota = folderService.calculateTotalQuotaUsed(folderId)
 
-        // Calculate the remaining quota
-        return company.quota - usedQuota
+        double remainingQuota = (double) company.quota - usedQuota;
+
+        return usedQuota;
     }
 
     // Service method to calculate and return the total quota for a company

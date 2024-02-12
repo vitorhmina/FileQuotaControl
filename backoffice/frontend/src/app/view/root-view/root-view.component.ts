@@ -637,14 +637,8 @@ export class RootViewComponent {
           this.companyService.calculateRemainingQuota(this.selectedCompanyId).subscribe(
             (remainingResponse) => {
               if ('remainingQuota' in remainingResponse) {
-                const remainingQuota: number = remainingResponse.remainingQuota;
-
-                if (typeof totalQuota === 'number' && typeof remainingQuota === 'number') {
-                  this.remainingQuota = totalQuota - remainingQuota;
-
-                } else {
-                  console.error('Invalid quota or remainingQuota type:', totalQuota, remainingQuota);
-                }
+                const originalValue = remainingResponse.remainingQuota;
+                this.remainingQuota = parseFloat(originalValue.toFixed(2));
               } else {
                 console.error('QUOTA NOT FOUND:', remainingResponse);
               }
