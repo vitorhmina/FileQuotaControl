@@ -11,10 +11,10 @@ import grails.gorm.transactions.Transactional
 @Transactional
 class DocumentService {
 
-    User loggedInUser = AuthenticationService.getLoggedInUser();
-
     DocumentData createDocument(DocumentData documentData, Long folderId, byte[] fileContent, String fileName) {
         log.info("[createDocument] Service To Create a Document for folder ID: ${folderId}")
+
+        User loggedInUser = AuthenticationService.getLoggedInUser();
 
         // Check if folderId is valid
         if (folderId == null || folderId < 1) {

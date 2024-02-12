@@ -14,11 +14,11 @@ import grails.gorm.transactions.Transactional
 @Transactional
 class FolderService {
 
-    User loggedInUser = AuthenticationService.getLoggedInUser();
-
 // Service method to create a Folder
     FolderData createFolder(FolderData folderData, Long companyId, Long folderId) {
         log.info("[createFolder] Service To Create a Folder for Company ID: ${companyId} in Folder ID: ${folderId}")
+
+        User loggedInUser = AuthenticationService.getLoggedInUser();
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)

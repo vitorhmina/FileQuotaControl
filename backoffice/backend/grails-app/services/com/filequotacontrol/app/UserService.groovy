@@ -10,7 +10,6 @@ import java.security.SecureRandom
 class UserService {
 
     UserService userService;
-    User loggedInUser = AuthenticationService.getLoggedInUser();
 
     BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10, new SecureRandom())
 

@@ -25,8 +25,6 @@ class LinkableService {
 
     LinkableService linkableService;
 
-    User loggedInUser = AuthenticationService.getLoggedInUser();
-
     LinkableData generatePublicDocumentLink(Integer interval, Long documentId) {
         log.info("[generateDocumentLink] Service To Generate a Link for Document ID: ${documentId}")
 
@@ -266,6 +264,8 @@ class LinkableService {
     // Service method to download a company linkable
     File downloadCompanyLinkable(String publicLink, Long companyId) {
         log.info("[downloadCompanyLinkable] Service To Download Company Linkable with Public Link: $publicLink and companyId: $companyId")
+
+        User loggedInUser = AuthenticationService.getLoggedInUser();
 
         Company company = Company.get(companyId)
 

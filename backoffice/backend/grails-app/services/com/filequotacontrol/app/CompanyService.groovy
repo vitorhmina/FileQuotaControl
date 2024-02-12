@@ -12,12 +12,12 @@ class CompanyService {
     FolderService folderService
     DocumentService documentService
 
-    User loggedInUser = AuthenticationService.getLoggedInUser();
-
     // Service method to register a Company
     CompanyData registerCompany(CompanyData companyData) {
         // Log a message indicating the service operation
         log.info("[registerCompany] Service To Register Company")
+
+        User loggedInUser = AuthenticationService.getLoggedInUser();
 
         companyData.quota = 100
 
@@ -55,6 +55,8 @@ class CompanyService {
 
         // Create a new Company instance
         Company newCompany = companyService.createCompany(companyData)
+
+        User loggedInUser = AuthenticationService.getLoggedInUser();
 
         // Save the Company to the database
         newCompany.save()
@@ -145,6 +147,8 @@ class CompanyService {
         // Log a message indicating the service operation
         log.info("[listOwnedCompanies] Service To List Companies Owned by the Logged-in User")
 
+        User loggedInUser = AuthenticationService.getLoggedInUser();
+
         // Retrieve a list of UserCompany instances for the logged-in user
         List<UserCompany> userCompanies = UserCompany.findAllByUserAndRole(loggedInUser, 'Owner')
 
@@ -165,16 +169,13 @@ class CompanyService {
         // Log a message indicating the service operation
         log.info("[listUserEnrolledCompanies] Service To List Companies Enrolled by the Logged-in User")
 
+        User loggedInUser = AuthenticationService.getLoggedInUser();
+
         // Retrieve a list of UserCompany instances for the logged-in user
         List<UserCompany> userCompanies = UserCompany.findAllByUser(loggedInUser)
 
         // Extract the companies from the UserCompany instances
         List<Company> companies = userCompanies.collect { it.company }
-
-        // Filter out companies where the user is not employed
-        companies = companies.findAll { company ->
-            UserCompany.findByUserAndCompany(loggedInUser, company)
-        }
 
         // Sort the companies list by id
         companies.sort { it.id }
