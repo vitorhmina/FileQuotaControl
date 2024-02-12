@@ -7,8 +7,6 @@ import grails.gorm.transactions.Transactional
 @Transactional
 class UserCompanyService {
 
-    User loggedInUser = AuthenticationService.getLoggedInUser();
-
     // Service method to create a UserCompany
     UserCompanyData createUserCompany(String role, Long userId, Long companyId) {
         // Log a message indicating the service operation
@@ -111,6 +109,8 @@ class UserCompanyService {
     }
 
     List<CompanyData> listUserRoles() {
+
+        User loggedInUser = AuthenticationService.getLoggedInUser();
 
         // Query the UserCompany table to get the list of companies for the user
         List<UserCompany> userCompanies = UserCompany.findAllByUser(loggedInUser)
