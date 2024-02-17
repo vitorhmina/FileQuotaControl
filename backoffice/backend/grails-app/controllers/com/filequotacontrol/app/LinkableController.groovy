@@ -118,9 +118,8 @@ class LinkableController {
 
     // Controller method to download a folder or document based on the company link
     def downloadCompanyLinkable() {
-
         String publicLink = params.publicLink
-        Long companyId = params.companyId
+        Long companyId = params.companyId as Long
 
         log.info("[downloadCompanyLinkable] Controller method called with companyId: ${companyId}")
 

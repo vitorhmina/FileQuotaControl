@@ -69,6 +69,7 @@ export class LinkableService {
   }
 
   downloadCompanyLinkable(publicLink: string, companyId: number): Observable<Blob> {
+    console.log(companyId)
     return this.http.get(`${Settings.API_URL}/download/company/${companyId}/${publicLink}`, {
       responseType: 'blob',
     }).pipe(
