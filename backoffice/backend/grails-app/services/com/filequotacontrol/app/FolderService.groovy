@@ -358,6 +358,7 @@ class FolderService {
 
         double totalSizeInGB = (double) totalSize / (1024 * 1024 * 1024);
 
+        log.info("totalSizeInGB: " + totalSizeInGB)
         return totalSizeInGB;
     }
 

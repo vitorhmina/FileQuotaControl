@@ -170,7 +170,7 @@ class CompanyController {
 
         try {
             // Call the CompanyService to calculate the remaining quota
-            int remainingQuota = companyService.calculateRemainingQuota(companyId)
+            double remainingQuota = companyService.calculateRemainingQuota(companyId)
 
             // Render the remaining quota as JSON
             render([remainingQuota: remainingQuota] as JSON)
