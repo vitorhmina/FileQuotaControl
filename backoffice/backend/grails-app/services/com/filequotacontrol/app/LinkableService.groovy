@@ -266,10 +266,14 @@ class LinkableService {
         log.info("[downloadCompanyLinkable] Service To Download Company Linkable with Public Link: $publicLink and companyId: $companyId")
 
         User loggedInUser = AuthenticationService.getLoggedInUser();
+        if(loggedInUser==null){
+            log.info("LoggedInUser=null")
+        }
+        log.info("User id: ${loggedInUser.id}");
 
         Company company = Company.get(companyId)
 
-        UserCompany userCompany = UserCompany.findAllByUserAndCompany(loggedInUser, company)
+        UserCompany userCompany = UserCompany.findByUserAndCompany(loggedInUser, company)
 
         if (userCompany == null) {
             log.error("User is not associated with the specified company")
