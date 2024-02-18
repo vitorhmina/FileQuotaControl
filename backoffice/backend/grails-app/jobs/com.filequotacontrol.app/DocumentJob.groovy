@@ -1,6 +1,6 @@
 package com.filequotacontrol.app
 
-import io.micronaut.scheduling.annotation.Scheduled
+import org.springframework.scheduling.annotation.Scheduled
 
 import java.nio.file.Files
 import java.nio.file.Path
@@ -15,7 +15,6 @@ import java.time.LocalDate
 @Transactional
 class DocumentJob {
 
-    @Scheduled(cron = "*/30 * * * * ?")
     void execute() {
         log.info("ChronJob to delete documents in recycling for more than 30 days")
         List<Document> documentsToDelete = findDocumentsToDelete()

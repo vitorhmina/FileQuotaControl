@@ -13,7 +13,6 @@ import java.time.LocalDate
 @Transactional
 class FolderJob {
 
-    @Scheduled(cron = "*/30 * * * * ?")
     void execute() {
         log.info("ChronJob to delete folders in recycling for more than 30 days")
         List<Folder> foldersToDelete = findFoldersToDelete()

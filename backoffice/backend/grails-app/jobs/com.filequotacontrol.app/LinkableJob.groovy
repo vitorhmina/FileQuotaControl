@@ -11,7 +11,6 @@ import java.util.List
 @Transactional
 class LinkableJob {
 
-    @Scheduled(cron = "*/15 * * * * ?")
     void execute() {
         log.info("ChronJob to delete expired outdated linkable objects")
 

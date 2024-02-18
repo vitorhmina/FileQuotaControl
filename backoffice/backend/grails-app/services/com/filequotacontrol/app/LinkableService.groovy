@@ -4,6 +4,7 @@ import grails.io.IOUtils
 import groovy.util.logging.Slf4j
 import grails.gorm.transactions.Transactional
 import groovy.time.TimeCategory
+import org.apache.commons.io.FilenameUtils
 
 import java.nio.file.FileVisitResult
 import java.nio.file.FileVisitor
@@ -379,8 +380,13 @@ class LinkableService {
                     public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
                         // Create an entry for the directory in the zip file
                         String relativePath = folderPath.relativize(dir).toString();
+                        String directoryName = dir.getFileName().toString();
+
+                        folder = Folder.findByUuid(directoryName);
+                        String folderName = folder.getName();
+
                         if (!relativePath.isEmpty()) {
-                            zipOutputStream.putNextEntry(new ZipEntry(relativePath + "/"));
+                            zipOutputStream.putNextEntry(new ZipEntry(folderName + "/"));
                             zipOutputStream.closeEntry();
                         }
                         return FileVisitResult.CONTINUE;
@@ -390,7 +396,13 @@ class LinkableService {
                     public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
                         // Add each file to the zip file entry
                         String relativePath = folderPath.relativize(file).toString();
-                        zipOutputStream.putNextEntry(new ZipEntry(relativePath));
+
+                        Path fileNamePath = file.getFileName();
+                        String fileNameWithoutExtension = FilenameUtils.removeExtension(fileNamePath.toString());
+                        Document document = Document.findByUuid(fileNameWithoutExtension);
+                        String documentName = document.getName();
+
+                        zipOutputStream.putNextEntry(new ZipEntry(documentName));
                         Files.copy(file, zipOutputStream);
                         zipOutputStream.closeEntry();
                         return FileVisitResult.CONTINUE;
