@@ -243,7 +243,7 @@ export class CompanyDetailsComponent {
       .subscribe((result: CompanyData) => {
         if (result) {
           // Document update was successful; navigate to a success page or home page
-          this.router.navigate(['app', 'api-index']).then(() => noop());
+          this.router.navigate(['app', 'company-details']).then(() => noop());
         }
       });
   }
