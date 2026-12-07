@@ -76,7 +76,9 @@ class Application extends GrailsAutoConfiguration implements EnvironmentAware {
 			properties.load(new File(configFilePathProperties).newReader())
 
 		} else {
-			throw new Exception("Config file $configFilePathYml or $configFileNameProperties doesn't exist")
+			// No config file: the settings come from application.yml and environment variables
+			// (DB_URL, DB_USER, DB_PASSWORD, STORAGE_DIR), which is how the Docker setup runs it
+			println("No config file in ${ getHomeDir() }/conf, using environment variables")
 		}
 
 		return properties

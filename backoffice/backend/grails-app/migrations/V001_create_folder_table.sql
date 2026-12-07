@@ -10,5 +10,5 @@ CREATE TABLE FOLDER (
     folder_id     BIGINT,
     FOREIGN KEY (user_id)     REFERENCES USER(id),
     FOREIGN KEY (company_id)  REFERENCES COMPANY(id),
-    FOREIGN KEY (folder_id)  REFERENCES Folder(id)
+    FOREIGN KEY (folder_id)  REFERENCES FOLDER(id)
 );

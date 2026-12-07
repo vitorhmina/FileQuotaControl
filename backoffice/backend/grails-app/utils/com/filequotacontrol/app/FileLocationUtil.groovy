@@ -14,7 +14,9 @@ class FileLocationUtil {
 		return home
 	}
 
+	// Where uploaded files are kept: STORAGE_DIR if it's set (the Docker volume), otherwise a
+	// "server" folder next to the config, which is C:/filequotacontrol/server on Windows
 	static String rootPath() {
-		return "C:/filequotacontrol/server"
+		return System.getenv('STORAGE_DIR') ?: "${ configurationDir('filequotacontrol') }/server"
 	}
 }

@@ -1,0 +1,24 @@
+# For working on the backend: runs it from the source with bootRun instead of a built image, so
+# a change only needs `docker compose -f docker-compose.yml -f docker-compose.dev.yml restart backend`
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+services:
+  backend:
+    image: eclipse-temurin:11-jdk
+    build: !reset null
+    working_dir: /src
+    # Runs the Gradle wrapper's jar directly, since a Windows checkout gives gradlew CRLF endings
+    command: ["java", "-cp", "gradle/wrapper/gradle-wrapper.jar", "org.gradle.wrapper.GradleWrapperMain",
+              "--no-daemon", ":backoffice:backend:bootRun"]
+    volumes:
+      - .:/src
+      # Gradle's downloads and the compiled classes stay in volumes, which is much faster than
+      # writing them to the Windows folder, and keeps them out of the repo
+      - gradle-cache:/root/.gradle
+      - gradle-project:/src/.gradle
+      - backend-build:/src/backoffice/backend/build
+
+volumes:
+  gradle-cache:
+  gradle-project:
+  backend-build:

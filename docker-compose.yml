@@ -1,0 +1,43 @@
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: filequotacontrol
+      MARIADB_USER: ${DB_USER:-fqc}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-fqc}
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      DB_URL: jdbc:mariadb://db:3306/filequotacontrol
+      DB_USER: ${DB_USER:-fqc}
+      DB_PASSWORD: ${DB_PASSWORD:-fqc}
+      STORAGE_DIR: /data/files
+      FILEQUOTACONTROL_LOG_DIR: "null"
+    volumes:
+      - files:/data/files
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: backoffice/frontend
+      dockerfile: ../../docker/frontend.Dockerfile
+    ports:
+      - "1212:80"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
+  files:

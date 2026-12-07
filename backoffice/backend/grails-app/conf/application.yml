@@ -79,3 +79,10 @@ spring:
         - '**/*.gson'
         - 'logback.groovy'
         - '*.properties'
+---
+dataSource:
+  url: ${DB_URL:jdbc:mariadb://localhost:3306/filequotacontrol}
+  username: ${DB_USER:fqc}
+  password: ${DB_PASSWORD:fqc}
+  driverClassName: org.mariadb.jdbc.Driver
+  dialect: org.hibernate.dialect.MariaDB103Dialect
