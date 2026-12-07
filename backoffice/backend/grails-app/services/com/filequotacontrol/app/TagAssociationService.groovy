@@ -6,6 +6,7 @@ import grails.gorm.transactions.Transactional
 @Slf4j("log")
 @Transactional
 class TagAssociationService {
+    SecurityService securityService
 
     TagAssociationService tagAssociationService;
 
@@ -13,12 +14,14 @@ class TagAssociationService {
         log.info("[assignTagDocument] Service To Assign a Tag to Document ID: ${documentId}")
 
         Tag tag = Tag.get(tagId)
+        securityService.checkAccess(tag?.company)
         if (tag == null) {
             log.error("Tag with ID $tagId not found")
             throw new RuntimeException("Tag not found: $tagId")
         }
 
         Document document = Document.get(documentId)
+        securityService.checkAccess(document?.company)
         if (document == null) {
             log.error("Document with ID $documentId not found")
             throw new RuntimeException("Document not found: $documentId")
@@ -39,12 +42,14 @@ class TagAssociationService {
         log.info("[assignTagFolder] Service To Assign a Tag to Folder ID: ${folderId}")
 
         Tag tag = Tag.get(tagId)
+        securityService.checkAccess(tag?.company)
         if (tag == null) {
             log.error("Tag with ID $tagId not found")
             throw new RuntimeException("Tag not found: $tagId")
         }
 
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
         if (folder == null) {
             log.error("Folder with ID $folderId not found")
             throw new RuntimeException("Folder not found: $folderId")
@@ -79,12 +84,14 @@ class TagAssociationService {
         log.info("[deleteTagAssociationForFolder] Service To Delete TagAssociation for Folder ID: ${folderId}")
 
         Tag tag = Tag.get(tagId)
+        securityService.checkAccess(tag?.company)
         if (tag == null) {
             log.error("Tag with ID $tagId not found")
             throw new RuntimeException("Tag not found: $tagId")
         }
 
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
         if (folder == null) {
             log.error("Folder with ID $folderId not found")
             throw new RuntimeException("Folder not found: $folderId")
@@ -104,12 +111,14 @@ class TagAssociationService {
         log.info("[deleteTagAssociationForDocument] Service To Delete TagAssociation for Document ID: ${documentId}")
 
         Tag tag = Tag.get(tagId)
+        securityService.checkAccess(tag?.company)
         if (tag == null) {
             log.error("Tag with ID $tagId not found")
             throw new RuntimeException("Tag not found: $tagId")
         }
 
         Document document = Document.get(documentId)
+        securityService.checkAccess(document?.company)
         if (document == null) {
             log.error("Document with ID $documentId not found")
             throw new RuntimeException("Document not found: $documentId")

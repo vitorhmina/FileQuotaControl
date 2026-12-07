@@ -6,6 +6,7 @@ import grails.gorm.transactions.Transactional
 @Slf4j("log")
 @Transactional
 class CompanyService {
+    SecurityService securityService
 
     UserCompanyService userCompanyService
     CompanyService companyService
@@ -17,7 +18,7 @@ class CompanyService {
         // Log a message indicating the service operation
         log.info("[registerCompany] Service To Register Company")
 
-        User loggedInUser = AuthenticationService.getLoggedInUser();
+        User loggedInUser = securityService.currentUser()
 
         companyData.quota = 100
 
@@ -56,7 +57,7 @@ class CompanyService {
         // Create a new Company instance
         Company newCompany = companyService.createCompany(companyData)
 
-        User loggedInUser = AuthenticationService.getLoggedInUser();
+        User loggedInUser = securityService.currentUser()
 
         // Save the Company to the database
         newCompany.save()
@@ -115,6 +116,7 @@ class CompanyService {
 
         // Retrieve the Company instance with the given ID from the database
         Company company = Company.get(companyId);
+        securityService.checkAccess(company)
 
         // Check if the retrieved Company instance is null and throw an exception if it is
         if (company == null) {
@@ -147,7 +149,7 @@ class CompanyService {
         // Log a message indicating the service operation
         log.info("[listOwnedCompanies] Service To List Companies Owned by the Logged-in User")
 
-        User loggedInUser = AuthenticationService.getLoggedInUser();
+        User loggedInUser = securityService.currentUser()
 
         // Retrieve a list of UserCompany instances for the logged-in user
         List<UserCompany> userCompanies = UserCompany.findAllByUserAndRole(loggedInUser, 'Owner')
@@ -169,7 +171,7 @@ class CompanyService {
         // Log a message indicating the service operation
         log.info("[listUserEnrolledCompanies] Service To List Companies Enrolled by the Logged-in User")
 
-        User loggedInUser = AuthenticationService.getLoggedInUser();
+        User loggedInUser = securityService.currentUser()
 
         // Retrieve a list of UserCompany instances for the logged-in user
         List<UserCompany> userCompanies = UserCompany.findAllByUser(loggedInUser)
@@ -190,6 +192,7 @@ class CompanyService {
     CompanyData updateCompany(Long companyId, CompanyData companyData) {
         // Check if the company exists
         Company company = Company.get(companyId)
+        securityService.checkAccess(company, true)
         if (company == null) {
             throw new IllegalArgumentException("Company with id $companyId does not exist")
         }
@@ -207,6 +210,7 @@ class CompanyService {
     void deleteCompany(Long companyId) {
         // Check if the company exists
         Company company = Company.get(companyId)
+        securityService.checkAccess(company, true)
         if (company == null) {
             throw new IllegalArgumentException("Company with id $companyId does not exist")
         }
@@ -258,6 +262,7 @@ class CompanyService {
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Check if the company exists
         if (company == null) {
@@ -283,6 +288,7 @@ class CompanyService {
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Check if the company exists
         if (company == null) {

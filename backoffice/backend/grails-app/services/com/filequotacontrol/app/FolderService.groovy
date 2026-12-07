@@ -13,15 +13,17 @@ import grails.gorm.transactions.Transactional
 @Slf4j("log")
 @Transactional
 class FolderService {
+    SecurityService securityService
 
 // Service method to create a Folder
     FolderData createFolder(FolderData folderData, Long companyId, Long folderId) {
         log.info("[createFolder] Service To Create a Folder for Company ID: ${companyId} in Folder ID: ${folderId}")
 
-        User loggedInUser = AuthenticationService.getLoggedInUser();
+        User loggedInUser = securityService.currentUser()
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Check if the company exists
         if (company == null) {
@@ -103,6 +105,7 @@ class FolderService {
 
         // Retrieve the Folder instance with the given ID from the database
         Folder folder = Folder.get(folderId);
+        securityService.checkAccess(folder?.company)
 
         // Check if the retrieved Folder instance is null and throw an exception if it is
         if (folder == null) {
@@ -119,6 +122,7 @@ class FolderService {
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Check if the company exists
         if (company == null) {
@@ -146,6 +150,7 @@ class FolderService {
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Retrieve a list of active folders for the specified company from the database
         List<Folder> activeFolders = Folder.findAllByCompanyAndStatus(company, 'ACTIVE')
@@ -165,6 +170,7 @@ class FolderService {
 
         // Retrieve the folder by ID
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
 
         // Check if the folder exists
         if (folder == null) {
@@ -190,6 +196,7 @@ class FolderService {
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Check if the company exists
         if (company == null) {
@@ -224,6 +231,7 @@ class FolderService {
 
         // Check if the folder exists
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
         if (folder == null) {
             throw new IllegalArgumentException("Folder with id $folderId does not exist")
         }
@@ -242,12 +250,14 @@ class FolderService {
 
         // Check if the folder exists
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
         if (folder == null) {
             throw new IllegalArgumentException("Folder with id $folderId does not exist")
         }
 
         // Check if the newFolder exists
         Folder newfolder = Folder.get(newFolderId)
+        securityService.checkAccess(newfolder?.company)
         if (folder == null) {
             throw new IllegalArgumentException("Folder with id $folderId does not exist")
         }
@@ -267,6 +277,7 @@ class FolderService {
 
         // Retrieve the Folder instance with the given ID from the database
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
 
         // Check if the retrieved Folder instance is null and throw an exception if it is
         if (folder == null) {
@@ -304,6 +315,7 @@ class FolderService {
 
         // Retrieve the Folder instance with the given ID from the database
         Folder folder = Folder.get(folderId);
+        securityService.checkAccess(folder?.company)
 
         // Check if the retrieved Folder instance is null and throw an exception if it is
         if (folder == null) {
@@ -346,6 +358,7 @@ class FolderService {
     // Method to get folder size
     public double calculateTotalQuotaUsed(int folderId) {
         Folder folder = Folder.get(folderId);
+        securityService.checkAccess(folder?.company)
 
         if (folder == null) {
             throw new IllegalArgumentException("Folder with id " + folderId + " does not exist");

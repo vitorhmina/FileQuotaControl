@@ -12,68 +12,40 @@ import java.security.SecureRandom
 class AuthenticationService {
 	BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10, new SecureRandom())
 
-	static User loggedInUser
-
 	// Login
 	UserData login(String username, String password) {
 		log.info("[login] Attempting Login For User [$username]")
 
-		// Check If User Exists
+		// The same answer for an unknown user and a wrong password, so the login form can't be
+		// used to find out which usernames exist
 		User user = User.findByUsernameAndEnabled(username, true)
-		if (!user) {
-			throw new Exception("[login] User [$username] Was Not Found")
+		if (!user || !passwordEncoder.matches(password, user.password)) {
+			throw new LoginFailedException("Wrong username or password")
 		}
 
-		// Compare Passwords
-		if (!passwordEncoder.matches(password, user.password)) {
-			throw new Exception("[login] Password For User [$username] Does Not Match")
-		}
-
-		// Save throughout the application the logged in User object
-		loggedInUser = user
-
-		// Generate New Token
+		// A new random token for each login, valid for a day. Requests send it in the
+		// Authorization header and SecurityInterceptor looks the user up by it.
 		user.token = UUID.randomUUID().toString()
-
-		// Generate Token Limit
 		use(TimeCategory) {
 			user.tokenLimit = new Date() + 1.day
 		}
 		user.save(flush: true, failOnError: true)
 
-		// Refresh User Object
-		user.refresh()
-
-		// Return User Data
-		return buildUserData(user)
+		// The only response that includes the token
+		return new UserData(user, true)
 	}
 
 	// Logout
 	void logout(String token) {
 		log.info("[logout] Logout For User With Token [$token]")
 
-		// Check If User Exists
 		User user = User.findByTokenAndEnabled(token, true)
-
-		// Remove Token And Token Limit
 		if (user) {
 			user.token = null
 			user.tokenLimit = null
 			user.save(flush: true, failOnError: true)
-
 		} else {
-			log.warn("[login] User With Token [$token] Was Not Found")
+			log.warn("[logout] User With Token [$token] Was Not Found")
 		}
-
-		loggedInUser = null
-	}
-
-	public static User getLoggedInUser() {
-		return loggedInUser;
-	}
-
-	// Build User Data From User Domain Class
-	private static buildUserData(User user) {
-		return new UserData(user)
 	}
 }

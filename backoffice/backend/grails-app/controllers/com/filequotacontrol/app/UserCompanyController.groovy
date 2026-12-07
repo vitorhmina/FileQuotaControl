@@ -4,9 +4,10 @@ import grails.converters.JSON
 import groovy.util.logging.Slf4j
 
 @Slf4j("log")
-class UserCompanyController {
+class UserCompanyController implements ApiErrors {
 
     UserCompanyService userCompanyService;
+    SecurityService securityService
 
     /**
      * Controller method to assign a role for a selected user in a selected company.
@@ -24,6 +25,8 @@ class UserCompanyController {
         log.info("[assignUserRole] userId: $userId")
         log.info("[assignUserRole] companyId: $companyId")
 
+        // Only the company's owner (or an admin) can add people to it
+        securityService.checkAccess(Company.get(companyId), true)
         UserCompanyData result = userCompanyService.createUserCompany(role, userId, companyId)
         render(result as JSON)
     }

@@ -6,6 +6,7 @@ import grails.gorm.transactions.Transactional
 @Slf4j("log")
 @Transactional
 class UserCompanyService {
+    SecurityService securityService
 
     // Service method to create a UserCompany
     UserCompanyData createUserCompany(String role, Long userId, Long companyId) {
@@ -52,6 +53,7 @@ class UserCompanyService {
 
         // Retrieve the Tag instance with the given userCompanyId from the database
         UserCompany userCompany = UserCompany.get(userCompanyId);
+        securityService.checkAccess(userCompany?.company)
 
         // Check if the retrieved UserCompany instance is null and throw an exception if it is
         if (userCompany == null) {
@@ -90,6 +92,7 @@ class UserCompanyService {
 
         // Get the company
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Query the UserCompany table to get the list of users for the company
         List<UserCompany> userCompanies = UserCompany.findAllByCompany(company)
@@ -110,7 +113,7 @@ class UserCompanyService {
 
     List<CompanyData> listUserRoles() {
 
-        User loggedInUser = AuthenticationService.getLoggedInUser();
+        User loggedInUser = securityService.currentUser()
 
         // Query the UserCompany table to get the list of companies for the user
         List<UserCompany> userCompanies = UserCompany.findAllByUser(loggedInUser)
@@ -133,6 +136,7 @@ class UserCompanyService {
 
         // Check if the userCompany exists
         UserCompany userCompany = UserCompany.get(userCompanyId)
+        securityService.checkAccess(userCompany?.company, true)
         if (userCompany == null) {
             throw new IllegalArgumentException("UserCompany with id $userCompanyId does not exist")
         }
@@ -152,6 +156,7 @@ class UserCompanyService {
 
         // Retrieve the UserCompany instance with the given ID from the database
         UserCompany userCompany = UserCompany.get(userCompanyId)
+        securityService.checkAccess(userCompany?.company, true)
 
         // Check if the retrieved UserCompany instance is null and throw an exception if it is
         if (userCompany == null) {

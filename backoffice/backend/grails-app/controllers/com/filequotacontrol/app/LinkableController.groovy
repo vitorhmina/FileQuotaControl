@@ -4,7 +4,7 @@ import grails.converters.JSON
 import groovy.util.logging.Slf4j
 
 @Slf4j("log")
-class LinkableController {
+class LinkableController implements ApiErrors {
 
     LinkableService linkableService;
 

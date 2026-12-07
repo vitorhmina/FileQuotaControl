@@ -4,7 +4,7 @@ import grails.converters.JSON
 import groovy.util.logging.Slf4j
 
 @Slf4j("log")
-class CompanyController {
+class CompanyController implements ApiErrors {
 
     CompanyService companyService
 

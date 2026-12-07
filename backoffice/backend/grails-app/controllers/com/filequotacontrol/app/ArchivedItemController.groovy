@@ -4,7 +4,7 @@ import grails.converters.JSON
 import groovy.util.logging.Slf4j
 
 @Slf4j("log")
-class ArchivedItemController {
+class ArchivedItemController implements ApiErrors {
 
     ArchivedItemService archivedItemService
 

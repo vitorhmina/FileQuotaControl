@@ -23,6 +23,7 @@ import java.util.EnumSet
 @Slf4j("log")
 @Transactional
 class LinkableService {
+    SecurityService securityService
 
     LinkableService linkableService;
 
@@ -30,6 +31,7 @@ class LinkableService {
         log.info("[generateDocumentLink] Service To Generate a Link for Document ID: ${documentId}")
 
         Document document = Document.get(documentId)
+        securityService.checkAccess(document?.company)
         if (document == null) {
             log.error("Document with ID $documentId not found")
             throw new RuntimeException("Document not found: $documentId")
@@ -50,6 +52,7 @@ class LinkableService {
         log.info("[generateFolderLink] Service To Generate a Link for Folder ID: ${folderId}")
 
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
         if (folder == null) {
             log.error("Folder with ID $folderId not found")
             throw new RuntimeException("Folder not found: $folderId")
@@ -70,12 +73,14 @@ class LinkableService {
         log.info("[generateCompanyDocumentLink] Service To Generate a Link for Document ID: ${documentId} and Company ID: ${companyId}")
 
         Document document = Document.get(documentId)
+        securityService.checkAccess(document?.company)
         if (document == null) {
             log.error("Document with ID $documentId not found")
             throw new RuntimeException("Document not found: $documentId")
         }
 
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
         if (company == null) {
             log.error("Company with ID $companyId not found")
             throw new RuntimeException("Company not found: $companyId")
@@ -97,12 +102,14 @@ class LinkableService {
         log.info("[generateCompanyFolderLink] Service To Generate a Link for Folder ID: ${folderId} and Company ID: ${companyId}")
 
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
         if (folder == null) {
             log.error("Folder with ID $folderId not found")
             throw new RuntimeException("Folder not found: $folderId")
         }
 
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
         if (company == null) {
             log.error("Company with ID $companyId not found")
             throw new RuntimeException("Company not found: $companyId")
@@ -159,6 +166,7 @@ class LinkableService {
 
         // Retrieve the Linkable instance with the given ID from the database
         Linkable linkable = Linkable.get(linkableId);
+        securityService.checkAccess(linkable?.company)
 
         // Check if the retrieved Linkable instance is null and throw an exception if it is
         if (linkable == null) {
@@ -176,6 +184,7 @@ class LinkableService {
 
         // Retrieve the folder by ID
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
 
         // Retrieve a list of links for the specified folder from the database
         List<Linkable> links = Linkable.findAllByFolder(folder)
@@ -196,6 +205,7 @@ class LinkableService {
 
         // Retrieve the document by ID
         Document document = Document.get(documentId)
+        securityService.checkAccess(document?.company)
 
         // Retrieve a list of links for the specified document from the database
         List<Linkable> links = Linkable.findAllByDocument(document)
@@ -216,6 +226,7 @@ class LinkableService {
 
         // Check if the linkable with the specified ID exists
         Linkable linkable = Linkable.get(linkableId)
+        securityService.checkAccess(linkable?.company)
         if (linkable == null) {
             log.error("Linkable with ID $linkableId not found")
             throw new IllegalArgumentException("Linkable not found for ID: $linkableId")
@@ -266,13 +277,14 @@ class LinkableService {
     File downloadCompanyLinkable(String publicLink, Long companyId) {
         log.info("[downloadCompanyLinkable] Service To Download Company Linkable with Public Link: $publicLink and companyId: $companyId")
 
-        User loggedInUser = AuthenticationService.getLoggedInUser();
+        User loggedInUser = securityService.currentUser()
         if(loggedInUser==null){
             log.info("LoggedInUser=null")
         }
         log.info("User id: ${loggedInUser.id}");
 
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         UserCompany userCompany = UserCompany.findByUserAndCompany(loggedInUser, company)
 

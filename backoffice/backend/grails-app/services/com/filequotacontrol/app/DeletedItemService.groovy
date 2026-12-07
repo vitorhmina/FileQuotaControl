@@ -6,12 +6,14 @@ import grails.gorm.transactions.Transactional
 @Slf4j("log")
 @Transactional
 class DeletedItemService {
+    SecurityService securityService
 
     List<FolderData> listDeletedFoldersWithActiveFolder(Long companyId) {
         log.info("[listDeletedFoldersWithActiveFolder] Service To List DELETED Folders with Active Parent for Company ID: ${companyId}")
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Check if the company exists
         if (company == null) {
@@ -40,6 +42,7 @@ class DeletedItemService {
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Check if the company exists
         if (company == null) {
@@ -69,6 +72,7 @@ class DeletedItemService {
 
         // Retrieve the folder by ID
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
 
         // Retrieve a list of DELETED folders for the specified folder from the database
         List<Folder> deletedFolders = Folder.findAllByFolderAndStatus(folder, 'DELETED')
@@ -88,6 +92,7 @@ class DeletedItemService {
 
         // Retrieve the folder by ID
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
 
         // Retrieve a list of DELETED documents for the specified folder from the database
         List<Document> deletedDocuments = Document.findAllByFolderAndStatus(folder, 'DELETED')
@@ -107,6 +112,7 @@ class DeletedItemService {
 
         // Retrieve the folder by ID
         Folder folder = Folder.get(folderId);
+        securityService.checkAccess(folder?.company)
 
         // Check if the folder exists
         if (folder == null) {
@@ -138,6 +144,7 @@ class DeletedItemService {
 
         // Retrieve the document by ID
         Document document = Document.get(documentId)
+        securityService.checkAccess(document?.company)
 
         // Check if the document exists
         if (document == null) {

@@ -6,6 +6,7 @@ import grails.gorm.transactions.Transactional
 @Slf4j("log")
 @Transactional
 class TagService {
+    SecurityService securityService
 
     CompanyService companyService;
 
@@ -14,6 +15,7 @@ class TagService {
         log.info("[createTag] Service To Create Tag for Company ID: ${companyId}")
 
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
         if (company == null) {
             log.error("Company with ID $companyId not found")
             throw new RuntimeException("Company not found: $companyId")
@@ -41,6 +43,7 @@ class TagService {
 
         // Retrieve the Tag instance with the given tagId from the database
         Tag tag = Tag.get(tagId);
+        securityService.checkAccess(tag?.company)
 
         // Check if the retrieved Tag instance is null and throw an exception if it is
         if (tag == null) {
@@ -75,6 +78,7 @@ class TagService {
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Retrieve a list of tags for the specified company from the database
         List<Tag> tags = Tag.findAllByCompany(company)
@@ -93,6 +97,7 @@ class TagService {
         log.info("[listFolderTags] Service To List Tags for Folder ID: ${folderId}")
 
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
         if (folder == null) {
             log.error("Folder with ID $folderId not found")
             throw new RuntimeException("Folder not found: $folderId")
@@ -112,6 +117,7 @@ class TagService {
         log.info("[listDocumentTags] Service To List Tags for Document ID: ${documentId}")
 
         Document document = Document.get(documentId)
+        securityService.checkAccess(document?.company)
         if (document == null) {
             log.error("Document with ID $documentId not found")
             throw new RuntimeException("Document not found: $documentId")
@@ -132,6 +138,7 @@ class TagService {
 
         // Check if the tag exists
         Tag tag = Tag.get(tagId)
+        securityService.checkAccess(tag?.company)
         if (tag == null) {
             throw new IllegalArgumentException("Tag with id $tagId does not exist")
         }
@@ -152,6 +159,7 @@ class TagService {
 
         // Retrieve the Tag instance with the given ID from the database
         Tag tag = Tag.get(tagId)
+        securityService.checkAccess(tag?.company)
 
         // Check if the retrieved Tag instance is null and throw an exception if it is
         if (tag == null) {

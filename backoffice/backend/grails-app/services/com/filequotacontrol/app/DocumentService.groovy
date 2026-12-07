@@ -10,11 +10,12 @@ import grails.gorm.transactions.Transactional
 @Slf4j("log")
 @Transactional
 class DocumentService {
+    SecurityService securityService
 
     DocumentData createDocument(DocumentData documentData, Long folderId, byte[] fileContent, String fileName) {
         log.info("[createDocument] Service To Create a Document for folder ID: ${folderId}")
 
-        User loggedInUser = AuthenticationService.getLoggedInUser();
+        User loggedInUser = securityService.currentUser()
 
         // Check if folderId is valid
         if (folderId == null || folderId < 1) {
@@ -24,6 +25,7 @@ class DocumentService {
 
         // Retrieve the folder by ID
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
 
         if (folder == null) {
             log.error("Folder with ID $folderId not found")
@@ -102,6 +104,7 @@ class DocumentService {
 
         // Retrieve the Document instance with the given ID from the database
         Document document = Document.get(documentId);
+        securityService.checkAccess(document?.company)
 
         // Check if the retrieved Document instance is null and throw an exception if it is
         if (document == null) {
@@ -119,6 +122,7 @@ class DocumentService {
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Check if the company exists
         if (company == null) {
@@ -151,6 +155,7 @@ class DocumentService {
 
         // Retrieve the folder by ID
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
 
         // Retrieve a list of ACTIVE documents for the specified folder from the database
         List<Document> documents = Document.findAllByFolderAndStatus(folder, 'ACTIVE')
@@ -170,6 +175,7 @@ class DocumentService {
 
         // Retrieve the folder by ID
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
 
         // Retrieve a list of ACTIVE documents for the specified folder from the database
         List<Document> documents = Document.findAllByFolderAndStatus(folder, 'DELETED')
@@ -189,6 +195,7 @@ class DocumentService {
 
         // Check if the document exists
         Document document = Document.get(documentId)
+        securityService.checkAccess(document?.company)
         if (document == null) {
             throw new IllegalArgumentException("Document with id $documentId does not exist")
         }
@@ -208,12 +215,14 @@ class DocumentService {
 
         // Check if the document exists
         Document document = Document.get(documentId)
+        securityService.checkAccess(document?.company)
         if (document == null) {
             throw new IllegalArgumentException("Document with id $documentId does not exist")
         }
 
         // Check if the newFolder exists
         Folder newfolder = Folder.get(newFolderId)
+        securityService.checkAccess(newfolder?.company)
         if (newfolder == null) {
             throw new IllegalArgumentException("Folder with id $newFolderId does not exist")
         }
@@ -233,6 +242,7 @@ class DocumentService {
 
         // Retrieve the Document instance with the given ID from the database
         Document document = Document.get(documentId)
+        securityService.checkAccess(document?.company)
 
         // Check if the retrieved Document instance is null and throw an exception if it is
         if (document == null) {
@@ -252,6 +262,7 @@ class DocumentService {
 
         // Retrieve the Document instance with the given ID from the database
         Document document = Document.get(documentId);
+        securityService.checkAccess(document?.company)
 
         // Check if the retrieved Document instance is null and throw an exception if it is
         if (document == null) {

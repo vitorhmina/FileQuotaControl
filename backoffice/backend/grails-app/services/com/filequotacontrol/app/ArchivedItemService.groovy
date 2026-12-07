@@ -4,6 +4,7 @@ import groovy.util.logging.Slf4j
 
 @Slf4j("log")
 class ArchivedItemService {
+    SecurityService securityService
 
     // Service method to list archived Folders with active Folder
     List<FolderData> listArchivedFoldersWithActiveFolder(Long companyId) {
@@ -11,6 +12,7 @@ class ArchivedItemService {
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Check if the company exists
         if (company == null) {
@@ -39,6 +41,7 @@ class ArchivedItemService {
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
+        securityService.checkAccess(company)
 
         // Check if the company exists
         if (company == null) {
@@ -67,6 +70,7 @@ class ArchivedItemService {
 
         // Retrieve the folder by ID
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
 
         // Retrieve a list of ARCHIVED folders for the specified folder from the database
         List<Folder> archivedFolders = Folder.findAllByFolderAndStatus(folder, 'ARCHIVED')
@@ -86,6 +90,7 @@ class ArchivedItemService {
 
         // Retrieve the folder by ID
         Folder folder = Folder.get(folderId)
+        securityService.checkAccess(folder?.company)
 
         // Retrieve a list of ARCHIVED documents for the specified folder from the database
         List<Document> archivedDocuments = Document.findAllByFolderAndStatus(folder, 'ARCHIVED')
