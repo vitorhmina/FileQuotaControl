@@ -26,7 +26,7 @@ export class UserListComponent {
   // Properties related to companies
   selectedCompanyId: number;
   totalQuota: number;
-  remainingQuota: number;
+  usedQuota: number;
   companyList: CompanyData[];
   showCompanyList: boolean = false;
 

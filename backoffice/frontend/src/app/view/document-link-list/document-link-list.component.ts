@@ -28,7 +28,7 @@ export class DocumentLinkListComponent {
   // Properties related to companies
   selectedCompanyId: number;
   totalQuota: number;
-  remainingQuota: number;
+  usedQuota: number;
   companyList: CompanyData[];
   showCompanyList: boolean = false;
 
@@ -75,7 +75,7 @@ export class DocumentLinkListComponent {
       this.fetchUserRoleInCompany();
     }
 
-    this.getRemainingQuota();
+    this.getUsedQuota();
   }
 
   private refreshCompaniesList(): void {
@@ -297,7 +297,7 @@ export class DocumentLinkListComponent {
       this.router.navigate(['app', 'User', 'details']).then(() => noop());
     }
 
-  getRemainingQuota(): void {
+  getUsedQuota(): void {
     this.companyService.getTotalQuota(this.selectedCompanyId).subscribe(
       (totalResponse) => {
         if ('quota' in totalResponse) {
@@ -305,17 +305,17 @@ export class DocumentLinkListComponent {
           const totalQuota: number = totalResponse.quota;
           this.totalQuota = totalQuota;
 
-          this.companyService.calculateRemainingQuota(this.selectedCompanyId).subscribe(
-            (remainingResponse) => {
-              if ('remainingQuota' in remainingResponse) {
-                const originalValue = remainingResponse.remainingQuota;
-                this.remainingQuota = parseFloat(originalValue.toFixed(2));
+          this.companyService.calculateUsedQuota(this.selectedCompanyId).subscribe(
+            (usedResponse) => {
+              if ('usedQuota' in usedResponse) {
+                const originalValue = usedResponse.usedQuota;
+                this.usedQuota = parseFloat(originalValue.toFixed(2));
               } else {
-                console.error('QUOTA NOT FOUND:', remainingResponse);
+                console.error('QUOTA NOT FOUND:', usedResponse);
               }
             },
-            (remainingError) => {
-              console.error('Error searching for remaining quota:', remainingError);
+            (usedError) => {
+              console.error('Error searching for used quota:', usedError);
             }
           );
         } else {
@@ -397,10 +397,10 @@ export class DocumentLinkListComponent {
                         let linkToCopy: string;
 
                         if (linkable.linkType === 'public') {
-                            linkToCopy = `http://localhost:1212/#/app/download/${linkable.publicLink}`;
+                            linkToCopy = `${window.location.origin}/#/app/download/${linkable.publicLink}`;
                         } else if (linkable.linkType.startsWith('shared with company')) {
-                            // Adjust the property and parameter names accordingly
-                            linkToCopy = `http://localhost:1212/#/app/download/${this.selectedCompanyId}/${linkable.publicLink}`;
+                            // The company the link was shared with, which isn't always the one selected here
+                            linkToCopy = `${window.location.origin}/#/app/download/${linkable.companyId}/${linkable.publicLink}`;
                         } else {
                             console.error('Unsupported link type:', linkable.linkType);
                             return;

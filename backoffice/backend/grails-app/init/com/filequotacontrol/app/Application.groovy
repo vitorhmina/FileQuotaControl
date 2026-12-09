@@ -11,10 +11,13 @@ import org.springframework.core.env.Environment
 import org.springframework.core.env.PropertiesPropertySource
 import org.springframework.core.io.FileSystemResource
 import org.springframework.core.io.Resource
+import org.springframework.scheduling.annotation.EnableScheduling
 
 import java.text.SimpleDateFormat
 
 @EnableAutoConfiguration()
+// For CleanupService's @Scheduled task
+@EnableScheduling
 class Application extends GrailsAutoConfiguration implements EnvironmentAware {
 	final static String APP_NAME = 'filequotacontrol'
 

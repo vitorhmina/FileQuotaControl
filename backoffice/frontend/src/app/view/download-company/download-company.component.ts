@@ -17,7 +17,9 @@ export class DownloadCompanyComponent {
   password: string;
 
   constructor(private readonly authenticationService: AuthenticationService, private linkableService: LinkableService, private readonly router: Router, private route: ActivatedRoute) {
+    // Already logged in: download straight away. Before, nothing happened in this case.
     if (this.authenticationService.getUserData()) {
+      this.onDownload(this.route.snapshot.paramMap.get('id'), +this.route.snapshot.paramMap.get('companyId'));
     }
     else {
       alert("To process this download you must log in.")
@@ -39,28 +41,12 @@ export class DownloadCompanyComponent {
 
 
   onLogin(): void {
+    // The download waits for the login to finish. It used to start at the same time, without
+    // a token yet, so it was always refused.
     const companyId = +this.route.snapshot.paramMap.get('companyId');
-    console.log(companyId)
-
-    // Assuming login is synchronous
-    this.authenticationService.login(this.username, this.password, this.redirectRoute);
-
-    // Initiate the download after login
-    this.linkableService.downloadCompanyLinkable(
-      this.route.snapshot.paramMap.get('id'),
-      companyId
-    ).subscribe(
-      (data: Blob) => {
-        // Assuming the server returns a Blob
-        const blob = new Blob([data], { type: 'application/octet-stream' });
-        // Handle the blob, for example, initiate a download
-      },
-      (error) => {
-        // Handle the download error, show a user-friendly message
-        console.error('Error downloading document:', error);
-        // You might want to notify the user about the error
-      }
-    );
+    const id = this.route.snapshot.paramMap.get('id');
+    this.authenticationService.login(this.username, this.password, this.redirectRoute,
+      () => this.onDownload(id, companyId));
   }
 
   onRegister() {

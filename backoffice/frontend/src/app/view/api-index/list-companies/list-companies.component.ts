@@ -25,16 +25,16 @@ export class ListCompaniesComponent implements OnInit {
       .subscribe((result: CompanyData[]) => {
         this.companyList = result;
 
-        // Iterate over each company to calculate remaining quota
+        // Iterate over each company to calculate the used quota
         this.companyList.forEach(company => {
           this.companyService
-            .calculateRemainingQuota(company.companyId)
+            .calculateUsedQuota(company.companyId)
             .pipe(first())
-            .subscribe((data: { remainingQuota: number }) => {
-              // Extract remainingQuota from the received object
-              const remainingQuota = data.remainingQuota;
-              // Add the calculated remaining quota to the company object
-              company.remainingQuota = remainingQuota;
+            .subscribe((data: { usedQuota: number }) => {
+              // Extract usedQuota from the received object
+              const usedQuota = data.usedQuota;
+              // Add the calculated used quota to the company object
+              company.usedQuota = usedQuota;
             });
         });
       });

@@ -25,7 +25,7 @@ export class RootViewComponent {
   // Properties related to companies
   selectedCompanyId: number;
   totalQuota: number;
-  remainingQuota: number;
+  usedQuota: number;
   companyList: CompanyData[];
   showCompanyList: boolean = true;
 
@@ -84,7 +84,7 @@ export class RootViewComponent {
       this.fetchUserRoleInCompany();
     }
 
-    this.getRemainingQuota();
+    this.getUsedQuota();
   }
 
   private refreshCompaniesList(): void {
@@ -250,7 +250,7 @@ export class RootViewComponent {
         this.selectedItem = 'Overview';
         this.selectedTopBarOption = 'Documents';
 
-        this.getRemainingQuota();
+        this.getUsedQuota();
 
         this.fetchUserRoleInCompany();
 
@@ -626,7 +626,7 @@ export class RootViewComponent {
             );
     }
 
-  getRemainingQuota(): void {
+  getUsedQuota(): void {
     this.companyService.getTotalQuota(this.selectedCompanyId).subscribe(
       (totalResponse) => {
         if ('quota' in totalResponse) {
@@ -634,17 +634,17 @@ export class RootViewComponent {
           const totalQuota: number = totalResponse.quota;
           this.totalQuota = totalQuota;
 
-          this.companyService.calculateRemainingQuota(this.selectedCompanyId).subscribe(
-            (remainingResponse) => {
-              if ('remainingQuota' in remainingResponse) {
-                const originalValue = remainingResponse.remainingQuota;
-                this.remainingQuota = parseFloat(originalValue.toFixed(2));
+          this.companyService.calculateUsedQuota(this.selectedCompanyId).subscribe(
+            (usedResponse) => {
+              if ('usedQuota' in usedResponse) {
+                const originalValue = usedResponse.usedQuota;
+                this.usedQuota = parseFloat(originalValue.toFixed(2));
               } else {
-                console.error('QUOTA NOT FOUND:', remainingResponse);
+                console.error('QUOTA NOT FOUND:', usedResponse);
               }
             },
-            (remainingError) => {
-              console.error('Error searching for remaining quota:', remainingError);
+            (usedError) => {
+              console.error('Error searching for used quota:', usedError);
             }
           );
         } else {

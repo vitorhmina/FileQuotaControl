@@ -258,13 +258,31 @@ class FolderService {
         // Check if the newFolder exists
         Folder newfolder = Folder.get(newFolderId)
         securityService.checkAccess(newfolder?.company)
-        if (folder == null) {
-            throw new IllegalArgumentException("Folder with id $folderId does not exist")
+        if (newfolder == null) {
+            throw new IllegalArgumentException("Folder with id $newFolderId does not exist")
+        }
+        if (folder.folder == null) {
+            throw new IllegalArgumentException("The root folder can't be moved")
+        }
+        if (newfolder.company.id != folder.company.id) {
+            throw new IllegalArgumentException("A folder can only be moved within its company")
+        }
+        // Moving a folder into itself or one of its subfolders would cut it off from the root
+        for (Folder f = newfolder; f != null; f = f.folder) {
+            if (f.id == folder.id) {
+                throw new IllegalArgumentException("A folder can't be moved inside itself")
+            }
         }
 
-        // Update the folder
+        // Move the directory too, like moveDocument does
+        Path oldPath = FileLocationUtil.folderPath(folder)
         folder.folder = newfolder
         folder.save(flush: true)
+        Path newPath = FileLocationUtil.folderPath(folder)
+        if (Files.exists(oldPath)) {
+            Files.createDirectories(newPath.parent)
+            Files.move(oldPath, newPath)
+        }
 
         // Return the updated FolderData
         return buildFolderData(folder)
@@ -363,16 +381,23 @@ class FolderService {
         if (folder == null) {
             throw new IllegalArgumentException("Folder with id " + folderId + " does not exist");
         }
-        // Get folder path
-        Path folderPath = Paths.get(FileLocationUtil.rootPath()).resolve(folder.uuid);
-
-        // Calculate total size
-        long totalSize = calculateFolderSize(folderPath);
-
-        double totalSizeInGB = (double) totalSize / (1024 * 1024 * 1024);
+        double totalSizeInGB = (double) usedBytes(folder.company) / GB
 
         log.info("totalSizeInGB: " + totalSizeInGB)
         return totalSizeInGB;
+    }
+
+    static final long GB = 1024L * 1024 * 1024
+
+    // Size on disk of everything under the company's root folder, including the recycle bin
+    // and archive, since those files are still stored until they are cleaned up
+    long usedBytes(Company company) {
+        Folder root = Folder.findByCompanyAndFolderIsNull(company)
+        if (!root) {
+            return 0
+        }
+        Path rootPath = Paths.get(FileLocationUtil.rootPath()).resolve(root.uuid)
+        return Files.exists(rootPath) ? calculateFolderSize(rootPath) : 0
     }
 
     // Recursive method to calculate folder size

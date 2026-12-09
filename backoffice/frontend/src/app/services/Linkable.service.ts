@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {catchError, Observable, tap} from 'rxjs';
+import {HttpClient, HttpHeaders, HttpResponse} from '@angular/common/http';
+import {catchError, map, Observable, tap} from 'rxjs';
 import { Settings } from '../../configuration/settings';
 import { LinkableData } from '../model/LinkableData';
 import {FolderData} from "../model/FolderData";
@@ -59,8 +59,10 @@ export class LinkableService {
   downloadPublicLinkable(publicLink: string): Observable<Blob> {
 
     return this.http.get(`${Settings.API_URL}/download/public/${publicLink}`, {
-      responseType: 'blob',
+      responseType: 'blob', observe: 'response',
     }).pipe(
+      tap(response => this.saveFile(response)),
+      map(response => response.body),
       catchError((error: any) => {
         console.error('Error during document download:', error);
         throw error;
@@ -71,12 +73,29 @@ export class LinkableService {
   downloadCompanyLinkable(publicLink: string, companyId: number): Observable<Blob> {
     console.log(companyId)
     return this.http.get(`${Settings.API_URL}/download/company/${companyId}/${publicLink}`, {
-      responseType: 'blob',
+      responseType: 'blob', observe: 'response',
     }).pipe(
+      tap(response => this.saveFile(response)),
+      map(response => response.body),
         catchError((error: any) => {
           console.error('Error during document download:', error);
           throw error;
         })
     );
+  }
+
+  // Saves a download in the browser, under the name the server gives it. Before, the backend
+  // wrote the file into the Downloads folder of the machine it ran on, so this only seemed to
+  // work when the backend ran on the same computer.
+  private saveFile(response: HttpResponse<Blob>): void {
+    const header = response.headers.get('Content-Disposition') || '';
+    const match = /filename\*=UTF-8''([^;]+)/.exec(header);
+    const name = match ? decodeURIComponent(match[1]) : 'download';
+    const url = URL.createObjectURL(response.body);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 }

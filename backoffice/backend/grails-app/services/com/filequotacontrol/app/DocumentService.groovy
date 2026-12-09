@@ -11,6 +11,7 @@ import grails.gorm.transactions.Transactional
 @Transactional
 class DocumentService {
     SecurityService securityService
+    FolderService folderService
 
     DocumentData createDocument(DocumentData documentData, Long folderId, byte[] fileContent, String fileName) {
         log.info("[createDocument] Service To Create a Document for folder ID: ${folderId}")
@@ -32,11 +33,17 @@ class DocumentService {
             throw new RuntimeException("Folder not found: $folderId")
         }
 
+        // The quota used to be checked only by the upload page, so calling the API directly
+        // could go over it
+        Company company = folder.company
+        if (folderService.usedBytes(company) + fileContent.length > company.quota * FolderService.GB) {
+            throw new QuotaExceededException("This file would take the company over its ${company.quota} GB quota")
+        }
+
         // Generate a random unique link using UUID
         String uuid = UUID.randomUUID().toString()
 
         // Determine file extension based on the document name
-        log.info("fileName: ", fileName)
         String fileExtension = fileName.substring(fileName.lastIndexOf('.') + 1)
 
         // Create a new Document instance and save it
@@ -62,11 +69,8 @@ class DocumentService {
 // Method to create document file on the local file system
     private void createDocumentFileOnFileSystem(Document document, byte[] fileContent, String fileExtension) {
         try {
-            // Define the base path (C:/filequotacontrol/server)
-            Path basePath = Paths.get(FileLocationUtil.rootPath());
-
-            // Get the folder path for the document
-            Path folderPath = getFolderPath(basePath, document.getFolder());
+            Path folderPath = FileLocationUtil.folderPath(document.folder)
+            Files.createDirectories(folderPath)
 
             // Create the document file path
             Path documentPath = folderPath.resolve(document.getUuid() + "." + fileExtension);
@@ -78,16 +82,6 @@ class DocumentService {
             log.error("Error creating document file on the file system", e);
             // Handle the exception according to your application's requirements
             throw new RuntimeException("Error creating document file on the file system", e);
-        }
-    }
-
-// Method to get folder path recursively
-    private Path getFolderPath(Path basePath, Folder folder) {
-        if (folder != null) {
-            Path parentPath = getFolderPath(basePath, folder.getFolder());
-            return parentPath.resolve(folder.getUuid());
-        } else {
-            return basePath;
         }
     }
 
@@ -227,9 +221,20 @@ class DocumentService {
             throw new IllegalArgumentException("Folder with id $newFolderId does not exist")
         }
 
-        // Update the document
+        if (newfolder.company.id != document.company.id) {
+            throw new IllegalArgumentException("A document can only be moved within its company")
+        }
+
+        // The file has to move as well, since downloads look for it in the folder's directory.
+        // Before, only the database changed and the document couldn't be downloaded afterwards.
+        Path oldPath = FileLocationUtil.documentPath(document)
         document.folder = newfolder
         document.save(flush: true)
+        if (oldPath != null) {
+            Path newDir = FileLocationUtil.folderPath(newfolder)
+            Files.createDirectories(newDir)
+            Files.move(oldPath, newDir.resolve(oldPath.fileName))
+        }
 
         // Return the updated DocumentData
         return buildDocumentData(document)

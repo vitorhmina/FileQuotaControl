@@ -39,9 +39,11 @@ export class AuthenticationService {
   }
 
   // Attempt To Perform Login
-  login(username: string, password: string, redirectRoute: string[]): void {
+  // onSuccess runs once the token is stored, for things that need to be logged in
+  login(username: string, password: string, redirectRoute: string[], onSuccess?: () => void): void {
     this.callLoginEndpoint(username, password).pipe(first()).subscribe(result => {
       this.setUserData(result);
+      onSuccess?.();
       this.router.navigate(redirectRoute).then(() => noop());
     }, (error) => {
       console.warn('Login Failed');

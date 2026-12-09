@@ -61,10 +61,10 @@
           <div class="icon">
             <img src="https://c.animaapp.com/QvgX1ppq/img/cloud-alt.svg" alt="Cloud Icon">
           </div>
-          <div class="label">Storage ({{ remainingQuota?.toFixed(2) }} GB of {{ totalQuota }} GB Used)</div>
+          <div class="label">Storage ({{ usedQuota?.toFixed(2) }} GB of {{ totalQuota }} GB Used)</div>
         </div>
         <div class="progress-bar">
-          <div class="progress" [style.width.%]="(remainingQuota / 100) * 100"></div>
+          <div class="progress" [style.width.%]="(usedQuota / totalQuota) * 100"></div>
         </div>
       </div>
 

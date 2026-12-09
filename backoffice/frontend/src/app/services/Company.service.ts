@@ -52,8 +52,8 @@ export class CompanyService {
     return this.http.delete<void>(`${Settings.API_URL}/company/delete/${companyId}`);
   }
 
-  calculateRemainingQuota(companyId: number): Observable<{ remainingQuota: number }> {
-    return this.http.get<{ remainingQuota: number }>(`${Settings.API_URL}/company/calculateRemainingQuota/${companyId}`);
+  calculateUsedQuota(companyId: number): Observable<{ usedQuota: number }> {
+    return this.http.get<{ usedQuota: number }>(`${Settings.API_URL}/company/calculateUsedQuota/${companyId}`);
   }
 
   getTotalQuota(companyId: number): Observable<{ totalQuota: number }> {

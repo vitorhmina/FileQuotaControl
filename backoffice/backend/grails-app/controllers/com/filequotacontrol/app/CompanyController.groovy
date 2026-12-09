@@ -158,27 +158,16 @@ class CompanyController implements ApiErrors {
         render([message: "Company deleted successfully"] as JSON)
     }
 
-/**
- * Controller method to calculate the remaining quota for a company.
- * Path parameter: 'companyId'.
- * Returns the remaining quota as JSON.
- */
-    def calculateRemainingQuota() {
-        // Log a message indicating the controller method called
+    /**
+     * Controller method to calculate how much of a company's quota is used, in GB.
+     * Path parameter: 'companyId'.
+     */
+    def calculateUsedQuota() {
         Long companyId = params.companyId as Long
-        log.info("[calculateRemainingQuota] Controller method called with companyId: $companyId")
+        log.info("[calculateUsedQuota] Controller method called with companyId: $companyId")
 
-        try {
-            // Call the CompanyService to calculate the remaining quota
-            double remainingQuota = companyService.calculateRemainingQuota(companyId)
-
-            // Render the remaining quota as JSON
-            render([remainingQuota: remainingQuota] as JSON)
-        } catch (Exception e) {
-            // Handle exceptions appropriately based on your application's needs
-            log.error("Error calculating remaining quota", e)
-            render(status: 500, [error: "Error calculating remaining quota"] as JSON)
-        }
+        double usedQuota = companyService.calculateUsedQuota(companyId)
+        render([usedQuota: usedQuota] as JSON)
     }
 
     /**
@@ -190,16 +179,7 @@ class CompanyController implements ApiErrors {
         // Log a message indicating the controller method called
         log.info("[getQuota] Controller method called with companyId: $companyId")
 
-        try {
-            // Call the CompanyService to get the total quota
-            def totalQuota = companyService.getTotalQuota(companyId)
-
-            // Render the total quota as JSON
-            render([quota: totalQuota] as JSON)
-        } catch (Exception e) {
-            // Handle exceptions appropriately based on your application's needs
-            log.error("Error fetching total quota", e)
-            render(status: 500, [error: "Error fetching total quota"] as JSON)
-        }
+        def totalQuota = companyService.getTotalQuota(companyId)
+        render([quota: totalQuota] as JSON)
     }
 }

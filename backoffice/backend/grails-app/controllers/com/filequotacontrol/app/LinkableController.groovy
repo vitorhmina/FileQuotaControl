@@ -96,13 +96,8 @@ class LinkableController implements ApiErrors {
     def deleteLinkableById() {
         Long linkableId = params.linkableId as Long
 
-        try {
-            linkableService.deleteLinkableById(linkableId)
-            render(status: 200, text: "Linkable with ID ${linkableId} deleted successfully")
-        } catch (Exception e) {
-            log.error("Error deleting linkable with ID ${linkableId}", e)
-            render(status: 500, text: "Error deleting linkable with ID ${linkableId}")
-        }
+        linkableService.deleteLinkableById(linkableId)
+        render(status: 200, text: "Linkable with ID ${linkableId} deleted successfully")
     }
 
     // Controller method to download a folder or document based on the public link
@@ -110,10 +105,7 @@ class LinkableController implements ApiErrors {
 
         String publicLink = params.publicLink
 
-        File downloadedFile = linkableService.downloadPublicLinkable(publicLink)
-
-        response.setHeader('Content-Disposition', "attachment; filename=${downloadedFile.name}")
-        response.outputStream << downloadedFile.bytes
+        send(linkableService.downloadPublicLinkable(publicLink))
     }
 
     // Controller method to download a folder or document based on the company link
@@ -124,9 +116,23 @@ class LinkableController implements ApiErrors {
         log.info("[downloadCompanyLinkable] Controller method called with companyId: ${companyId}")
 
 
-        File downloadedFile = linkableService.downloadCompanyLinkable(publicLink, companyId)
+        send(linkableService.downloadCompanyLinkable(publicLink, companyId))
+    }
 
-        response.setHeader('Content-Disposition', "attachment; filename=${downloadedFile.name}")
-        response.outputStream << downloadedFile.bytes
+    // Streams the file instead of loading it all into memory, and quotes the name so names with
+    // spaces or commas come through whole
+    private void send(DownloadFile download) {
+        try {
+            String encoded = URLEncoder.encode(download.name, 'UTF-8').replace('+', '%20')
+            response.contentType = 'application/octet-stream'
+            response.setHeader('Content-Disposition', "attachment; filename*=UTF-8''${encoded}")
+            response.contentLengthLong = download.file.length()
+            download.file.withInputStream { response.outputStream << it }
+            response.outputStream.flush()
+        } finally {
+            if (download.temporary) {
+                download.file.delete()
+            }
+        }
     }
 }

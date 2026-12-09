@@ -197,6 +197,12 @@ class CompanyService {
             throw new IllegalArgumentException("Company with id $companyId does not exist")
         }
 
+        // Owners can rename their company, but only an admin can change its quota, or the quota
+        // wouldn't limit anything
+        if (companyData.quota != company.quota && !securityService.isAdmin(securityService.currentUser())) {
+            throw new AccessDeniedException("Only an administrator can change a company's quota")
+        }
+
         // Update the company
         company.title = companyData.title
         company.quota = companyData.quota
@@ -255,10 +261,9 @@ class CompanyService {
         return new CompanyData(company);
     }
 
-    // Service method to calculate the remaining quota for a company
-    double calculateRemainingQuota(Long companyId) {
-        // Log a message indicating the service operation
-        log.info("[calculateRemainingQuota] Service To Calculate Remaining Quota for Company ID: ${companyId}")
+    // How much of the company's quota its files take up, in GB
+    double calculateUsedQuota(Long companyId) {
+        log.info("[calculateUsedQuota] Service To Calculate Used Quota for Company ID: ${companyId}")
 
         // Retrieve the company by ID
         Company company = Company.get(companyId)
@@ -273,12 +278,7 @@ class CompanyService {
         FolderData rootFolder = folderService.getRootFolderByCompany(companyId)
         int folderId = rootFolder.folderId
 
-        // Call the DocumentService to get the total quota used by documents for the company
-        double usedQuota = folderService.calculateTotalQuotaUsed(folderId)
-
-        double remainingQuota = (double) company.quota - usedQuota;
-
-        return usedQuota;
+        return folderService.calculateTotalQuotaUsed(folderId)
     }
 
     // Service method to calculate and return the total quota for a company

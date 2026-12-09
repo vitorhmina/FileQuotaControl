@@ -3,6 +3,7 @@ export interface LinkableData {
   publicLink: string;
   publicLinkExpiration: string;
   linkType: string;
+  companyId: number;
   folder: string;
   folderId: number;
   document: string;

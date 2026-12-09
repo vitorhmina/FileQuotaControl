@@ -14,31 +14,18 @@ class DocumentController implements ApiErrors {
      * Returns the created DocumentData as JSON.
      */
     def createDocument() {
-        try {
-            // Access form data directly without manual JSON parsing
-            def documentData = new DocumentData(
-                    name: params.name,
-                    description: params.description
-            )
+        def documentData = new DocumentData(
+                name: params.name,
+                description: params.description
+        )
+        def folderId = params.folderId.toLong()
 
-            def folderId = params.folderId.toLong()
+        String fileName = params.file.originalFilename
+        byte[] fileContent = params.file.bytes
+        log.info("[createDocument] File: $fileName")
+        def result = documentService.createDocument(documentData, folderId, fileContent, fileName)
 
-            String fileName = params.file.originalFilename
-            // Access binary data directly from the 'file' parameter
-            byte[] fileContent = params.file.bytes
-            log.info("filecontent: " + params.file.originalFilename)
-            // Call the DocumentService to create a new Document
-            def result = documentService.createDocument(documentData, folderId, fileContent, fileName)
-
-
-            // Render the result as JSON
-            render result as JSON
-        } catch (Exception e) {
-            log.error("Error creating document:", e)
-            // Handle the exception appropriately and return an error response
-            render status: 500, contentType: 'application/json', text: '{"error": "Internal Server Error"}'
-        }
-
+        render result as JSON
     }
 
     /**
