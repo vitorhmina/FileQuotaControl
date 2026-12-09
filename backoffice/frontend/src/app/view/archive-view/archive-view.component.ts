@@ -516,6 +516,10 @@ export class ArchiveViewComponent {
     }
 
   getUsedQuota(): void {
+    // no company picked yet, so there is no quota to ask for
+    if (!this.selectedCompanyId) {
+      return;
+    }
     this.companyService.getTotalQuota(this.selectedCompanyId).subscribe(
       (totalResponse) => {
         if ('quota' in totalResponse) {

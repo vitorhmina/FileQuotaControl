@@ -1,36 +1,36 @@
 <div class="main-container">
   <div class="menu">
     <div class="logo-container">
-      <img class="icon" src="./assets/icons/favicon.png" />
+      <img class="icon" src="./assets/icons/logo.svg" />
       <div class="text-wrapper">File Quota Control</div>
     </div>
     <div class="button-container">
       <div class="button-primary" (click)="onDocumentAdd()">
         <div class="text-wrapper" >Upload File</div>
-        <div class="icon"><img class="file" src="https://cdn.builder.io/api/v1/image/assets/TEMP/85eb9aaeae369cab34a2ae557a024d07c3fb15811b2e52303ce404d36cf384b3?" /></div>
+        <div class="icon"><img class="file" src="./assets/icons/upload.svg" /></div>
       </div>
     </div>
     <div class="list-container">
       <div class="list-item" (click)="onItemSelected('Overview')" [class.selected]="selectedItem === 'Overview'">
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-17.svg" />
+        <img class="icon" src="./assets/icons/overview.svg" />
         <div class="label">Overview</div>
       </div>
       <div class="list-item" (click)="onItemSelected('Recycling')" [class.selected]="selectedItem === 'Recycling'">
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-15.svg" />
+        <img class="icon" src="./assets/icons/recycling.svg" />
         <div class="label">Recycling</div>
       </div>
       <div class="list-item" (click)="onItemSelected('Archive')" [class.selected]="selectedItem === 'Archive'">
-        <img class="archive-img"  src="https://cdn.builder.io/api/v1/image/assets/TEMP/a3169ad20d5c94f63f6c195bd0cfbcc8e16150bff429f1c88f2a01281391d65d?"/>
+        <img class="archive-img"  src="./assets/icons/archive.svg"/>
         <div class="label">Archive</div>
       </div>
 
       <div *ngIf="loggedInUserData?.userTypeId === 1" class="list-item" (click)="onItemSelected('AdminOption')" [class.selected]="selectedItem === 'AdminOption'">
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+        <img class="icon" src="./assets/icons/company.svg" />
         <div class="label">Company Management</div>
       </div>
 
       <div *ngIf="loggedInUserData?.userTypeId === 1" class="list-item" (click)="onItemSelected('ManagerOption')" [class.selected]="selectedItem === 'ManagerOption'">
-        <img class="icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/8b39eedf8d40337e0d353c688a60bd7adcc3fe3c12c7532329a43e86132d235e?"/>
+        <img class="icon" src="./assets/icons/users.svg"/>
         <div class="label">User Management</div>
       </div>
 
@@ -39,37 +39,38 @@
       <div class="company-list" *ngIf="showCompanyList && companyList && companyList.length > 0">
         <div class="list-company" (click)="onCreateCompanyClick()">
           <div class="label">Create Company</div>
-          <img class="add-company" src="https://cdn.builder.io/api/v1/image/assets/TEMP/393c7ad7b0961556ffae835b91f0c9590819e16fcbcfc59ee9c40ab782915cf9?">
+          <img title="Create company" class="add-company" src="./assets/icons/add.svg">
         </div>
         <ng-container *ngFor="let company of companyList">
           <div class="list-company" (click)="onCompanySelect(company.companyId)" [class.selected]="selectedCompanyId === company.companyId">
             <div class="label">{{ company.title }}</div>
-            <img *ngIf="selectedCompanyId === company.companyId" class="icon" src="https://c.animaapp.com/QvgX1ppq/img/check-round-fill.svg" />
+            <img *ngIf="selectedCompanyId === company.companyId" class="icon" src="./assets/icons/check-round.svg" />
           </div>
         </ng-container>
       </div>
 
       <div class="list-item" (click)="toggleCompanyList()">
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+        <img class="icon" src="./assets/icons/company.svg" />
         <div class="label">Companies</div>
-        <img class="arrow-drop-down" src="https://c.animaapp.com/QvgX1ppq/img/arrow-drop-down.svg" />
+        <img class="arrow-drop-down" src="./assets/icons/arrow-drop-down.svg" />
       </div>
 
 
       <div class="quota">
         <div class="text">
           <div class="icon">
-            <img src="https://c.animaapp.com/QvgX1ppq/img/cloud-alt.svg" alt="Cloud Icon">
+            <img src="./assets/icons/cloud.svg" alt="Cloud Icon">
           </div>
-          <div class="label">Storage ({{ usedQuota }} GB of {{ totalQuota }} GB Used)</div>
+          <div class="label" *ngIf="totalQuota; else noCompany">{{ usedQuota | number:'1.0-2' }} GB of {{ totalQuota }} GB used</div>
+          <ng-template #noCompany><div class="label">No company selected</div></ng-template>
         </div>
         <div class="progress-bar">
-          <div class="progress" [style.width.%]="(usedQuota / totalQuota) * 100"></div>
+          <div class="progress" [style.width.%]="totalQuota ? (usedQuota / totalQuota) * 100 : 0"></div>
         </div>
       </div>
 
       <div class="profile">
-        <img class="avatar" src="https://cdn.builder.io/api/v1/image/assets/TEMP/384ef0b64832034cbb5cbefdffd4c013404fa473d567a5b37e0ca6b9943cc828?"/>
+        <img class="avatar" src="./assets/icons/avatar.svg"/>
         <div class="user-info">
           <div class="name">{{ loggedInUserData.firstName }} {{ loggedInUserData.lastName }}</div>
           <div class="title">
@@ -77,40 +78,40 @@
             <span *ngIf="loggedInUserCompanyData?.role && companyName"> ({{ loggedInUserCompanyData?.role }})</span>
           </div>
         </div>
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-13.svg" />
+        <img class="icon" src="./assets/icons/settings.svg" />
       </div>
     </div>
   </div>
   <div class="main-content">
     <div class="top-bar">
       <div class="document-tab" (click)="onTopBarItemSelected('Documents')" [class.selected]="selectedTopBarOption === 'Documents'">
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/file-dock.svg" />
+        <img class="icon" src="./assets/icons/documents.svg" />
         <div class="text-wrapper">Documents</div>
       </div>
       <div class="company-tab" (click)="onTopBarItemSelected('Company')" [class.selected]="selectedTopBarOption === 'Company'">
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-16.svg" />
+        <img class="icon" src="./assets/icons/company.svg" />
         <div class="text-wrapper">Company</div>
       </div>
       <div class="team-tab" (click)="onTopBarItemSelected('Teams')" [class.selected]="selectedTopBarOption === 'Teams'">
-        <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-8.svg" />
+        <img class="icon" src="./assets/icons/teams.svg" />
         <div class="text-wrapper">Teams</div>
       </div>
       <div class="right-options">
         <div  *ngIf="loggedInUserData?.userTypeId === 1" class="support-button-tab" (click)="onTopBarItemSelected('Support')" [class.selected]="selectedTopBarOption === 'Support'">
-          <img class="icon" src="https://c.animaapp.com/QvgX1ppq/img/icon-7.svg" />
+          <img class="icon" src="./assets/icons/api.svg" />
           <div class="text-wrapper">API Index</div>
         </div>
         <div class="logout-tab" (click)="onTopBarItemSelected('Logout')">
-          <img class="icon" src="https://cdn.builder.io/api/v1/image/assets/TEMP/082f901d198067e7b1d10efc45e21831a4e2fd49fc0280815261e0e676cdbad1?"/>
+          <img class="icon" src="./assets/icons/logout.svg"/>
                 <div class="text-wrapper">Logout</div>
         </div>
       </div>
     </div>
 
     <div class="details-container">
-      <img class="user-icon" src="https://c.animaapp.com/QvgX1ppq/img/folder-2.svg"/>
+      <img class="user-icon" src="./assets/icons/folder.svg"/>
       <input class="input" id="folder-input" type="file" webkitdirectory (change)="onFolderSelected($event)">
-      <input class="input" id="name" type="text" placeholder=" Folder Name" [(ngModel)]="name"/>
+      <input class="input" id="name" type="text" placeholder="Folder Name" [(ngModel)]="name"/>
       <button class="update-button" (click)="createFolder()">
         Create Folder
       </button>
